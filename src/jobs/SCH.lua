@@ -74,6 +74,7 @@ end
 
 -- Setup vars that are user-independent.  state.Buff vars initialized here will automatically be tracked.
 function job_setup()
+	state.SCCallouts = M(true, 'SC Party Callouts')
 	
 	LowTierNukes = S{'Stone', 'Water', 'Aero', 'Fire', 'Blizzard', 'Thunder',
 		'Stone II', 'Water II', 'Aero II', 'Fire II', 'Blizzard II', 'Thunder II',
@@ -477,10 +478,10 @@ function handle_job_elemental(command, target)
 				add_to_chat(123,'Abort: ['..skillchain.second_spell..'] waiting on recast. ('..seconds_to_clock(spell_recasts[second_spell_id]/60)..')')
 			else
 				if not state.Buff['Immanence'] then windower.chat.input('/ja "Immanence" <me>') end
-				windower.chat.input('/p {'..skillchain.skillchain..'} -'..player.target.name..'- MB: '..skillchain.burst_elements..' OPEN!')
+				sc_say(0.4,'/p {'..skillchain.skillchain..'} -'..player.target.name..'- MB: '..skillchain.burst_elements..' OPEN!')
 				sc_step(1.3,'/ma "'..skillchain.first_spell..'" '..player.target.id)
 				sc_step(5.6,'/ja "Immanence" <me>')
-				sc_step(6.9,'/p {'..skillchain.skillchain..'} -'..player.target.name..'- MB: '..skillchain.burst_elements..' CLOSE!')
+				sc_say(6.4,'/p {'..skillchain.skillchain..'} -'..player.target.name..'- MB: '..skillchain.burst_elements..' CLOSE!')
 				sc_step(6.9,'/ma "'..skillchain.second_spell..'" '..player.target.id)
 			end
 		elseif last_character == '3' then
@@ -501,13 +502,13 @@ function handle_job_elemental(command, target)
 				else
 					if not state.Buff['Immanence'] then windower.chat.input('/ja "Immanence" <me>') end
 					
-					windower.chat.input('/p {Liquefaction} -'..player.target.name..'- MB: {Fire} OPEN!')
+					sc_say(0.4,'/p {Liquefaction} -'..player.target.name..'- MB: {Fire} OPEN!')
 					sc_step(1.3,'/ma "Stone" '..player.target.id)
 					sc_step(5.6,'/ja "Immanence" <me>')
-					sc_step(6.9,'/p {Liquefaction} -'..player.target.name..'- MB: {Fire} CLOSE!')
+					sc_say(6.4,'/p {Liquefaction} -'..player.target.name..'- MB: {Fire} CLOSE!')
 					sc_step(6.9,'/ma "Pyrohelix" '..player.target.id)
 					sc_step(13,'/ja "Immanence" <me>')
-					sc_step(16.3,'/p {Fusion} -'..player.target.name..'- MB: {Fire}, {Light} CLOSE!')
+					sc_say(15.8,'/p {Fusion} -'..player.target.name..'- MB: {Fire}, {Light} CLOSE!')
 					sc_step(16.3,'/ma "Ionohelix" '..player.target.id)
 				end
 			end
@@ -518,7 +519,7 @@ function handle_job_elemental(command, target)
 				state.CastingMode:set('Proc')
 				if state.DisplayMode.value then update_job_states()	end
 				
-				windower.chat.input('/p Starting 4-Step {Skillchain} -'..player.target.name..'-')
+				sc_say(0.4,'/p Starting 4-Step {Skillchain} -'..player.target.name..'-')
 				if not state.Buff['Immanence'] then windower.chat.input('/ja "Immanence" <me>') end
 				sc_step(1.3,'/ma "Aero" '..player.target.id)
 				sc_step(5.6,'/ja "Immanence" <me>')
@@ -535,7 +536,7 @@ function handle_job_elemental(command, target)
 				state.CastingMode:set('Proc')
 				if state.DisplayMode.value then update_job_states()	end
 				
-				windower.chat.input('/p Starting 5-Step {Skillchain} -'..player.target.name..'-')
+				sc_say(0.4,'/p Starting 5-Step {Skillchain} -'..player.target.name..'-')
 				if not state.Buff['Immanence'] then windower.chat.input('/ja "Immanence" <me>') end
 				sc_step(1.3,'/ma "Stone" '..player.target.id)
 				sc_step(5.6,'/ja "Immanence" <me>')
@@ -556,7 +557,7 @@ function handle_job_elemental(command, target)
 			else
 				state.CastingMode:set('Proc')
 				if state.DisplayMode.value then update_job_states()	end
-				windower.chat.input('/p Starting 6-Step {Skillchain} -'..player.target.name..'-')
+				sc_say(0.4,'/p Starting 6-Step {Skillchain} -'..player.target.name..'-')
 				windower.chat.input('/ma "Aero" <t>')
 				sc_step(4.3,'/ja "Immanence" <me>')
 				sc_step(5.6,'/ma "Stone" '..player.target.id)
@@ -591,9 +592,9 @@ function handle_job_elemental(command, target)
 				end
 
 				if not state.Buff['Immanence'] then windower.chat.input('/ja "Immanence" <me>') end
-				windower.chat.input('/p {'..skillchain.skillchain..'} -'..player.target.name..'- MB: '..skillchain.burst_elements..' OPEN!')
+				sc_say(0.4,'/p {'..skillchain.skillchain..'} -'..player.target.name..'- MB: '..skillchain.burst_elements..' OPEN!')
 				sc_step(1.3,'/ws "'..skillchain.weaponskill..'" '..player.target.id)
-				sc_step(6.3,'/p {'..skillchain.skillchain..'} -'..player.target.name..'- MB: '..skillchain.burst_elements..' CLOSE!')
+				sc_say(5.8,'/p {'..skillchain.skillchain..'} -'..player.target.name..'- MB: '..skillchain.burst_elements..' CLOSE!')
 				sc_step(6.3,'/ma "'..skillchain.second_spell..'" '..player.target.id)
 			end
 		elseif command == 'endskillchain' then
@@ -605,7 +606,7 @@ function handle_job_elemental(command, target)
 				add_to_chat(123,'Abort: ['..helix..'] waiting on recast. ('..seconds_to_clock(spell_recasts[helix_id]/60)..')')
 			else
 				if not state.Buff['Immanence'] then windower.chat.input('/ja "Immanence" <me>') end
-				sc_step(1.3,'/p {Skillchain} -'..player.target.name..'- MB: '..state.ElementalMode.value..' CLOSE!')
+				sc_say(0.8,'/p {Skillchain} -'..player.target.name..'- MB: '..state.ElementalMode.value..' CLOSE!')
 				sc_step(1.3,'/ma "'..helix..'" '..player.target.id)
 			end
 		end
@@ -702,20 +703,40 @@ function sc_check(cmd)
 	return true
 end
 
+-- Never send two chat inputs in the same moment: the client could close on the second nuke's
+-- party call-out, which used to fire in the same frame as the cast. Steps closer than this are spaced out.
+sc_min_gap = 0.3
+sc_last_input = 0
+
+local function sc_fire(chain, cmd)
+	if sc_chain ~= chain then return end
+	local wait = sc_min_gap - (os.clock() - sc_last_input)
+	if wait > 0 then
+		local token = core.schedule(function() sc_fire(chain, cmd) end, wait)
+		table.insert(chain.tokens, token)
+		return
+	end
+	local ok, reason = sc_check(cmd)
+	if not ok then
+		sc_abort(reason)
+		return
+	end
+	sc_last_input = os.clock()
+	windower.chat.input(cmd)
+end
+
 function sc_step(delay, cmd)
 	if not sc_chain then return end
 	local chain = sc_chain
-	local token = core.schedule(function()
-		if sc_chain ~= chain then return end
-		local ok, reason = sc_check(cmd)
-		if not ok then
-			sc_abort(reason)
-			return
-		end
-		windower.chat.input(cmd)
-	end, delay)
+	local token = core.schedule(function() sc_fire(chain, cmd) end, delay)
 	table.insert(chain.tokens, token)
-	if delay > chain.last then chain.last = delay end
+	if delay + 1 > chain.last then chain.last = delay + 1 end
+end
+
+-- Party call-outs: sent just before the cast they announce. `gs c toggle SCCallouts` turns them off.
+function sc_say(delay, cmd)
+	if state.SCCallouts and state.SCCallouts.value == false then return end
+	sc_step(delay, cmd)
 end
 
 -- Called once a chain command has queued its steps: release the lock when the last step has fired,
