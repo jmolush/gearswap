@@ -1,4 +1,4 @@
-function user_job_setup()
+function character_user_job_setup()
 	-- Options: Override default values
     state.OffenseMode:options('Normal','Acc')
 	state.HybridMode:options('Normal','DT')
@@ -418,6 +418,9 @@ head="Fili Calot +2",
 		head="Nyame Helm",neck="Combatant's Torque",ear1="Suppanomimi",ear2="Telos Earring",
 		body="Ayanmo Corazza +2",hands="Nyame Gauntlets",ring1="Defending Ring",ring2="Ilabrat Ring",
 		back=gear.melee_jse_back,waist="Reiki Yotai",legs="Nyame Flanchard",feet="Nyame Sollerets"}
+
+	-- New in Selindrile 2026 (added by the port). Empty until you add gear; safe to leave empty.
+	sets.midcast.Pianissimo = {}          -- Pianissimo songs
 end
 
 -- Select default macro book on initial load or subjob change.

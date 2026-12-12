@@ -1,5 +1,5 @@
 -- Setup vars that are user-dependent.  Can override this function in a sidecar file.
-function user_job_setup()
+function character_user_job_setup()
 	state.OffenseMode:options('Normal','Acc')
 	state.HybridMode:options('Normal','DTLite','DT')
 	state.RangedMode:options('Normal','Acc','Fodder')
@@ -523,6 +523,9 @@ function init_gear_sets()
 	-- Custom buff sets
 	--------------------------------------
 	sets.buff.Doom = set_combine(sets.buff.Doom, {})
+
+	-- New in Selindrile 2026 (added by the port). Empty until you add gear; safe to leave empty.
+	sets.TrueShot = {}                    -- worn when the target is in the True Shot sweet spot (TrueShotMode)
 end
 
 -- Select default macro book on initial load or subjob change.

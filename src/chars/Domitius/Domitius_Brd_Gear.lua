@@ -1,4 +1,4 @@
-function user_job_setup()
+function character_user_job_setup()
 	-- Options: Override default values
     state.OffenseMode:options('Normal','Acc')
 	state.HybridMode:options('Normal','DT')
@@ -512,6 +512,9 @@ head="Aya. Zucchetto +2",
     left_ring="Ilabrat Ring",
     right_ring="Chirich ring +1",
     back={ name="Intarabus's Cape", augments={'DEX+20','Accuracy+20 Attack+20','"Dual Wield"+10','Damage taken-5%',}},}
+
+	-- New in Selindrile 2026 (added by the port). Empty until you add gear; safe to leave empty.
+	sets.midcast.Pianissimo = {}          -- Pianissimo songs
 end
 
 -- Select default macro book on initial load or subjob change.

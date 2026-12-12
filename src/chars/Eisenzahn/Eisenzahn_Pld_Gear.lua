@@ -1,4 +1,4 @@
-function user_job_setup()
+function character_user_job_setup()
 
     -- Options: Override default values	
 	state.OffenseMode:options('Normal','Acc')
@@ -29,7 +29,7 @@ function user_job_setup()
 	send_command('bind @delete input /ma "Flash" <stnpc>')
     send_command('bind !f11 gs c cycle ExtraDefenseMode')
 	send_command('bind @` gs c cycle RuneElement')
-	send_command('bind ^pause gs c toggle AutoRuneMode')
+	send_command('bind ^pause gs c cycle AutoRuneMode')
 	send_command('bind ^q gs c set IdleMode Kiting')
 	send_command('bind !q gs c set IdleMode PDT')
 	send_command('bind @f8 gs c toggle AutoTankMode')
@@ -705,7 +705,8 @@ main="Sakpata's Sword",sub="Aegis",ammo="Staunch Tathlum +1",
 	-- Custom buff sets
 	--------------------------------------
 	sets.buff.Doom = set_combine(sets.buff.Doom, {})
-	sets.buff.Sleep = {neck="Vim Torque +1"}
+	-- Retired upstream: the library auto-equips wake-up gear when slept.
+	-- sets.buff.Sleep = {neck="Vim Torque +1"}
     sets.buff.Cover = {body="Cab. Surcoat +1"}
 end
 

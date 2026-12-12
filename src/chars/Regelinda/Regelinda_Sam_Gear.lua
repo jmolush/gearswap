@@ -1,5 +1,5 @@
 -- Setup vars that are user-dependent.
-function user_job_setup()
+function character_user_job_setup()
     state.OffenseMode:options('Normal','SomeAcc','Acc','FullAcc','Fodder')
     state.HybridMode:options('Normal','DTLite','PDT')
     state.WeaponskillMode:options('Match','Normal','SomeAcc','Acc','FullAcc','Fodder','Proc')
@@ -470,12 +470,16 @@ sets.precast.WS['Impulse Drive'] = {
 	-- Buff sets
 	sets.Cure_Received = {hands="Buremte Gloves",waist="Gishdubar Sash",legs="Flamma Dirs +2"}
 	sets.buff.Doom = set_combine(sets.buff.Doom, {})
-	sets.buff.Sleep = {neck="Vim Torque +1"}
+	-- Retired upstream: the library auto-equips wake-up gear when slept.
+	-- sets.buff.Sleep = {neck="Vim Torque +1"}
 	sets.buff.Hasso = {hands={ name="Tatena. Gote +1", augments={'Path: A',}},}
 	sets.buff['Third Eye'] = {} --legs="Sakonji Haidate +3"
     sets.buff.Sekkanoki = {hands="Kasuga Kote +3"}
     sets.buff.Sengikori = {feet="Kas. Sune-Ate +3"}
     sets.buff['Meikyo Shisui'] = {feet="Sak. Sune-Ate +1"}
+
+	-- New in Selindrile 2026 (added by the port). Empty until you add gear; safe to leave empty.
+	sets.buff.Seigan = {}                 -- Seigan without Third Eye (melee and Seigan/Counter defense)
 end
 
 -- Select default macro book on initial load or subjob change.

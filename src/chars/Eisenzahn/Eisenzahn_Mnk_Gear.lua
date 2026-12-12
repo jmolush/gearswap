@@ -1,4 +1,4 @@
-function user_job_setup()
+function character_user_job_setup()
 	-- Options: Override default values
     state.OffenseMode:options('Normal','Acc','FullAcc')
     state.WeaponskillMode:options('Match','Normal','Acc','FullAcc')
@@ -238,12 +238,13 @@ function init_gear_sets()
 	sets.engaged.FullAcc.HF = set_combine(sets.engaged.FullAcc, {})
 
 	sets.buff.Doom = set_combine(sets.buff.Doom, {})
-	sets.buff.Sleep = {head="Frenzy Sallet"}
+	-- Retired upstream: the library auto-equips wake-up gear when slept.
+	-- sets.buff.Sleep = {head="Frenzy Sallet"}
 	sets.buff.Impetus = {body="Bhikku Cyclas +1"}
 	sets.buff.Footwork = {feet="Shukuyu Sune-Ate"}
 	sets.buff.Boost = {} --waist="Ask Sash"
 	
-	sets.FootworkWS = {feet="Shukuyu Sune-Ate"}
+	sets.buff.FootworkWS = {feet="Shukuyu Sune-Ate"}
 	sets.DayIdle = {}
 	sets.NightIdle = {}
     sets.Knockback = {}

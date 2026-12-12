@@ -1,5 +1,5 @@
 -- Setup vars that are user-dependent.  Can override this function in a sidecar file.
-function user_job_setup()
+function character_user_job_setup()
     state.OffenseMode:options('Normal')
     state.CastingMode:options('Normal','Resistant','Proc','OccultAcumen','9k')
     state.IdleMode:options('Normal','PDT')
@@ -578,6 +578,9 @@ main="Mpaca's Staff",sub="Khonsu",
 	sets.weapons.Bunzi = {main="Bunzi's Rod",sub="Ammurapi Shield"}
 	sets.weapons.Musa = {main="Musa",sub="Khonsu"}
         sets.weapons.Daybreak = {main="Daybreak",sub="Ammurapi Shield"}	
+
+	-- New in Selindrile 2026 (added by the port). Empty until you add gear; safe to leave empty.
+	sets.buff['Focalization'] = {}        -- Focalization active on black magic
 end
 
 -- Select default macro book on initial load or subjob change.

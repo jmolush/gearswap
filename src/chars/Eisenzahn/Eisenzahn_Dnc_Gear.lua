@@ -1,5 +1,5 @@
 -- Setup vars that are user-dependent.  Can override this function in a sidecar file.
-function user_job_setup()
+function character_user_job_setup()
     state.OffenseMode:options('Normal', 'SomeAcc','Acc','FullAcc','Fodder')
     state.HybridMode:options('Normal','DTLite','PDT','MDT')
     state.WeaponskillMode:options('Match','Normal','SomeAcc','Acc','FullAcc','Fodder','Proc')
@@ -16,9 +16,9 @@ function user_job_setup()
 	
     -- Additional local binds
     send_command('bind @` gs c step')
-	send_command('bind ^!@` gs c toggle usealtstep')
+	send_command('bind ^!@` gs c set MainStep Cycle Step')
 	send_command('bind ^@` gs c cycle mainstep')
-	send_command('bind !@` gs c cycle altstep')
+	send_command('bind !@` gs c cycle CycleStep')
     send_command('bind ^` input /ja "Saber Dance" <me>')
     send_command('bind !` input /ja "Fan Dance" <me>')
 	send_command('bind ^\\\\ input /ja "Chocobo Jig II" <me>')
@@ -348,7 +348,8 @@ ammo="Staunch Tathlum +1",
     sets.buff['Saber Dance'] = {} --legs="Horos Tights"
     sets.buff['Climactic Flourish'] = {ammo="Charis Feather",head="Adhemar Bonnet +1",body="Meg. Cuirie +2"} --head="Charis Tiara +2"
 	sets.buff.Doom = set_combine(sets.buff.Doom, {})
-	sets.buff.Sleep = {head="Frenzy Sallet"}
+	-- Retired upstream: the library auto-equips wake-up gear when slept.
+	-- sets.buff.Sleep = {head="Frenzy Sallet"}
 end
 
 -- Select default macro book on initial load or subjob change.

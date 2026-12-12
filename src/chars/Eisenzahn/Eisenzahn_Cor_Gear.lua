@@ -1,9 +1,9 @@
 -- Setup vars that are user-dependent.  Can override this function in a sidecar file.
-function user_job_setup()
+function character_user_job_setup()
     state.OffenseMode:options('Normal','DT')
     state.RangedMode:options('Normal', 'Acc')
     state.WeaponskillMode:options('Match','Normal', 'Acc','Proc')
-    state.CastingMode:options('Normal', 'Resistant')
+    state.CastingMode:options('Normal', 'Resistant', 'Fodder')
     state.IdleMode:options('Normal', 'PDT', 'Refresh')
 	state.HybridMode:options('Normal','DT')
 	state.ExtraMeleeMode = M{['description']='Extra Melee Mode', 'None'}
@@ -656,6 +656,11 @@ left_ring="Murky ring",
     right_ring="Chirich Ring +1",
    back={ name="Camulus's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Dbl.Atk."+10','Damage taken-5%',}},}
 
+
+	-- New in Selindrile 2026 (added by the port). Empty until you add gear; safe to leave empty.
+	sets.precast.CorsairRoll.Recast = {}  -- RollMode Recast: roll gear when you want fast recast
+	sets.precast.CorsairRoll.Weak = {}    -- RollMode Weak: minimal roll gear
+	sets.TrueShot = {}                    -- worn when the target is in the True Shot sweet spot (TrueShotMode)
 end
 
 -- Select default macro book on initial load or subjob change.
@@ -676,26 +681,26 @@ end
 function user_job_lockstyle()
 	if player.equipment.main == nil or player.equipment.main == 'empty' then
 		windower.chat.input('/lockstyleset 95')
-	elseif res.items[item_name_to_id(player.equipment.main)].skill == 3 then --Sword in main hand.
+	elseif res.items[get_item_id_by_name(player.equipment.main)].skill == 3 then --Sword in main hand.
 		if player.equipment.sub == nil or player.equipment.sub == 'empty' then --Sword/Nothing.
 				windower.chat.input('/lockstyleset 95')
-		elseif res.items[item_name_to_id(player.equipment.sub)].shield_size then --Sword/Shield
+		elseif res.items[get_item_id_by_name(player.equipment.sub)].shield_size then --Sword/Shield
 				windower.chat.input('/lockstyleset 95')
-		elseif res.items[item_name_to_id(player.equipment.sub)].skill == 3 then --Sword/Sword.
+		elseif res.items[get_item_id_by_name(player.equipment.sub)].skill == 3 then --Sword/Sword.
 			windower.chat.input('/lockstyleset 95')
-		elseif res.items[item_name_to_id(player.equipment.sub)].skill == 2 then --Sword/Dagger.
+		elseif res.items[get_item_id_by_name(player.equipment.sub)].skill == 2 then --Sword/Dagger.
 			windower.chat.input('/lockstyleset 95')
 		else
 			windower.chat.input('/lockstyleset 95') --Catchall just in case something's weird.
 		end
-	elseif res.items[item_name_to_id(player.equipment.main)].skill == 2 then --Dagger in main hand.
+	elseif res.items[get_item_id_by_name(player.equipment.main)].skill == 2 then --Dagger in main hand.
 		if player.equipment.sub == nil or player.equipment.sub == 'empty' then --Dagger/Nothing.
 			windower.chat.input('/lockstyleset 95')
-		elseif res.items[item_name_to_id(player.equipment.sub)].shield_size then --Dagger/Shield
+		elseif res.items[get_item_id_by_name(player.equipment.sub)].shield_size then --Dagger/Shield
 			windower.chat.input('/lockstyleset 95')
-		elseif res.items[item_name_to_id(player.equipment.sub)].skill == 3 then --Dagger/Sword.
+		elseif res.items[get_item_id_by_name(player.equipment.sub)].skill == 3 then --Dagger/Sword.
 			windower.chat.input('/lockstyleset 95')
-		elseif res.items[item_name_to_id(player.equipment.sub)].skill == 2 then --Dagger/Dagger.
+		elseif res.items[get_item_id_by_name(player.equipment.sub)].skill == 2 then --Dagger/Dagger.
 			windower.chat.input('/lockstyleset 95')
 		else
 			windower.chat.input('/lockstyleset 95') --Catchall just in case something's weird.

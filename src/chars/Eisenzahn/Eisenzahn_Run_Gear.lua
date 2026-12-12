@@ -1,4 +1,4 @@
-function user_job_setup()
+function character_user_job_setup()
 
 	state.OffenseMode:options('Normal','Acc','FullAcc')
 	state.HybridMode:options('Tank','Tank_HP','Normal','DTLite')
@@ -17,7 +17,7 @@ function user_job_setup()
 	send_command('bind !` gs c SubJobEnmity')
 	send_command('bind @` gs c cycle RuneElement')
 	send_command('bind ^` gs c RuneElement')
-	send_command('bind @pause gs c toggle AutoRuneMode')
+	send_command('bind @pause gs c cycle AutoRuneMode')
 	send_command('bind ^delete input /ja "Provoke" <stnpc>')
 	send_command('bind !delete input /ma "Cure IV" <stal>')
 	send_command('bind @delete input /ma "Flash" <stnpc>')
@@ -641,10 +641,14 @@ back={ name="Ogma's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','HP+20','En
 	-- Custom buff sets
 	--------------------------------------
 	sets.buff.Doom = set_combine(sets.buff.Doom, {})
-	sets.buff.Sleep = {head="Frenzy Sallet"}
+	-- Retired upstream: the library auto-equips wake-up gear when slept.
+	-- sets.buff.Sleep = {head="Frenzy Sallet"}
 	sets.buff.Battuta = {hands="Turms Mittens +1"}
 	sets.buff.Embolden = {back="Evasionist's Cape"}
 	
+
+	-- New in Selindrile 2026 (added by the port). Empty until you add gear; safe to leave empty.
+	sets.precast.FC.Inspiration = {}      -- fast cast while Inspiration is up
 end
 
 -- Select default macro book on initial load or subjob change.

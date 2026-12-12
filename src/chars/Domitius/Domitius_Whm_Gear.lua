@@ -1,5 +1,5 @@
 -- Setup vars that are user-dependent.  Can override this in a sidecar file.
-function user_job_setup()
+function character_user_job_setup()
     state.OffenseMode:options('Normal','Acc')
     state.CastingMode:options('Normal','Resistant','SIRD','DT')
     state.IdleMode:options('Normal','PDT','MDT')

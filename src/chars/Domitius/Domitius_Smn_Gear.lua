@@ -1,5 +1,5 @@
 -- Setup vars that are user-dependent.  Can override this function in a sidecar.
-function user_job_setup()
+function character_user_job_setup()
     state.OffenseMode:options('Normal','Acc')
     state.CastingMode:options('Normal','Resistant','OccultAcumen')
     state.IdleMode:options('Normal','PDT')
@@ -11,7 +11,7 @@ function user_job_setup()
 	gear.phys_jse_back = {name="Campestres's Cape",augments={'Pet: Acc.+20 Pet: R.Acc.+20 Pet: Atk.+20 Pet: R.Atk.+20','Eva.+20 /Mag. Eva.+20','Pet: Haste+10',}}
 	
     send_command('bind !` input /ja "Release" <me>')
-	send_command('bind @` gs c cycle MagicBurst')
+	send_command('bind @` gs c cycle MagicBurstMode')
 	send_command('bind ^` gs c toggle PactSpamMode')
 	send_command('bind !pause gs c toggle AutoSubMode') --Automatically uses sublimation.
 	send_command('bind ^q gs c weapons Khatvanga;gs c set CastingMode OccultAcumen')
@@ -335,7 +335,8 @@ function init_gear_sets()
 		back="Swith Cape +1",legs="Apogee Slacks +1",feet="Apogee Pumps +1"}
 	
 	sets.buff.Doom = set_combine(sets.buff.Doom, {})
-	sets.buff.Sleep = {neck="Sacrifice Torque"}
+	-- Retired upstream: the library auto-equips wake-up gear when slept.
+	-- sets.buff.Sleep = {neck="Sacrifice Torque"}
 
 	-- Weapons sets
 	sets.weapons.Gridarvor = {main="Gridarvor", sub="Elan Strap +1"}
