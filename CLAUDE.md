@@ -1,0 +1,62 @@
+# GearSwap rebuild: project notes
+
+A full fork of Selindrile's GearSwap framework (Windower 4, FFXI) for three characters on Bahamut:
+**Eisenzahn** (main; plays SCH and COR in Sortie, runs all 8 bosses + Aminon), **Regelinda** (second, close
+but less geared), **Domitius** (BRD and basic jobs). Upstream compatibility is not a goal.
+
+## Layout
+- `src/libs/` → `Windower/addons/GearSwap/libs/` (Sel-* framework, plus `Eis-Core.lua`, our core)
+- `src/jobs/` → `GearSwap/data/` (job logic: `SCH.lua`, `COR.lua`, ...)
+- `src/chars/<Char>/` → `GearSwap/data/<Char>/` (gear files `<Char>_<Job>_Gear.lua`, globals, items)
+- `src/chars/User/User-Globals.lua` loads `Eis-Core.lua`
+- `archive/` old exports, never deployed. `docs/` write-ups. `tests/` simulator scenarios.
+
+## Rules
+- **Silmaril owns all automation** (singing, rolling, bursting). Do not build new automation.
+- **BG Wiki (bg-wiki.com) is the primary reference** for formulas and mechanics.
+- **F9 = Normal / DT / Acc** on every job except PLD and RUN (they keep OffenseMode on F9).
+  Normal = low-DT full send; DT = engaged DT override; Acc = high-acc engaged + enfeebling `.Acc` (never nukes).
+- No Fodder, no SomeAcc/FullAcc tiers. Engaged DT sets are named `.DT`.
+- Every delayed Lua callback goes through `core.schedule` (cancelled on unload: a stray callback can close the client).
+- SCH chains never send two chat inputs in the same frame (`sc_step` spacing).
+- **Never deploy to the live Windower folder without the user saying so.** Treat the user's PC as view-only unless asked.
+- Before every commit: `tools/sim/test.sh` (all pass), `tools/sim/run_all.sh src <dir>` (0 errors),
+  `tools/sim/compare.py <old> <new>` (only intended changes), `tools/sim/check_items.py <dir> <res>` (0 problems).
+
+## Setup on a new machine
+```
+git clone https://github.com/jmolush/gearswap && cd gearswap
+tools/setup.sh                       # needs git, python3, luajit
+source .sim-env/env.sh && tools/sim/test.sh
+```
+Deploy (Windows, from the repo): `python tools/deploy.py <path to Windower/addons/GearSwap>` (dry run),
+then `--apply` (backs up replaced files to `.deploy-backups/`, tags `deploy-<time>`), `--restore <zip>` to undo.
+In game: `//gs reload` after deploying.
+
+## Core features (Eis-Core.lua)
+- Event bus, settings saved per character/job, sequencer, `gs c why` / `gs c trace`.
+- PrimaryMode (F9), enfeebling Acc overrides, PDL toggle (Ctrl+Alt+F9: Off/On/Auto; Auto = 2 of 4+ songs,
+  2+ rolls, Geomancer support, GEO detection not built yet).
+- Ranged engine (COR/RNG): `sets.midcast.RA.Aftermath[gun].Lv1-3`, shot tracking (`gs c shots`),
+  layer order base → PDL → aftermath → Triple/Double Shot, True Shot, Barrage. See `docs/cor-ranged.md`.
+
+## Status (2026-12-12)
+Done: port to Selindrile HEAD, Phases 0-2, F9 model, SCH crash fixes, COR/RNG ranged engine, item-name fixes.
+Live on the user's PC: deploy `deploy-20261212-170145` = commit `2a7b2dd`.
+
+## Next
+- **Phase 3, SCH (Eisenzahn first):** non-helix skillchain closer option, all chains mapped, cycled by a
+  shortcut; all 8 Sortie bosses + Aminon (counter element from its last TP move). No burst option
+  (user manages helix bursts; Silmaril bursts). Keep party call-outs. Stop quietly on failure.
+  SCH Sortie UI panel comes last, designed after everything else.
+- **Phase 4:** WAR modes (Normal / DT / Subtle Blow / Dual Wield / Crit Aftermath), BRD Miracle Cheer
+  (gear only; Domitius: Blurred Harp +1, no Marsyas/Daurdabla; Eisenzahn: Marsyas, no Daurdabla), dummy songs.
+- **Phase 5:** PDL Geomancer detection (Indi on players first, luopan second), haste/DW tiers (no GearInfo installed).
+- **Phase 7 (parked):** procedurally generated gear sets.
+
+## Open questions for the user
+1. Non-helix closer key: Ctrl+Alt+` (free on SCH)?
+2. Ranged accuracy (Win+F9 today): fold into F9's Acc on COR/RNG, or move to Shift+F9?
+3. Shift+F7 to step back through weapon sets?
+4. COR Win+Pause runs `roller roll` but the Roller addon is not installed: restore Auto buff mode?
+5. The user's full shortcut list.

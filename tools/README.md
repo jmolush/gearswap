@@ -7,7 +7,7 @@ User-Globals, `<Char>-Globals`, Items, Crafting, `<Char>_<JOB>_Gear.lua`, every 
 with Windower and the game client stubbed. It records errors, every set and its items, every mode and its
 options, keybinds and hooks to a JSON report.
 
-Needs: `luajit`, `python3`, Windower's Lua helper libs and resource tables:
+Quick setup: `tools/setup.sh`, then `source .sim-env/env.sh`. Manual equivalent (needs `luajit`, `python3`, Windower's Lua helper libs and resource tables):
 
 ```
 git clone --depth 1 https://github.com/Windower/Lua.git       windower_lua
