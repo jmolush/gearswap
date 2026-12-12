@@ -36,7 +36,9 @@ send_command('bind @pause gs c cycle AutoBuffMode') --Automatically keeps certai
 send_command('bind @scrolllock gs c cycle Passive') --Changes offense settings such as accuracy.
 send_command('bind f9 gs c cycle OffenseMode') --Changes offense settings such as accuracy.
 send_command('bind ^f9 gs c cycle HybridMode') --Changes defense settings for melee such as PDT.
-send_command('bind @f9 gs c cycle RangedMode') --Changes ranged offense settings such as accuracy.
+send_command('unbind @f9') --Win+F9 is free (it was ranged accuracy before).
+send_command('unbind @f9') --Win+F9 is free (it was ranged accuracy before).
+send_command('bind ~f9 gs c cycle RangedMode') --Shift+F9: ranged accuracy (Normal / Acc).
 send_command('bind !f9 gs c cycle WeaponskillMode') --Changes weaponskill offense settings such as accuracy.
 send_command('bind f10 gs c set DefenseMode Physical') --Turns your physical defense set on.
 send_command('bind ^f10 gs c cycle PhysicalDefenseMode') --Changes your physical defense set.

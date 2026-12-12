@@ -26,7 +26,6 @@ function character_user_job_setup()
 	send_command('bind ^@!\\\\ gs c toggle LuzafRing')
 	send_command('bind @f7 gs c toggle RngHelper')
 
-	send_command('bind @pause roller roll')
 
     select_default_macro_book()
 end
