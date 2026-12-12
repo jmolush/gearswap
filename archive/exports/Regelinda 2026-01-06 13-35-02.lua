@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Contemplator +1",
+    sub="Khonsu",
+    ammo="Staunch Tathlum",
+    head="Befouled Crown",
+    body="Arbatel Gown +3",
+    hands={ name="Merlinic Dastanas", augments={'INT+3','Mag. Acc.+16','"Refresh"+2','Mag. Acc.+16 "Mag.Atk.Bns."+16',}},
+    legs={ name="Chironic Hose", augments={'INT+6','Pet: AGI+1','"Refresh"+2','Mag. Acc.+16 "Mag.Atk.Bns."+16',}},
+    feet="Herald's Gaiters",
+    neck="Loricate Torque +1",
+    waist="Fucho-no-Obi",
+    left_ear="Etiolation Earring",
+    right_ear="Alabaster Earring",
+    left_ring="Stikini Ring +1",
+    right_ring="Murky Ring",
+    back={ name="Lugh's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Damage taken-5%',}},
+}

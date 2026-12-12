@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Mpaca's Staff", augments={'Path: A',}},
+    sub="Khonsu",
+    range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
+    head="Befouled Crown",
+    body="Azimuth Coat +3",
+    hands={ name="Bagua Mitaines +3", augments={'Enhances "Curative Recantation" effect',}},
+    legs={ name="Merlinic Shalwar", augments={'AGI+9','"Mag.Atk.Bns."+25','"Refresh"+2',}},
+    feet="Geo. Sandals +3",
+    neck={ name="Bagua Charm +2", augments={'Path: A',}},
+    waist="Embla Sash",
+    left_ear="Regal Earring",
+    right_ear={ name="Azimuth Earring +1", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+12','Damage taken-4%',}},
+    left_ring="Defending Ring",
+    right_ring="Stikini Ring +1",
+    back={ name="Nantosuelta's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Pet: "Regen"+10','Damage taken-5%',}},
+}

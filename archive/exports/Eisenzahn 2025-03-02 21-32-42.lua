@@ -1,0 +1,17 @@
+sets.exported={
+    main="Naegling",
+    sub="Nusku Shield",
+    range={ name="Gastraphetes", augments={'Path: A',}},
+    head={ name="Arcadian Beret +3", augments={'Enhances "Recycle" effect',}},
+    body="Amini Caban +3",
+    hands="Amini Glove. +3",
+    legs="Amini Bragues +3",
+    feet="Amini Bottillons +3",
+    neck="Iskur Gorget",
+    waist="Quelling B. Quiver",
+    left_ear="Telos Earring",
+    right_ear={ name="Amini Earring +2", augments={'System: 1 ID: 1676 Val: 0','Accuracy+16','Mag. Acc.+16','Crit.hit rate+6','STR+7 AGI+7',}},
+    left_ring="Chirich Ring +1",
+    right_ring={ name="Cacoethic Ring +1", augments={'Path: A',}},
+    back={ name="Belenus's Cape", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dual Wield"+10','Damage taken-5%',}},
+}

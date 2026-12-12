@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Contemplator +1", augments={'Path: A',}},
+    sub="Enki Strap",
+    ammo="Pemphredo Tathlum",
+    head="Befouled Crown",
+    body={ name="Vanya Robe", augments={'HP+50','MP+50','"Refresh"+2',}},
+    hands="Bunzi's Gloves",
+    legs="Bunzi's Pants",
+    feet="Bunzi's Sabots",
+    neck="Eddy Necklace",
+    waist="Eschan Stone",
+    left_ear="Digni. Earring",
+    right_ear={ name="Ebers Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+7','Mag. Acc.+7',}},
+    left_ring="Stikini Ring +1",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back={ name="Aurist's Cape +1", augments={'Path: A',}},
+}

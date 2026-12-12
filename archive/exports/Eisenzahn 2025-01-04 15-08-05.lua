@@ -1,0 +1,17 @@
+sets.exported={
+    main="C. Palug Hammer",
+    sub="Ammurapi Shield",
+    ammo="Staunch Tathlum",
+    head={ name="Bunzi's Hat", augments={'Path: A',}},
+    body="Shango Robe",
+    hands="Volte Gloves",
+    legs="Volte Brais",
+    feet="Regal Pumps",
+    neck={ name="Clr. Torque +1", augments={'Path: A',}},
+    waist="Embla Sash",
+    left_ear="Malignance Earring",
+    right_ear={ name="Ebers Earring +2", augments={'System: 1 ID: 1676 Val: 0','Accuracy+16','Mag. Acc.+16','Damage taken-6%','STR+7 MND+7',}},
+    left_ring="Kishar Ring",
+    right_ring="Naji's Loop",
+    back={ name="Fi Follet Cape +1", augments={'Path: A',}},
+}

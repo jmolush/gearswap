@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Mpaca's Staff", augments={'Path: A',}},
+    sub="Khonsu",
+    ammo={ name="Epitaph", augments={'Path: A',}},
+    head="Beckoner's Horn +3",
+    body={ name="Shomonjijoe +1", augments={'Path: A',}},
+    hands={ name="Asteria Mitts +1", augments={'Path: A',}},
+    legs={ name="Assid. Pants +1", augments={'Path: A',}},
+    feet="Herald's Gaiters",
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist="Fucho-no-Obi",
+    left_ear="Sanare Earring",
+    right_ear={ name="Beck. Earring +2", augments={'System: 1 ID: 1676 Val: 0','Pet: Accuracy+16 Pet: Rng. Acc.+16','Pet: Mag. Acc.+16','Damage taken-6%','Pet: "Store TP"+6',}},
+    left_ring="Defending Ring",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back="Moonbeam Cape",
+}

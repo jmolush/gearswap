@@ -1,0 +1,17 @@
+sets.exported={
+    main="Bunzi's Rod",
+    sub="Ammurapi Shield",
+    ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
+    head={ name="Peda. M.Board +2", augments={'Enh. "Altruism" and "Focalization"',}},
+    body="Arbatel Gown +2",
+    hands="Arbatel Bracers +2",
+    legs="Agwu's Slops",
+    feet="Arbatel Loafers +2",
+    neck={ name="Argute Stole +1", augments={'Path: A',}},
+    waist={ name="Acuity Belt +1", augments={'Path: A',}},
+    left_ear="Regal Earring",
+    right_ear="Friomisi Earring",
+    left_ring="Stikini Ring +1",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back={ name="Lugh's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Damage taken-5%',}},
+}

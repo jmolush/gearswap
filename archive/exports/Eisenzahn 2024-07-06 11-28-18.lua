@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Espiritus", augments={'Summoning magic skill +15','Pet: Mag. Acc.+30','Pet: Damage taken -4%',}},
+    sub="Khonsu",
+    ammo="Staunch Tathlum",
+    head="Beckoner's Horn +2",
+    body={ name="Shomonjijoe +1", augments={'Path: A',}},
+    hands={ name="Asteria Mitts +1", augments={'Path: A',}},
+    legs={ name="Assid. Pants +1", augments={'Path: A',}},
+    feet="Herald's Gaiters",
+    neck={ name="Smn. Collar +1", augments={'Path: A',}},
+    waist="Fucho-no-Obi",
+    left_ear="Sanare Earring",
+    right_ear={ name="Beck. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Pet: Accuracy+13 Pet: Rng. Acc.+13','Pet: Mag. Acc.+13','Damage taken-4%',}},
+    left_ring="Defending Ring",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back="Moonbeam Cape",
+}

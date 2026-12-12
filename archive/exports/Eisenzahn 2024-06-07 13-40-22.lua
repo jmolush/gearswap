@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Aettir", augments={'Accuracy+70','Mag. Evasion+50','Weapon skill damage +10%',}},
+    sub="Utu Grip",
+    ammo="Staunch Tathlum",
+    head="Erilaz Galea +3",
+    body="Runeist Coat +3",
+    hands="Regal Gauntlets",
+    legs={ name="Herculean Trousers", augments={'Sklchn.dmg.+2%','Attack+3','"Refresh"+2','Mag. Acc.+6 "Mag.Atk.Bns."+6',}},
+    feet="Erilaz Greaves +3",
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist="Plat. Mog. Belt",
+    left_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
+    right_ear={ name="Erilaz Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Damage taken-3%',}},
+    left_ring="Moonbeam Ring",
+    right_ring={ name="Gelatinous Ring +1", augments={'Path: A',}},
+    back="Moonbeam Cape",
+}

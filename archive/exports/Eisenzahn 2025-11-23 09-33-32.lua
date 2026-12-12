@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Dolichenus",
+    sub="Ikenga's Axe",
+    ammo="Staunch Tathlum +1",
+    head="Malignance Chapeau",
+    body="Adamantite Armor",
+    hands="Gleti's Gauntlets",
+    legs="Malignance Tights",
+    feet="Malignance Boots",
+    neck="Loricate Torque +1",
+    waist="Null Belt",
+    left_ear="Sanare Earring",
+    right_ear={ name="Nukumi Earring +2", augments={'System: 1 ID: 1676 Val: 0','Accuracy+16','Mag. Acc.+16','Pet: "Dbl. Atk."+8','STR+7 CHR+7',}},
+    left_ring="Murky Ring",
+    right_ring="Gelatinous Ring +1",
+    back="Moonbeam Cape",
+}

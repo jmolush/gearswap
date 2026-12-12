@@ -1,0 +1,17 @@
+sets.exported={
+    main="Oranyan",
+    sub="Willpower Grip",
+    ammo="Pemphredo Tathlum",
+    head={ name="Vanya Hood", augments={'MP+50','"Fast Cast"+10','Haste+2%',}},
+    body="Chironic Doublet",
+    hands="Inyan. Dastanas +1",
+    legs={ name="Vanya Slops", augments={'MND+10','Spell interruption rate down +15%','"Conserve MP"+6',}},
+    feet={ name="Vanya Clogs", augments={'"Cure" potency +5%','"Cure" spellcasting time -15%','"Conserve MP"+6',}},
+    neck="Clr. Torque +1",
+    waist="Porous Rope",
+    left_ear="Nourish. Earring +1",
+    right_ear="Mendi. Earring",
+    left_ring="Mephitas's Ring +1",
+    right_ring="Metamor. Ring +1",
+    back="Perimede Cape",
+}

@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Marin Staff +1", augments={'Path: A',}},
+    sub="Enki Strap",
+    ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
+    head={ name="Vanya Hood", augments={'MP+50','"Fast Cast"+10','Haste+2%',}},
+    body="Jhakri Robe +2",
+    hands="Jhakri Cuffs +2",
+    legs="Aya. Cosciales +2",
+    feet="Jhakri Pigaches +2",
+    neck={ name="Dls. Torque +1", augments={'Path: A',}},
+    waist="Embla Sash",
+    left_ear="Snotra Earring",
+    right_ear="Mendi. Earring",
+    left_ring="Kishar Ring",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back={ name="Fi Follet Cape +1", augments={'Path: A',}},
+}

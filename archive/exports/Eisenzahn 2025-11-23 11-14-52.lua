@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Dolichenus",
+    sub="Ossifier's Shield",
+    ammo="Coiste Bodhar",
+    head="Malignance Chapeau",
+    body="Malignance Tabard",
+    hands="Gleti's Gauntlets",
+    legs="Malignance Tights",
+    feet="Malignance Boots",
+    neck="Null Loop",
+    waist="Sailfi Belt +1",
+    left_ear="Crep. Earring",
+    right_ear={ name="Nukumi Earring +2", augments={'System: 1 ID: 1676 Val: 0','Accuracy+16','Mag. Acc.+16','Pet: "Dbl. Atk."+8','STR+7 CHR+7',}},
+    left_ring="Moonbeam Ring",
+    right_ring="Chirich Ring +1",
+    back="Null Shawl",
+}

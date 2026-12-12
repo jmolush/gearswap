@@ -1,0 +1,17 @@
+sets.exported={
+    main="Naegling",
+    sub={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}},
+    range="Gjallarhorn",
+    head="Bunzi's Hat",
+    body="Fili Hongreline +2",
+    hands="Bunzi's Gloves",
+    legs="Bunzi's Pants",
+    feet="Fili Cothurnes +2",
+    neck={ name="Bard's Charm +2", augments={'Path: A',}},
+    waist="Null Belt",
+    left_ear="Infused Earring",
+    right_ear="Alabaster Earring",
+    left_ring="Murky Ring",
+    right_ring="Defending Ring",
+    back={ name="Intarabus's Cape", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%',}},
+}

@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Bunzi's Rod", augments={'Path: A',}},
+    sub="Ammurapi Shield",
+    ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
+    head="Azimuth Hood +2",
+    body="Azimuth Coat +3",
+    hands={ name="Agwu's Gages", augments={'Path: A',}},
+    legs="Azimuth Tights +3",
+    feet={ name="Agwu's Pigaches", augments={'Path: A',}},
+    neck={ name="Bagua Charm +2", augments={'Path: A',}},
+    waist="Fucho-no-Obi",
+    left_ear="Malignance Earring",
+    right_ear="Regal Earring",
+    left_ring="Freke Ring",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back={ name="Nantosuelta's Cape", augments={'HP+60','Eva.+20 /Mag. Eva.+20','Pet: "Regen"+10','Damage taken-5%',}},
+}

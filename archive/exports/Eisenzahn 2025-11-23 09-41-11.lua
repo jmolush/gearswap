@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Dolichenus",
+    sub="Ikenga's Axe",
+    ammo="Staunch Tathlum +1",
+    head="Gleti's Mask",
+    body="Gleti's Cuirass",
+    hands="Gleti's Gauntlets",
+    legs="Gleti's Breeches",
+    feet="Gleti's Boots",
+    neck="Null Loop",
+    waist="Incarnation Sash",
+    left_ear="Crep. Earring",
+    right_ear={ name="Nukumi Earring +2", augments={'System: 1 ID: 1676 Val: 0','Accuracy+16','Mag. Acc.+16','Pet: "Dbl. Atk."+8','STR+7 CHR+7',}},
+    left_ring="Chirich Ring +1",
+    right_ring="C. Palug Ring",
+    back="Moonbeam Cape",
+}

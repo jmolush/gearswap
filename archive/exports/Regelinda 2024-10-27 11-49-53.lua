@@ -1,0 +1,17 @@
+sets.exported={
+    main="Mpaca's Staff",
+    sub="Enki Strap",
+    ammo="Pemphredo Tathlum",
+    head="Befouled Crown",
+    body="Ebers Bliaut +2",
+    hands="Bunzi's Gloves",
+    legs="Assid. Pants +1",
+    feet="Herald's Gaiters",
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist="Fucho-no-Obi",
+    left_ear={ name="Nourish. Earring +1", augments={'Path: A',}},
+    right_ear="Regal Earring",
+    left_ring="Woltaris Ring",
+    right_ring="Stikini Ring +1",
+    back={ name="Alaunus's Cape", augments={'MND+20','Eva.+20 /Mag. Eva.+20','Enmity-10','Damage taken-5%',}},
+}

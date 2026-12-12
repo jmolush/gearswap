@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Marin Staff +1", augments={'Path: A',}},
+    sub="Kaja Grip",
+    ammo="Pemphredo Tathlum",
+    head="Jhakri Coronal +2",
+    body="Jhakri Robe +2",
+    hands="Jhakri Cuffs +2",
+    legs="Jhakri Slops +2",
+    feet="Jhakri Pigaches +2",
+    neck={ name="Argute Stole +1", augments={'Path: A',}},
+    waist="Embla Sash",
+    left_ear="Friomisi Earring",
+    right_ear="Digni. Earring",
+    left_ring="Kishar Ring",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back={ name="Fi Follet Cape +1", augments={'Path: A',}},
+}

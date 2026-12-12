@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Opashoro",
+    sub="Khonsu",
+    ammo="Staunch Tathlum +1",
+    head={ name="Merlinic Hood", augments={'Weapon skill damage +4%','Enmity-3','"Refresh"+2','Accuracy+10 Attack+10',}},
+    body="Wicce Coat +3",
+    hands={ name="Merlinic Dastanas", augments={'MND+1','Enmity-3','"Refresh"+2','Accuracy+8 Attack+8',}},
+    legs={ name="Merlinic Shalwar", augments={'AGI+9','"Mag.Atk.Bns."+25','"Refresh"+2',}},
+    feet="Herald's Gaiters",
+    neck="Loricate Torque +1",
+    waist="Fucho-no-Obi",
+    left_ear="Sanare Earring",
+    right_ear={ name="Wicce Earring +2", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+16','Enmity-6','INT+7 MND+7',}},
+    left_ring="Stikini Ring +1",
+    right_ring="Defending Ring",
+    back={ name="Taranus's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Damage taken-5%',}},
+}

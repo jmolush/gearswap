@@ -1,0 +1,17 @@
+sets.exported={
+    main="Chatoyant Staff",
+    sub="Enki Strap",
+    range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
+    head="Befouled Crown",
+    body="Jhakri Robe +2",
+    hands={ name="Merlinic Dastanas", augments={'MND+9','Weapon Skill Acc.+2','"Refresh"+1','Accuracy+2 Attack+2','Mag. Acc.+10 "Mag.Atk.Bns."+10',}},
+    legs="Assiduity Pants",
+    feet="Battlecast Gaiters",
+    neck="Unmoving Collar",
+    waist="Embla Sash",
+    left_ear="Friomisi Earring",
+    right_ear="Mendi. Earring",
+    left_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    right_ring={ name="Mephitas's Ring +1", augments={'Path: A',}},
+    back={ name="Nantosuelta's Cape", augments={'VIT+20','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Pet: "Regen"+10','Pet: "Regen"+5',}},
+}

@@ -1,0 +1,17 @@
+sets.exported={
+    main="Agwu's Claymore",
+    sub="Utu Grip",
+    ammo={ name="Coiste Bodhar", augments={'Path: A',}},
+    head="Hjarrandi Helm",
+    body="Dagon Breast.",
+    hands={ name="Sakpata's Gauntlets", augments={'Path: A',}},
+    legs={ name="Odyssean Cuisses", augments={'"Mag.Atk.Bns."+22','Accuracy+1','"Refresh"+1',}},
+    feet="Volte Sollerets",
+    neck="Rep. Plat. Medal",
+    waist="Ioskeha Belt +1",
+    left_ear={ name="Schere Earring", augments={'Path: A',}},
+    right_ear={ name="Heath. Earring +2", augments={'System: 1 ID: 1676 Val: 0','Accuracy+16','Mag. Acc.+16','Weapon skill damage +3%','STR+7 INT+7',}},
+    left_ring="Chirich Ring +1",
+    right_ring="Niqmaddu Ring",
+    back="Moonbeam Cape",
+}

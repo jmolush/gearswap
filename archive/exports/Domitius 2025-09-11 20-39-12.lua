@@ -1,0 +1,17 @@
+sets.exported={
+    main="Naegling",
+    sub={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}},
+    range={ name="Linos", augments={'Accuracy+15','"Store TP"+3','Quadruple Attack +2',}},
+    head="Aya. Zucchetto +2",
+    body="Ayanmo Corazza +2",
+    hands="Bunzi's Gloves",
+    legs="Bunzi's Pants",
+    feet="Bunzi's Sabots",
+    neck={ name="Bard's Charm +2", augments={'Path: A',}},
+    waist={ name="Sailfi Belt +1", augments={'Path: A',}},
+    left_ear="Infused Earring",
+    right_ear="Enchntr. Earring +1",
+    left_ring="Defending Ring",
+    right_ring="Chirich Ring +1",
+    back={ name="Intarabus's Cape", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dual Wield"+10','Damage taken-5%',}},
+}

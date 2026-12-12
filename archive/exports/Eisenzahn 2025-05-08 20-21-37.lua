@@ -1,0 +1,18 @@
+sets.exported={
+    main={ name="Rostam", augments={'Path: C',}},
+    sub="Nusku Shield",
+    range={ name="Death Penalty", augments={'Path: A',}},
+    ammo="Chrono Bullet",
+    head="Chass. Tricorne +3",
+    body={ name="Herculean Vest", augments={'"Cure" potency +2%','"Store TP"+4','"Fast Cast"+7','Accuracy+14 Attack+14',}},
+    hands="Chasseur's Gants +3",
+    legs="Chas. Culottes +3",
+    feet="Chass. Bottes +3",
+    neck={ name="Comm. Charm +2", augments={'Path: A',}},
+    waist="Orpheus's Sash",
+    left_ear="Sanare Earring",
+    right_ear={ name="Chas. Earring +2", augments={'System: 1 ID: 1676 Val: 0','Accuracy+16','Mag. Acc.+16','Crit.hit rate+6','STR+7 AGI+7',}},
+    left_ring={ name="Cacoethic Ring +1", augments={'Path: A',}},
+    right_ring="Chirich Ring +1",
+    back={ name="Camulus's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dbl.Atk."+10','Damage taken-5%',}},
+}

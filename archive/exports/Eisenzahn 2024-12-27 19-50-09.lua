@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Mpaca's Staff", augments={'Path: A',}},
+    sub="Khonsu",
+    ammo="Staunch Tathlum",
+    head="Azimuth Hood +2",
+    body="Azimuth Coat +3",
+    hands={ name="Bagua Mitaines +3", augments={'Enhances "Curative Recantation" effect',}},
+    legs={ name="Nyame Flanchard", augments={'Path: B',}},
+    feet={ name="Nyame Sollerets", augments={'Path: B',}},
+    neck={ name="Bagua Charm +2", augments={'Path: A',}},
+    waist="Fucho-no-Obi",
+    left_ear="Regal Earring",
+    right_ear={ name="Azimuth Earring +1", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+12','Damage taken-4%',}},
+    left_ring="Defending Ring",
+    right_ring="Stikini Ring +1",
+    back="Moonbeam Cape",
+}

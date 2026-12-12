@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Masamune",
+    sub="Utu Grip",
+    ammo="Coiste Bodhar",
+    head="Wakido Kabuto +3",
+    body="Kasuga Domaru +3",
+    hands="Kasuga Kote +3",
+    legs="Kasuga Haidate +3",
+    feet="Kas. Sune-Ate +3",
+    neck="Rep. Plat. Medal",
+    waist="Null Belt",
+    left_ear="Schere Earring",
+    right_ear={ name="Kasuga Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+15','Mag. Acc.+15','Weapon skill damage +3%',}},
+    left_ring="Chirich Ring +1",
+    right_ring="Niqmaddu Ring",
+    back={ name="Smertrios's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Store TP"+10','Damage taken-5%',}},
+}

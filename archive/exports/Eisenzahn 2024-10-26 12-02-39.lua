@@ -1,0 +1,17 @@
+sets.exported={
+    main="Daybreak",
+    sub="Ammurapi Shield",
+    ammo="Staunch Tathlum",
+    head="Befouled Crown",
+    body="Ebers Bliaut +2",
+    hands={ name="Chironic Gloves", augments={'AGI+2','INT+4','"Refresh"+2','Accuracy+3 Attack+3','Mag. Acc.+15 "Mag.Atk.Bns."+15',}},
+    legs={ name="Chironic Hose", augments={'STR+7','Pet: INT+8','"Refresh"+2',}},
+    feet="Herald's Gaiters",
+    neck={ name="Clr. Torque +1", augments={'Path: A',}},
+    waist="Plat. Mog. Belt",
+    left_ear="Sanare Earring",
+    right_ear={ name="Ebers Earring +2", augments={'System: 1 ID: 1676 Val: 0','Accuracy+16','Mag. Acc.+16','Damage taken-6%','STR+7 MND+7',}},
+    left_ring="Stikini Ring +1",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back="Moonbeam Cape",
+}

@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Marin Staff +1", augments={'Path: A',}},
+    sub="Khonsu",
+    ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
+    head="Ea Hat +1",
+    body="Agwu's Robe",
+    hands="Agwu's Gages",
+    legs="Agwu's Slops",
+    feet="Jhakri Pigaches +2",
+    neck="Eddy Necklace",
+    waist="Eschan Stone",
+    left_ear="Friomisi Earring",
+    right_ear={ name="Azimuth Earring +1", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+12','Damage taken-4%',}},
+    left_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    right_ring="Persis Ring",
+    back={ name="Aurist's Cape +1", augments={'Path: A',}},
+}

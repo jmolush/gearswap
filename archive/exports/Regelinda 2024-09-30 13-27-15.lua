@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Contemplator +1", augments={'Path: A',}},
+    sub="Enki Strap",
+    ammo="Regal Gem",
+    head={ name="Telchine Cap", augments={'Enh. Mag. eff. dur. +9',}},
+    body="Councilor's Garb",
+    hands={ name="Telchine Gloves", augments={'Enh. Mag. eff. dur. +9',}},
+    legs={ name="Telchine Braconi", augments={'Enh. Mag. eff. dur. +10',}},
+    feet={ name="Telchine Pigaches", augments={'Enh. Mag. eff. dur. +10',}},
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist="Embla Sash",
+    left_ear="Snotra Earring",
+    right_ear={ name="Lethargy Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+6','Mag. Acc.+6',}},
+    left_ring="Stikini Ring +1",
+    right_ring="Woltaris Ring",
+    back={ name="Sucellos's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Damage taken-5%',}},
+}

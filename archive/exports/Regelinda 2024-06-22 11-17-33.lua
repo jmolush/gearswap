@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Contemplator +1", augments={'Path: A',}},
+    sub="Enki Strap",
+    ammo="Regal Gem",
+    head="Bunzi's Hat",
+    body="Lethargy Sayon +2",
+    hands="Jhakri Cuffs +2",
+    legs="Leth. Fuseau +2",
+    feet="Leth. Houseaux +2",
+    neck="Eddy Necklace",
+    waist={ name="Acuity Belt +1", augments={'Path: A',}},
+    left_ear="Sherida Earring",
+    right_ear="Digni. Earring",
+    left_ring="Stikini Ring +1",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back={ name="Sucellos's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Damage taken-5%',}},
+}

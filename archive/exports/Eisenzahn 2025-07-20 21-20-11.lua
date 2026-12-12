@@ -1,0 +1,17 @@
+sets.exported={
+    main="Sakpata's Sword",
+    sub="Prime Shield",
+    ammo="Staunch Tathlum",
+    head="Chev. Armet +3",
+    body="Rev. Surcoat +3",
+    hands="Regal Gauntlets",
+    legs="Chev. Cuisses +3",
+    feet="Rev. Leggings +3",
+    neck={ name="Kgt. Beads +1", augments={'Path: A',}},
+    waist="Plat. Mog. Belt",
+    left_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
+    right_ear={ name="Chev. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+15','Mag. Acc.+15','Damage taken-5%',}},
+    left_ring="Moonbeam Ring",
+    right_ring={ name="Gelatinous Ring +1", augments={'Path: A',}},
+    back={ name="Weard Mantle", augments={'VIT+4','DEX+1','Enmity+1','Phalanx +4',}},
+}

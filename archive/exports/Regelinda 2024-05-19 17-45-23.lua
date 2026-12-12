@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Marin Staff +1", augments={'Path: A',}},
+    sub="Enki Strap",
+    ammo="Regal Gem",
+    head={ name="Vanya Hood", augments={'MP+50','"Fast Cast"+10','Haste+2%',}},
+    body={ name="Chironic Doublet", augments={'Pet: Mag. Acc.+12','"Mag.Atk.Bns."+23','Mag. Acc.+1 "Mag.Atk.Bns."+1',}},
+    hands={ name="Vanya Cuffs", augments={'MP+50','"Cure" potency +7%','Enmity-6',}},
+    legs={ name="Vanya Slops", augments={'MND+10','Spell interruption rate down +15%','"Conserve MP"+6',}},
+    feet={ name="Vanya Clogs", augments={'"Cure" potency +5%','"Cure" spellcasting time -15%','"Conserve MP"+6',}},
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist="Porous Rope",
+    left_ear="Snotra Earring",
+    right_ear="Mendi. Earring",
+    left_ring={ name="Mephitas's Ring +1", augments={'Path: A',}},
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back="Oretan. Cape +1",
+}

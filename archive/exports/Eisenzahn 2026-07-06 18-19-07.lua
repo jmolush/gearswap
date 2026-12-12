@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Gleti's Knife",
+    sub="Crepuscular Knife",
+    ammo="Coiste Bodhar",
+    head="Malignance Chapeau",
+    body="Malignance Tabard",
+    hands={ name="Adhemar Wrist. +1", augments={'DEX+12','AGI+12','Accuracy+20',}},
+    legs={ name="Herculean Trousers", augments={'Sklchn.dmg.+2%','Attack+3','"Refresh"+2','Mag. Acc.+6 "Mag.Atk.Bns."+6',}},
+    feet="Malignance Boots",
+    neck="Iskur Gorget",
+    waist="Null Belt",
+    left_ear="Sherida Earring",
+    right_ear={ name="Skulk. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+14','Mag. Acc.+14','"Store TP"+5',}},
+    left_ring="Murky Ring",
+    right_ring="Chirich Ring +1",
+    back="Moonbeam Cape",
+}

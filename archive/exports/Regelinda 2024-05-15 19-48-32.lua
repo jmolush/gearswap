@@ -1,0 +1,17 @@
+sets.exported={
+    main="Demers. Degen +1",
+    sub="Sors Shield",
+    ammo="Pemphredo Tathlum",
+    head="Aya. Zucchetto +2",
+    body="Ayanmo Corazza +2",
+    hands="Aya. Manopolas +1",
+    legs="Aya. Cosciales +2",
+    feet="Battlecast Gaiters",
+    neck="Bathy Choker",
+    waist="Porous Rope",
+    left_ear="Thureous Earring",
+    right_ear="Digni. Earring",
+    left_ring="Ayanmo Ring",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back={ name="Sucellos's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','"Mag.Atk.Bns."+10','Damage taken-5%',}},
+}

@@ -1,0 +1,17 @@
+sets.exported={
+    main="Oranyan",
+    sub="Enki Strap",
+    ammo="Pemphredo Tathlum",
+    head="Befouled Crown",
+    body={ name="Viti. Tabard +3", augments={'Enhances "Chainspell" effect',}},
+    hands="Atrophy Gloves +2",
+    legs="Bunzi's Pants",
+    feet="Leth. Houseaux +2",
+    neck={ name="Dls. Torque +1", augments={'Path: A',}},
+    waist="Embla Sash",
+    left_ear="Snotra Earring",
+    right_ear="Mendi. Earring",
+    left_ring={ name="Mephitas's Ring +1", augments={'Path: A',}},
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back={ name="Ghostfyre Cape", augments={'Enfb.mag. skill +9','Enha.mag. skill +3','Mag. Acc.+7','Enh. Mag. eff. dur. +17',}},
+}

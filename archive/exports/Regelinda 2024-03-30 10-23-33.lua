@@ -1,0 +1,17 @@
+sets.exported={
+    main="Marin Staff +1",
+    sub="Willpower Grip",
+    ammo="Pemphredo Tathlum",
+    head={ name="Vanya Hood", augments={'MP+50','"Fast Cast"+10','Haste+2%',}},
+    body="Jhakri Robe +2",
+    hands={ name="Vanya Cuffs", augments={'MP+50','"Cure" potency +7%','Enmity-6',}},
+    legs="Aya. Cosciales +2",
+    feet={ name="Vanya Clogs", augments={'"Cure" potency +5%','"Cure" spellcasting time -15%','"Conserve MP"+6',}},
+    neck="Dls. Torque +1",
+    waist="Embla Sash",
+    left_ear="Digni. Earring",
+    right_ear="Mendi. Earring",
+    left_ring="Mephitas's Ring +1",
+    right_ring="Metamor. Ring +1",
+    back={ name="Sucellos's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','"Mag.Atk.Bns."+10',}},
+}

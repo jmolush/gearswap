@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Daybreak",
+    sub="Ammurapi Shield",
+    ammo="Staunch Tathlum +1",
+    head="Viti. Chapeau +3",
+    body="Lethargy Sayon +3",
+    hands={ name="Chironic Gloves", augments={'AGI+2','INT+4','"Refresh"+2','Accuracy+3 Attack+3','Mag. Acc.+15 "Mag.Atk.Bns."+15',}},
+    legs={ name="Carmine Cuisses +1", augments={'Accuracy+20','Attack+12','"Dual Wield"+6',}},
+    feet="Malignance Boots",
+    neck="Loricate Torque +1",
+    waist="Fucho-no-Obi",
+    left_ear="Etiolation Earring",
+    right_ear="Alabaster Earring",
+    left_ring="Stikini Ring +1",
+    right_ring="Murky Ring",
+    back={ name="Ghostfyre Cape", augments={'Enfb.mag. skill +6','Enha.mag. skill +10','Mag. Acc.+3','Enh. Mag. eff. dur. +18',}},
+}

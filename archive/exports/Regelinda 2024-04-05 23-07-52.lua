@@ -1,0 +1,17 @@
+sets.exported={
+    main="Marin Staff +1",
+    sub="Tokko Grip",
+    ammo="Pemphredo Tathlum",
+    head="Jhakri Coronal +1",
+    body="Jhakri Robe +2",
+    hands="Merlinic Dastanas",
+    legs="Mallquis Trews +1",
+    feet="Skaoi Boots",
+    neck="Argute Stole +1",
+    waist="Embla Sash",
+    left_ear="Digni. Earring",
+    right_ear="Mendi. Earring",
+    left_ring="Metamor. Ring +1",
+    right_ring="Mephitas's Ring +1",
+    back={ name="Lugh's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+7','"Mag.Atk.Bns."+10',}},
+}

@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Queller Rod", augments={'Healing magic skill +15','"Cure" potency +10%','"Cure" spellcasting time -7%',}},
+    sub="Ammurapi Shield",
+    ammo="Pemphredo Tathlum",
+    head="Ebers Cap +2",
+    body="Ebers Bliaut +2",
+    hands={ name="Vanya Cuffs", augments={'MP+50','"Cure" potency +7%','Enmity-6',}},
+    legs="Ebers Pant. +2",
+    feet={ name="Vanya Clogs", augments={'"Cure" potency +5%','"Cure" spellcasting time -15%','"Conserve MP"+6',}},
+    neck={ name="Clr. Torque +1", augments={'Path: A',}},
+    waist="Embla Sash",
+    left_ear={ name="Nourish. Earring +1", augments={'Path: A',}},
+    right_ear="Mendi. Earring",
+    left_ring={ name="Mephitas's Ring +1", augments={'Path: A',}},
+    right_ring="Stikini Ring +1",
+    back={ name="Aurist's Cape +1", augments={'Path: A',}},
+}

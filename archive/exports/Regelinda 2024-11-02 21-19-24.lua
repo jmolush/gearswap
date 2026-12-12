@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Crocea Mors", augments={'Path: C',}},
+    sub={ name="Demers. Degen +1", augments={'Path: A',}},
+    ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
+    head={ name="Bunzi's Hat", augments={'Path: A',}},
+    body="Ayanmo Corazza +2",
+    hands={ name="Bunzi's Gloves", augments={'Path: A',}},
+    legs={ name="Nyame Flanchard", augments={'Path: B',}},
+    feet={ name="Nyame Sollerets", augments={'Path: B',}},
+    neck="Anu Torque",
+    waist={ name="Sailfi Belt +1", augments={'Path: A',}},
+    left_ear="Sherida Earring",
+    right_ear={ name="Lethargy Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+9','Mag. Acc.+9',}},
+    left_ring="Ilabrat Ring",
+    right_ring="Ayanmo Ring",
+    back={ name="Sucellos's Cape", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dual Wield"+10','Damage taken-5%',}},
+}

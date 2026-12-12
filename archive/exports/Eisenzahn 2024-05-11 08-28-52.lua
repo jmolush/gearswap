@@ -1,0 +1,17 @@
+sets.exported={
+    main="Mpaca's Staff",
+    sub="Khonsu",
+    ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
+    head="Befouled Crown",
+    body="Wicce Coat +3",
+    hands="Volte Gloves",
+    legs={ name="Merlinic Shalwar", augments={'INT+10','DEX+15','"Refresh"+1','Accuracy+16 Attack+16','Mag. Acc.+2 "Mag.Atk.Bns."+2',}},
+    feet="Herald's Gaiters",
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist="Eschan Stone",
+    left_ear="Malignance Earring",
+    right_ear="Regal Earring",
+    left_ring="Stikini Ring +1",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back={ name="Taranus's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10',}},
+}

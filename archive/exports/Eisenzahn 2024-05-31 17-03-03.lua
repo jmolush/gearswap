@@ -1,0 +1,16 @@
+sets.exported={
+    main="Karambit",
+    ammo={ name="Coiste Bodhar", augments={'Path: A',}},
+    head={ name="Mpaca's Cap", augments={'Path: A',}},
+    body={ name="Mpaca's Doublet", augments={'Path: A',}},
+    hands={ name="Mpaca's Gloves", augments={'Path: A',}},
+    legs={ name="Mpaca's Hose", augments={'Path: A',}},
+    feet={ name="Mpaca's Boots", augments={'Path: A',}},
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist="Cornelia's Belt",
+    left_ear="Sanare Earring",
+    right_ear={ name="Bhikku Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+13','Mag. Acc.+13','"Store TP"+4',}},
+    left_ring="Defending Ring",
+    right_ring="Chirich Ring +1",
+    back={ name="Mecisto. Mantle", augments={'Cap. Point+47%','Attack+3','DEF+2',}},
+}

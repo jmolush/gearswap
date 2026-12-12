@@ -1,0 +1,17 @@
+sets.exported={
+    main="Mpaca's Staff",
+    sub="Enki Strap",
+    ammo="Pemphredo Tathlum",
+    head="Ebers Cap +2",
+    body="Inyanga Jubbah +2",
+    hands="Bunzi's Gloves",
+    legs="Assid. Pants +1",
+    feet={ name="Regal Pumps +1", augments={'Path: A',}},
+    neck={ name="Clr. Torque +1", augments={'Path: A',}},
+    waist="Embla Sash",
+    left_ear={ name="Nourish. Earring +1", augments={'Path: A',}},
+    right_ear="Regal Earring",
+    left_ring="Kishar Ring",
+    right_ring="Stikini Ring +1",
+    back={ name="Fi Follet Cape +1", augments={'Path: A',}},
+}

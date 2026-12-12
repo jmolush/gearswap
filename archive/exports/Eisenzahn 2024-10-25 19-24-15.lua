@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Rostam", augments={'Path: C',}},
+    range={ name="Death Penalty", augments={'Path: A',}},
+    ammo="Chrono Bullet",
+    head="Chass. Tricorne +3",
+    body="Chasseur's Frac +3",
+    hands="Chasseur's Gants +3",
+    legs="Chas. Culottes +3",
+    feet="Chass. Bottes +3",
+    neck={ name="Comm. Charm +2", augments={'Path: A',}},
+    waist="Kwahu Kachina Belt",
+    left_ear="Crep. Earring",
+    right_ear={ name="Chas. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+13','Mag. Acc.+13','Crit.hit rate+4',}},
+    left_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    right_ring="Stikini Ring +1",
+    back={ name="Camulus's Mantle", augments={'AGI+20','Mag. Acc+20 /Mag. Dmg.+20','AGI+10','Weapon skill damage +10%','Mag. Evasion+15',}},
+}

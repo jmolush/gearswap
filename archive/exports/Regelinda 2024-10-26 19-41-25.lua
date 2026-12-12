@@ -1,0 +1,17 @@
+sets.exported={
+    main="Mpaca's Staff",
+    sub="Khonsu",
+    range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
+    head={ name="Amalric Coif +1", augments={'INT+12','Elem. magic skill +20','Dark magic skill +20',}},
+    body={ name="Bagua Tunic +3", augments={'Enhances "Bolster" effect',}},
+    hands="Geo. Mitaines +2",
+    legs="Geomancy Pants +2",
+    feet={ name="Regal Pumps +1", augments={'Path: A',}},
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist="Embla Sash",
+    left_ear="Regal Earring",
+    right_ear={ name="Azimuth Earring +1", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+12','Damage taken-4%',}},
+    left_ring="Stikini Ring +1",
+    right_ring="Woltaris Ring",
+    back={ name="Fi Follet Cape +1", augments={'Path: A',}},
+}

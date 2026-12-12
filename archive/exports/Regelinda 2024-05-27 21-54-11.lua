@@ -1,0 +1,17 @@
+sets.exported={
+    main="Mpaca's Staff",
+    sub="Enki Strap",
+    ammo="Pemphredo Tathlum",
+    head="Befouled Crown",
+    body="Bunzi's Robe",
+    hands="Bunzi's Gloves",
+    legs="Assiduity Pants",
+    feet="Bunzi's Sabots",
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist="Embla Sash",
+    left_ear="Nourish. Earring +1",
+    right_ear="Mendi. Earring",
+    left_ring="Woltaris Ring",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back={ name="Aurist's Cape +1", augments={'Path: A',}},
+}

@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}},
+    sub={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}},
+    range="Blurred Harp +1",
+    head="Aya. Zucchetto +2",
+    body="Ayanmo Corazza",
+    hands="Aya. Manopolas",
+    legs="Inyanga Shalwar +2",
+    feet="Aya. Gambieras +1",
+    neck="Bard's Charm",
+    waist="Sailfi Belt +1",
+    left_ear="Infused Earring",
+    right_ear="Pixie Earring",
+    left_ring="Ayanmo Ring",
+    right_ring="Metamor. Ring +1",
+    back={ name="Intarabus's Cape", augments={'DEX+20','Accuracy+20 Attack+20','"Dual Wield"+10','Damage taken-2%',}},
+}

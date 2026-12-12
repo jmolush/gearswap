@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Gleti's Knife", augments={'Path: A',}},
+    sub="Blurred Knife +1",
+    ammo="Yamarang",
+    head={ name="Herculean Helm", augments={'"Mag.Atk.Bns."+15','"Fast Cast"+5','Mag. Acc.+7',}},
+    body="Malignance Tabard",
+    hands={ name="Leyline Gloves", augments={'Accuracy+2','Mag. Acc.+5','"Mag.Atk.Bns."+4',}},
+    legs={ name="Herculean Trousers", augments={'Magic dmg. taken -1%','"Fast Cast"+5','Accuracy+16 Attack+16',}},
+    feet="Malignance Boots",
+    neck="Iskur Gorget",
+    waist={ name="Sailfi Belt +1", augments={'Path: A',}},
+    left_ear="Sherida Earring",
+    right_ear={ name="Skulk. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+12','Mag. Acc.+12','"Store TP"+4',}},
+    left_ring="Defending Ring",
+    right_ring="Weather. Ring",
+    back="Moonbeam Cape",
+}

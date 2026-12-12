@@ -1,0 +1,17 @@
+sets.exported={
+    main="Mpaca's Staff",
+    sub="Khonsu",
+    ammo="Pemphredo Tathlum",
+    head="Befouled Crown",
+    body="Councilor's Garb",
+    hands={ name="Merlinic Dastanas", augments={'MND+9','Weapon Skill Acc.+2','"Refresh"+1','Accuracy+2 Attack+2','Mag. Acc.+10 "Mag.Atk.Bns."+10',}},
+    legs={ name="Chironic Hose", augments={'MND+2','"Mag.Atk.Bns."+18','"Refresh"+1','Accuracy+7 Attack+7',}},
+    feet="Herald's Gaiters",
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist="Fucho-no-Obi",
+    left_ear="Friomisi Earring",
+    right_ear={ name="Arbatel Earring", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+9',}},
+    left_ring="Woltaris Ring",
+    right_ring="Stikini Ring +1",
+    back={ name="Lugh's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Damage taken-5%',}},
+}

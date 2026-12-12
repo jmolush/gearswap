@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Gridarvor", augments={'Pet: Accuracy+70','Pet: Attack+70','Pet: "Dbl. Atk."+15',}},
+    sub="Khonsu",
+    ammo={ name="Epitaph", augments={'Path: A',}},
+    head="Beckoner's Horn +2",
+    body={ name="Shomonjijoe +1", augments={'Path: A',}},
+    hands={ name="Asteria Mitts +1", augments={'Path: A',}},
+    legs={ name="Assid. Pants +1", augments={'Path: A',}},
+    feet={ name="Apogee Pumps +1", augments={'MP+80','Pet: "Mag.Atk.Bns."+35','Blood Pact Dmg.+8',}},
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist="Incarnation Sash",
+    left_ear="Evans Earring",
+    right_ear={ name="Beck. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Pet: Accuracy+13 Pet: Rng. Acc.+13','Pet: Mag. Acc.+13','Damage taken-4%',}},
+    left_ring="Defending Ring",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back={ name="Campestres's Cape", augments={'Pet: M.Acc.+20 Pet: M.Dmg.+20','Pet: Magic Damage+10','Pet: Haste+10','Pet: Damage taken -5%',}},
+}

@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Aettir", augments={'Accuracy+70','Mag. Evasion+50','Weapon skill damage +10%',}},
+    sub="Utu Grip",
+    ammo="Staunch Tathlum",
+    head={ name="Fu. Bandeau +3", augments={'Enhances "Battuta" effect',}},
+    body={ name="Herculean Vest", augments={'Attack+23','Magic dmg. taken -2%','Phalanx +3','Mag. Acc.+13 "Mag.Atk.Bns."+13',}},
+    hands={ name="Taeon Gloves", augments={'Phalanx +3',}},
+    legs={ name="Futhark Trousers +3", augments={'Enhances "Inspire" effect',}},
+    feet={ name="Taeon Boots", augments={'Phalanx +3',}},
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist="Plat. Mog. Belt",
+    left_ear={ name="Odnowa Earring +1", augments={'Path: A',}},
+    right_ear={ name="Erilaz Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Damage taken-3%',}},
+    left_ring="Moonbeam Ring",
+    right_ring={ name="Gelatinous Ring +1", augments={'Path: A',}},
+    back="Moonbeam Cape",
+}

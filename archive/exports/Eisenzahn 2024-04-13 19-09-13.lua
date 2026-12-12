@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Kustawi +1", augments={'Path: A',}},
+    sub={ name="Ternion Dagger +1", augments={'Path: A',}},
+    range="Earp",
+    head={ name="Arcadian Beret +3", augments={'Enhances "Recycle" effect',}},
+    body="Amini Caban +3",
+    hands="Amini Glove. +3",
+    legs={ name="Carmine Cuisses +1", augments={'Accuracy+20','Attack+12','"Dual Wield"+6',}},
+    feet="Amini Bottillons +3",
+    neck="Iskur Gorget",
+    waist="Chr. Bul. Pouch",
+    left_ear="Telos Earring",
+    right_ear={ name="Amini Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+13','Mag. Acc.+13','Crit.hit rate+4',}},
+    left_ring="Chirich Ring +1",
+    right_ring={ name="Cacoethic Ring +1", augments={'Path: A',}},
+    back={ name="Belenus's Cape", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dual Wield"+10','Damage taken-5%',}},
+}

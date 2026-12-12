@@ -1,0 +1,17 @@
+sets.exported={
+    main="Bunzi's Rod",
+    sub="Ammurapi Shield",
+    ammo="Pemphredo Tathlum",
+    head={ name="Telchine Cap", augments={'Enh. Mag. eff. dur. +9',}},
+    body={ name="Viti. Tabard +3", augments={'Enhances "Chainspell" effect',}},
+    hands="Atrophy Gloves +2",
+    legs={ name="Telchine Braconi", augments={'Enh. Mag. eff. dur. +10',}},
+    feet={ name="Telchine Pigaches", augments={'Enh. Mag. eff. dur. +10',}},
+    neck={ name="Dls. Torque +1", augments={'Path: A',}},
+    waist="Embla Sash",
+    left_ear="Regal Earring",
+    right_ear={ name="Lethargy Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+9','Mag. Acc.+9',}},
+    left_ring="Stikini Ring +1",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back="Perimede Cape",
+}

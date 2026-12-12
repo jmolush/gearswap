@@ -1,0 +1,17 @@
+sets.exported={
+    main="Bolelabunga",
+    sub="Culminus",
+    ammo="Per. Lucky Egg",
+    head="Bunzi's Hat",
+    body="Ischemia Chasu.",
+    hands="Bunzi's Gloves",
+    legs="Bunzi's Pants",
+    feet="Bunzi's Sabots",
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist="Fucho-no-Obi",
+    left_ear="Enchntr. Earring +1",
+    right_ear={ name="Ebers Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+6','Mag. Acc.+6',}},
+    left_ring="Stikini Ring +1",
+    right_ring="Renaye Ring",
+    back="Aptitude Mantle",
+}

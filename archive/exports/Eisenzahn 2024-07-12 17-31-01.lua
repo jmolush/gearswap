@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Grioavolr", augments={'Blood Pact Dmg.+6','Pet: MND+11','Pet: Mag. Acc.+21','Pet: "Mag.Atk.Bns."+24',}},
+    sub="Khonsu",
+    ammo={ name="Epitaph", augments={'Path: A',}},
+    head={ name="Apogee Crown +1", augments={'MP+80','Pet: "Mag.Atk.Bns."+35','Blood Pact Dmg.+8',}},
+    body={ name="Apo. Dalmatica +1", augments={'MP+80','Pet: "Mag.Atk.Bns."+35','Blood Pact Dmg.+8',}},
+    hands={ name="Merlinic Dastanas", augments={'Pet: Mag. Acc.+22 Pet: "Mag.Atk.Bns."+22','Pet: "Dbl. Atk."+5','Pet: DEX+3','Pet: "Mag.Atk.Bns."+14',}},
+    legs={ name="Enticer's Pants", augments={'MP+10','Pet: Accuracy+3 Pet: Rng. Acc.+3','Pet: Mag. Acc.+2',}},
+    feet={ name="Apogee Pumps +1", augments={'MP+80','Pet: "Mag.Atk.Bns."+35','Blood Pact Dmg.+8',}},
+    neck={ name="Smn. Collar +1", augments={'Path: A',}},
+    waist="Incarnation Sash",
+    left_ear="Lodurr Earring",
+    right_ear={ name="Beck. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Pet: Accuracy+13 Pet: Rng. Acc.+13','Pet: Mag. Acc.+13','Damage taken-4%',}},
+    left_ring="Varar Ring",
+    right_ring="Varar Ring",
+    back={ name="Campestres's Cape", augments={'Pet: M.Acc.+20 Pet: M.Dmg.+20','Pet: Magic Damage+10','Pet: Haste+10','Pet: Damage taken -5%',}},
+}

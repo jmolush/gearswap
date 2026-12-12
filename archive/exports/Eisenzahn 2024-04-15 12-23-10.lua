@@ -1,0 +1,17 @@
+sets.exported={
+    main="Daybreak",
+    sub="Ammurapi Shield",
+    ammo="Savant's Treatise",
+    head="Befouled Crown",
+    body="Arbatel Gown +3",
+    hands="Arbatel Bracers +3",
+    legs="Arbatel Pants +3",
+    feet="Arbatel Loafers +3",
+    neck={ name="Argute Stole +1", augments={'Path: A',}},
+    waist={ name="Obstin. Sash", augments={'Path: A',}},
+    left_ear="Malignance Earring",
+    right_ear="Regal Earring",
+    left_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    right_ring="Stikini Ring +1",
+    back={ name="Aurist's Cape +1", augments={'Path: A',}},
+}

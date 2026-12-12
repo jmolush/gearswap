@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Naegling",
+    sub="Thibron",
+    ammo="Coiste Bodhar",
+    head="Viti. Chapeau +4",
+    body="Councilor's Garb",
+    hands={ name="Merlinic Dastanas", augments={'INT+3','Mag. Acc.+16','"Refresh"+2','Mag. Acc.+16 "Mag.Atk.Bns."+16',}},
+    legs="Carmine Cuisses +1",
+    feet={ name="Merlinic Crackows", augments={'Accuracy+3 Attack+3','"Store TP"+1','"Refresh"+2',}},
+    neck="Loricate Torque +1",
+    waist="Fucho-no-Obi",
+    left_ear="Etiolation Earring",
+    right_ear="Alabaster Earring",
+    left_ring="Stikini Ring +1",
+    right_ring="Woltaris Ring",
+    back={ name="Sucellos's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Damage taken-5%',}},
+}

@@ -1,0 +1,17 @@
+sets.exported={
+    main="Twilight Knife",
+    sub="Joyeuse",
+    ammo="Staunch Tathlum +1",
+    head="Malignance Chapeau",
+    body="Malignance Tabard",
+    hands={ name="Gleti's Gauntlets", augments={'Path: A',}},
+    legs={ name="Gleti's Breeches", augments={'Path: A',}},
+    feet="Malignance Boots",
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist={ name="Sailfi Belt +1", augments={'Path: A',}},
+    left_ear="Etiolation Earring",
+    right_ear="Sanare Earring",
+    left_ring="Defending Ring",
+    right_ring="Chirich Ring +1",
+    back="Null Shawl",
+}

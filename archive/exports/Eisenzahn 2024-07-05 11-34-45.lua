@@ -1,0 +1,17 @@
+sets.exported={
+    main="Marin Staff",
+    sub="Khonsu",
+    ammo="Staunch Tathlum",
+    head={ name="Bunzi's Hat", augments={'Path: A',}},
+    body="Shango Robe",
+    hands="Volte Gloves",
+    legs={ name="Lengo Pants", augments={'INT+7','Mag. Acc.+8','"Mag.Atk.Bns."+7',}},
+    feet="Regal Pumps",
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist="Embla Sash",
+    left_ear="Malignance Earring",
+    right_ear={ name="Beck. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Pet: Accuracy+13 Pet: Rng. Acc.+13','Pet: Mag. Acc.+13','Damage taken-4%',}},
+    left_ring="Weather. Ring",
+    right_ring="Kishar Ring",
+    back={ name="Fi Follet Cape +1", augments={'Path: A',}},
+}

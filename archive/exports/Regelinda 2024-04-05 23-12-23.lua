@@ -1,0 +1,17 @@
+sets.exported={
+    main="Marin Staff +1",
+    sub="Tokko Grip",
+    ammo="Pemphredo Tathlum",
+    head={ name="Vanya Hood", augments={'MP+50','"Fast Cast"+10','Haste+2%',}},
+    body="Jhakri Robe +2",
+    hands={ name="Vanya Cuffs", augments={'MP+50','"Cure" potency +7%','Enmity-6',}},
+    legs="Assiduity Pants",
+    feet="Jhakri Pigaches +2",
+    neck="Argute Stole +1",
+    waist="Embla Sash",
+    left_ear="Digni. Earring",
+    right_ear="Mendi. Earring",
+    left_ring="Metamor. Ring +1",
+    right_ring="Mephitas's Ring +1",
+    back="Aptitude Mantle",
+}

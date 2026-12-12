@@ -1,0 +1,17 @@
+sets.exported={
+    main="Bunzi's Rod",
+    sub="Ammurapi Shield",
+    range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
+    head={ name="Vanya Hood", augments={'MP+50','"Fast Cast"+10','Haste+2%',}},
+    body={ name="Vanya Robe", augments={'HP+50','MP+50','"Refresh"+2',}},
+    hands={ name="Telchine Gloves", augments={'Enh. Mag. eff. dur. +9',}},
+    legs={ name="Vanya Slops", augments={'MND+10','Spell interruption rate down +15%','"Conserve MP"+6',}},
+    feet={ name="Vanya Clogs", augments={'"Cure" potency +5%','"Cure" spellcasting time -15%','"Conserve MP"+6',}},
+    neck={ name="Bagua Charm +2", augments={'Path: A',}},
+    waist="Fucho-no-Obi",
+    left_ear="Mendi. Earring",
+    right_ear={ name="Azimuth Earring +1", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+12','Damage taken-4%',}},
+    left_ring="Stikini Ring +1",
+    right_ring={ name="Mephitas's Ring +1", augments={'Path: A',}},
+    back="Oretan. Cape +1",
+}

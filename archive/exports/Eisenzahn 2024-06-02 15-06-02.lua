@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Rostam", augments={'Path: C',}},
+    sub="Tauret",
+    range={ name="Death Penalty", augments={'Path: A',}},
+    head="Chass. Tricorne +3",
+    body="Chasseur's Frac +3",
+    hands="Chasseur's Gants +3",
+    legs={ name="Carmine Cuisses +1", augments={'Accuracy+20','Attack+12','"Dual Wield"+6',}},
+    feet="Chass. Bottes +3",
+    neck={ name="Comm. Charm +2", augments={'Path: A',}},
+    waist="Orpheus's Sash",
+    left_ear="Telos Earring",
+    right_ear={ name="Chas. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
+    left_ring={ name="Cacoethic Ring +1", augments={'Path: A',}},
+    right_ring="Chirich Ring +1",
+    back={ name="Camulus's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%',}},
+}

@@ -1,0 +1,17 @@
+sets.exported={
+    main="Chatoyant Staff",
+    sub="Enki Strap",
+    ammo="Regal Gem",
+    head={ name="Viti. Chapeau +3", augments={'Enfeebling Magic duration','Magic Accuracy',}},
+    body="Jhakri Robe +2",
+    hands={ name="Merlinic Dastanas", augments={'MND+9','Weapon Skill Acc.+2','"Refresh"+1','Accuracy+2 Attack+2','Mag. Acc.+10 "Mag.Atk.Bns."+10',}},
+    legs="Carmine Cuisses +1",
+    feet="Bunzi's Sabots",
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist="Embla Sash",
+    left_ear="Snotra Earring",
+    right_ear="Mendi. Earring",
+    left_ring="Woltaris Ring",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back={ name="Sucellos's Cape", augments={'MND+20','Mag. Acc+20 /Mag. Dmg.+20','MND+10','Enmity-10',}},
+}

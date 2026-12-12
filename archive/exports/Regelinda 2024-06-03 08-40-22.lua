@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Marin Staff +1", augments={'Path: A',}},
+    sub="Enki Strap",
+    ammo="Regal Gem",
+    head={ name="Viti. Chapeau +3", augments={'Enfeebling Magic duration','Magic Accuracy',}},
+    body="Lethargy Sayon +2",
+    hands="Leth. Gantherots +1",
+    legs={ name="Chironic Hose", augments={'MND+2','"Mag.Atk.Bns."+18','"Refresh"+1','Accuracy+7 Attack+7',}},
+    feet={ name="Vitiation Boots +2", augments={'Immunobreak Chance',}},
+    neck={ name="Dls. Torque +1", augments={'Path: A',}},
+    waist="Embla Sash",
+    left_ear="Snotra Earring",
+    right_ear="Digni. Earring",
+    left_ring="Jhakri Ring",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back={ name="Sucellos's Cape", augments={'MND+20','Mag. Acc+20 /Mag. Dmg.+20','MND+10','Enmity-10',}},
+}

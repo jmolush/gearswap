@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Mpaca's Staff", augments={'Path: A',}},
+    sub="Khonsu",
+    ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
+    head={ name="Merlinic Hood", augments={'Weapon skill damage +4%','Enmity-3','"Refresh"+2','Accuracy+10 Attack+10',}},
+    body="Arbatel Gown +3",
+    hands={ name="Chironic Gloves", augments={'AGI+2','INT+4','"Refresh"+2','Accuracy+3 Attack+3','Mag. Acc.+15 "Mag.Atk.Bns."+15',}},
+    legs={ name="Chironic Hose", augments={'STR+7','Pet: INT+8','"Refresh"+2',}},
+    feet="Herald's Gaiters",
+    neck={ name="Argute Stole +1", augments={'Path: A',}},
+    waist="Embla Sash",
+    left_ear="Malignance Earring",
+    right_ear="Regal Earring",
+    left_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    right_ring="Stikini Ring +1",
+    back={ name="Lugh's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Damage taken-5%',}},
+}

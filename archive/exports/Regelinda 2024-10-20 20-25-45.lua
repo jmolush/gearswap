@@ -1,0 +1,17 @@
+sets.exported={
+    main="Mpaca's Staff",
+    sub="Khonsu",
+    ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
+    head="Befouled Crown",
+    body="Arbatel Gown +2",
+    hands="Agwu's Gages",
+    legs="Agwu's Slops",
+    feet="Arbatel Loafers +2",
+    neck={ name="Argute Stole +1", augments={'Path: A',}},
+    waist="Embla Sash",
+    left_ear="Regal Earring",
+    right_ear={ name="Arbatel Earring", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+9',}},
+    left_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    right_ring="Stikini Ring +1",
+    back={ name="Lugh's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Damage taken-5%',}},
+}

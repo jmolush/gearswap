@@ -1,0 +1,17 @@
+sets.exported={
+    main="Mpaca's Staff",
+    sub="Khonsu",
+    range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
+    head="Befouled Crown",
+    body="Geomancy Tunic +2",
+    hands={ name="Merlinic Dastanas", augments={'MND+9','Weapon Skill Acc.+2','"Refresh"+1','Accuracy+2 Attack+2','Mag. Acc.+10 "Mag.Atk.Bns."+10',}},
+    legs="Assid. Pants +1",
+    feet={ name="Merlinic Crackows", augments={'Pet: VIT+1','"Dual Wield"+1','"Refresh"+1','Accuracy+11 Attack+11','Mag. Acc.+16 "Mag.Atk.Bns."+16',}},
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist="Fucho-no-Obi",
+    left_ear="Mendi. Earring",
+    right_ear={ name="Azimuth Earring +1", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+12','Damage taken-4%',}},
+    left_ring="Stikini Ring +1",
+    right_ring="Woltaris Ring",
+    back={ name="Nantosuelta's Cape", augments={'VIT+20','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Pet: "Regen"+10','Pet: "Regen"+5',}},
+}

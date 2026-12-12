@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Grioavolr", augments={'Blood Pact Dmg.+6','Pet: MND+11','Pet: Mag. Acc.+21','Pet: "Mag.Atk.Bns."+24',}},
+    sub="Khonsu",
+    ammo={ name="Epitaph", augments={'Path: A',}},
+    head={ name="Apogee Crown +1", augments={'MP+80','Pet: "Mag.Atk.Bns."+35','Blood Pact Dmg.+8',}},
+    body="Con. Doublet +2",
+    hands="Con. Bracers +1",
+    legs={ name="Apogee Slacks +1", augments={'Pet: STR+20','Blood Pact Dmg.+14','Pet: "Dbl. Atk."+4',}},
+    feet="Convo. Pigaches +2",
+    neck={ name="Smn. Collar +1", augments={'Path: A',}},
+    waist="Incarnation Sash",
+    left_ear="Lodurr Earring",
+    right_ear={ name="Beck. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Pet: Accuracy+13 Pet: Rng. Acc.+13','Pet: Mag. Acc.+13','Damage taken-4%',}},
+    left_ring="Varar Ring",
+    right_ring="Varar Ring",
+    back={ name="Campestres's Cape", augments={'Pet: M.Acc.+20 Pet: M.Dmg.+20','Pet: Magic Damage+10','Pet: Haste+10','Pet: Damage taken -5%',}},
+}

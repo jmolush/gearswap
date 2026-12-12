@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Crocea Mors", augments={'Path: C',}},
+    sub={ name="Demers. Degen +1", augments={'Path: A',}},
+    ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
+    head={ name="Viti. Chapeau +3", augments={'Enfeebling Magic duration','Magic Accuracy',}},
+    body="Lethargy Sayon +2",
+    hands="Leth. Ganth. +2",
+    legs="Leth. Fuseau +2",
+    feet="Bunzi's Sabots",
+    neck="Eddy Necklace",
+    waist={ name="Sailfi Belt +1", augments={'Path: A',}},
+    left_ear="Sherida Earring",
+    right_ear="Digni. Earring",
+    left_ring="Jhakri Ring",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back={ name="Sucellos's Cape", augments={'MND+20','Mag. Acc+20 /Mag. Dmg.+20','Weapon skill damage +10%',}},
+}

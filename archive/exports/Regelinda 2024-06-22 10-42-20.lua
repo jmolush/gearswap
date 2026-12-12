@@ -1,0 +1,17 @@
+sets.exported={
+    main="Bunzi's Rod",
+    sub="Ammurapi Shield",
+    ammo="Pemphredo Tathlum",
+    head="Befouled Crown",
+    body={ name="Viti. Tabard +3", augments={'Enhances "Chainspell" effect',}},
+    hands="Atrophy Gloves +2",
+    legs="Carmine Cuisses +1",
+    feet="Leth. Houseaux +2",
+    neck={ name="Dls. Torque +1", augments={'Path: A',}},
+    waist="Olympus Sash",
+    left_ear="Snotra Earring",
+    right_ear={ name="Lethargy Earring", augments={'System: 1 ID: 1676 Val: 0','Accuracy+7','Mag. Acc.+7',}},
+    left_ring="Stikini Ring +1",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back={ name="Ghostfyre Cape", augments={'Enfb.mag. skill +9','Enha.mag. skill +3','Mag. Acc.+7','Enh. Mag. eff. dur. +17',}},
+}

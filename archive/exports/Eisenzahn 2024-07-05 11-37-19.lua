@@ -1,0 +1,17 @@
+sets.exported={
+    main="Daybreak",
+    sub="Ammurapi Shield",
+    ammo="Staunch Tathlum",
+    head={ name="Telchine Cap", augments={'Mag. Acc.+21','"Regen"+2','Enh. Mag. eff. dur. +8',}},
+    body={ name="Telchine Chas.", augments={'Mag. Acc.+22','"Regen"+2','Enh. Mag. eff. dur. +10',}},
+    hands={ name="Telchine Gloves", augments={'Mag. Acc.+25','"Regen"+1','Enh. Mag. eff. dur. +8',}},
+    legs={ name="Telchine Braconi", augments={'Mag. Acc.+20','"Regen"+2','Enh. Mag. eff. dur. +9',}},
+    feet={ name="Telchine Pigaches", augments={'Mag. Acc.+19','"Regen"+2','Enh. Mag. eff. dur. +8',}},
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist="Embla Sash",
+    left_ear="Malignance Earring",
+    right_ear="Magnetic Earring",
+    left_ring="Defending Ring",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back={ name="Aurist's Cape +1", augments={'Path: A',}},
+}

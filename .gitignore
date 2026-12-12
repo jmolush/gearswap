@@ -1,0 +1,9 @@
+# Transfer bundles used to sync with GitHub
+*.bundle
+# Simulator / tool output
+sim/out/
+*.log
+# OS / editor noise
+Thumbs.db
+desktop.ini
+.vscode/

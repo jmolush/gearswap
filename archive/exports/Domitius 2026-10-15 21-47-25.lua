@@ -1,0 +1,17 @@
+sets.exported = {
+    main={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}},
+    sub={ name="Kali", augments={'Mag. Acc.+15','String instrument skill +10','Wind instrument skill +10',}},
+    range={ name="Linos", augments={'Accuracy+14','Weapon skill damage +3%','STR+8',}},
+    head="Bunzi's Hat",
+    body="Ashera Harness",
+    hands="Bunzi's Gloves",
+    legs="Bunzi's Pants",
+    feet="Fili Cothurnes +2",
+    neck={ name="Bard's Charm +2", augments={'Path: A',}},
+    waist="Null Belt",
+    left_ear="Infused Earring",
+    right_ear="Alabaster Earring",
+    left_ring="Murky Ring",
+    right_ring="Chirich Ring +1",
+    back={ name="Intarabus's Cape", augments={'CHR+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Fast Cast"+10','Damage taken-5%',}},
+}

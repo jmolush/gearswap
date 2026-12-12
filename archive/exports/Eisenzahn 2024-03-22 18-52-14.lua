@@ -1,0 +1,18 @@
+sets.exported={
+    main="Tauret",
+    sub="Naegling",
+    range={ name="Armageddon", augments={'Path: A',}},
+    ammo="Chrono Bullet",
+    head="Chass. Tricorne +3",
+    body="Chasseur's Frac +3",
+    hands="Chasseur's Gants +3",
+    legs="Chas. Culottes +3",
+    feet="Chass. Bottes +3",
+    neck={ name="Comm. Charm +2", augments={'Path: A',}},
+    waist={ name="Sailfi Belt +1", augments={'Path: A',}},
+    left_ear="Telos Earring",
+    right_ear={ name="Chas. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+11','Mag. Acc.+11','Crit.hit rate+3',}},
+    left_ring={ name="Cacoethic Ring +1", augments={'Path: A',}},
+    right_ring="Chirich Ring +1",
+    back={ name="Camulus's Mantle", augments={'AGI+20','Mag. Acc+20 /Mag. Dmg.+20','AGI+10','Weapon skill damage +10%','Mag. Evasion+15',}},
+}

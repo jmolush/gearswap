@@ -1,0 +1,17 @@
+sets.exported={
+    main="Mpaca's Staff",
+    sub="Enki Strap",
+    ammo="Regal Gem",
+    head="Atro. Chapeau +2",
+    body={ name="Viti. Tabard +3", augments={'Enhances "Chainspell" effect',}},
+    hands="Jhakri Cuffs +2",
+    legs="Aya. Cosciales +2",
+    feet="Jhakri Pigaches +2",
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist="Embla Sash",
+    left_ear="Snotra Earring",
+    right_ear="Mendi. Earring",
+    left_ring="Kishar Ring",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back={ name="Fi Follet Cape +1", augments={'Path: A',}},
+}

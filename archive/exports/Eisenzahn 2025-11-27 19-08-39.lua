@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Karambit",
+    range="Neo Animator",
+    ammo="Automat. Oil +2",
+    head="Mpaca's Cap",
+    body="Mpaca's Doublet",
+    hands="Mpaca's Gloves",
+    legs="Mpaca's Hose",
+    feet="Mpaca's Boots",
+    neck="Sanctity Necklace",
+    waist="Incarnation Sash",
+    left_ear="Crep. Earring",
+    right_ear={ name="Kara. Earring +2", augments={'System: 1 ID: 1676 Val: 0','Accuracy+16','Mag. Acc.+16','"Store TP"+6','STR+7 DEX+7',}},
+    left_ring="C. Palug Ring",
+    right_ring="Murky Ring",
+    back="Moonbeam Cape",
+}

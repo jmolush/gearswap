@@ -1,0 +1,17 @@
+sets.exported = {
+    main="Tauret",
+    sub="Centovente",
+    ammo="Coiste Bodhar",
+    head="Volte Tiara",
+    body="Turms Harness",
+    hands="Nyame Gauntlets",
+    legs="Nyame Flanchard",
+    feet="Nyame Sollerets",
+    neck="Loricate Torque +1",
+    waist="Sailfi Belt +1",
+    left_ear="Sherida Earring",
+    right_ear="Alabaster Earring",
+    left_ring="Defending Ring",
+    right_ring="Murky Ring",
+    back={ name="Toutatis's Cape", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+5','"Dual Wield"+10','Damage taken-5%',}},
+}

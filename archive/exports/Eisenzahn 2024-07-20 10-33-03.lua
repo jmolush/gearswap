@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Mpaca's Staff", augments={'Path: A',}},
+    sub="Khonsu",
+    ammo="Staunch Tathlum",
+    head={ name="Bunzi's Hat", augments={'Path: A',}},
+    body={ name="Shomonjijoe +1", augments={'Path: A',}},
+    hands={ name="Bunzi's Gloves", augments={'Path: A',}},
+    legs={ name="Bunzi's Pants", augments={'Path: A',}},
+    feet={ name="Bunzi's Sabots", augments={'Path: A',}},
+    neck={ name="Loricate Torque +1", augments={'Path: A',}},
+    waist="Fucho-no-Obi",
+    left_ear="Crep. Earring",
+    right_ear={ name="Beck. Earring +1", augments={'System: 1 ID: 1676 Val: 0','Pet: Accuracy+13 Pet: Rng. Acc.+13','Pet: Mag. Acc.+13','Damage taken-4%',}},
+    left_ring="Defending Ring",
+    right_ring="Chirich Ring +1",
+    back="Moonbeam Cape",
+}

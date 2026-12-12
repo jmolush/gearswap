@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Contemplator +1", augments={'Path: A',}},
+    sub="Enki Strap",
+    ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
+    head="Befouled Crown",
+    body="Azimuth Coat +3",
+    hands={ name="Bagua Mitaines +3", augments={'Enhances "Curative Recantation" effect',}},
+    legs={ name="Agwu's Slops", augments={'Path: A',}},
+    feet={ name="Agwu's Pigaches", augments={'Path: A',}},
+    neck="Erra Pendant",
+    waist={ name="Acuity Belt +1", augments={'Path: A',}},
+    left_ear="Regal Earring",
+    right_ear={ name="Azimuth Earring +1", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+12','Damage taken-4%',}},
+    left_ring="Stikini Ring +1",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back={ name="Nantosuelta's Cape", augments={'VIT+20','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Pet: "Regen"+10','Pet: "Regen"+5',}},
+}

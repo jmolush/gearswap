@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Marin Staff +1", augments={'Path: A',}},
+    sub="Khonsu",
+    ammo="Pemphredo Tathlum",
+    head={ name="Vanya Hood", augments={'MP+50','"Fast Cast"+10','Haste+2%',}},
+    body="Agwu's Robe",
+    hands="Agwu's Gages",
+    legs="Agwu's Slops",
+    feet={ name="Regal Pumps +1", augments={'Path: A',}},
+    neck={ name="Argute Stole +1", augments={'Path: A',}},
+    waist="Embla Sash",
+    left_ear="Friomisi Earring",
+    right_ear="Digni. Earring",
+    left_ring="Kishar Ring",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back={ name="Lugh's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+7','"Mag.Atk.Bns."+10',}},
+}

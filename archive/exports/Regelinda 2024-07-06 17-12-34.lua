@@ -1,0 +1,17 @@
+sets.exported={
+    main="Mpaca's Staff",
+    sub="Khonsu",
+    range={ name="Dunna", augments={'MP+20','Mag. Acc.+10','"Fast Cast"+3',}},
+    head="Befouled Crown",
+    body="Geomancy Tunic +2",
+    hands="Geo. Mitaines +2",
+    legs="Nyame Flanchard",
+    feet="Geo. Sandals +2",
+    neck="Bathy Choker",
+    waist="Fucho-no-Obi",
+    left_ear="Mendi. Earring",
+    right_ear={ name="Azimuth Earring +1", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+12','Damage taken-4%',}},
+    left_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    right_ring={ name="Mephitas's Ring +1", augments={'Path: A',}},
+    back={ name="Nantosuelta's Cape", augments={'VIT+20','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','Pet: "Regen"+10','Pet: "Regen"+5',}},
+}

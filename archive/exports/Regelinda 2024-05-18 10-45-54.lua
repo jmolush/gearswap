@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Marin Staff +1", augments={'Path: A',}},
+    sub="Kaja Grip",
+    ammo="Pemphredo Tathlum",
+    head="Befouled Crown",
+    body="Councilor's Garb",
+    hands={ name="Merlinic Dastanas", augments={'MND+9','Weapon Skill Acc.+2','"Refresh"+1','Accuracy+2 Attack+2','Mag. Acc.+10 "Mag.Atk.Bns."+10',}},
+    legs={ name="Chironic Hose", augments={'MND+2','"Mag.Atk.Bns."+18','"Refresh"+1','Accuracy+7 Attack+7',}},
+    feet={ name="Regal Pumps +1", augments={'Path: A',}},
+    neck={ name="Argute Stole +1", augments={'Path: A',}},
+    waist="Embla Sash",
+    left_ear="Friomisi Earring",
+    right_ear="Digni. Earring",
+    left_ring="Woltaris Ring",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back={ name="Lugh's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+7','"Mag.Atk.Bns."+10',}},
+}

@@ -1,0 +1,17 @@
+sets.exported={
+    main={ name="Marin Staff +1", augments={'Path: A',}},
+    sub="Enki Strap",
+    ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
+    head="Jhakri Coronal +2",
+    body="Lethargy Sayon +2",
+    hands="Bunzi's Gloves",
+    legs="Jhakri Slops +2",
+    feet="Leth. Houseaux +2",
+    neck={ name="Dls. Torque +1", augments={'Path: A',}},
+    waist="Embla Sash",
+    left_ear="Digni. Earring",
+    right_ear="Friomisi Earring",
+    left_ring="Jhakri Ring",
+    right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
+    back={ name="Sucellos's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Damage taken-5%',}},
+}

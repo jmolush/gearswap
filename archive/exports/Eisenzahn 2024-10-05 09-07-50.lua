@@ -1,0 +1,17 @@
+sets.exported={
+    main="Agwu's Claymore",
+    sub="Utu Grip",
+    ammo={ name="Coiste Bodhar", augments={'Path: A',}},
+    head={ name="Loess Barbuta +1", augments={'Path: A',}},
+    body="Adamantite Armor",
+    hands={ name="Sakpata's Gauntlets", augments={'Path: A',}},
+    legs="Sakpata's Cuisses",
+    feet={ name="Nyame Sollerets", augments={'Path: B',}},
+    neck="Rep. Plat. Medal",
+    waist="Ioskeha Belt +1",
+    left_ear="Sanare Earring",
+    right_ear="Infused Earring",
+    left_ring="Chirich Ring +1",
+    right_ring="Niqmaddu Ring",
+    back="Moonbeam Cape",
+}
