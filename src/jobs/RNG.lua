@@ -229,7 +229,7 @@ function job_post_midcast(spell, spellMap, eventArgs)
 			end
 		end
 		if state.Buff['Double Shot'] and sets.buff['Double Shot'] then
-			if classes.CustomRangedGroups:contains('AM') then
+			if (core and core.ranged and core.ranged.aftermath()) then
 				if sets.buff['Double Shot'][state.Weapons.value] then
 					if sets.buff['Double Shot'][state.Weapons.value][state.RangedMode.value] then
 						if sets.buff['Double Shot'][state.Weapons.value][state.RangedMode.value].AM then
@@ -286,19 +286,8 @@ end
 -- Called when a player gains or loses a buff.
 -- buff == buff gained or lost
 -- gain == true if the buff was gained, false if it was lost.
+-- Aftermath is handled by the ranged engine in Eis-Core (sets.midcast.RA.Aftermath[gun].LvN).
 function job_buff_change(buff, gain)
-	if buff:contains('Aftermath') then
-		classes.CustomRangedGroups:clear()
-		if player.equipment.range then
-			if (player.equipment.range == 'Armageddon' and (buffactive['Aftermath: Lv.1'] or buffactive['Aftermath: Lv.2'] or buffactive['Aftermath: Lv.3']))
-			or (player.equipment.range == 'Gandiva' and (buffactive['Aftermath: Lv.1'] or buffactive['Aftermath: Lv.2'] or buffactive['Aftermath: Lv.3']))
-			or (player.equipment.range == "Gastraphetes" and buffactive['Aftermath: Lv.3'])
-			or (player.equipment.range == "Annihilator" and buffactive['Aftermath'])
-			or (player.equipment.range == "Yoichinoyumi" and buffactive['Aftermath']) then
-				classes.CustomRangedGroups:append('AM')
-			end
-		end
-	end
 end
 
 -- Called by the 'update' self-command.

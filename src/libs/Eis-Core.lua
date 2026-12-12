@@ -614,11 +614,11 @@ core.ranged.guns = {
 	['Armageddon']    = {kind = 'Empyrean', ws = 'Wildfire',      am = {'chance of triple damage', '40% chance of triple damage', '50% chance of triple damage'}},
 	['Fomalhaut']     = {kind = 'Aeonic',   ws = 'Last Stand',    am = {'skillchain / burst +3-4%', 'skillchain / burst +5-9%', 'skillchain / burst +10%'}},
 	['Earp']          = {kind = 'Prime',    ws = 'Terminus'},
-	['Gastraphetes']  = {kind = 'Mythic',   ws = 'Trueflight'},
-	['Annihilator']   = {kind = 'Relic',    ws = 'Coronach'},
-	['Yoichinoyumi']  = {kind = 'Relic',    ws = 'Namas Arrow'},
-	['Gandiva']       = {kind = 'Empyrean', ws = "Jishnu's Radiance"},
-	['Fail-Not']      = {kind = 'Aeonic',   ws = 'Apex Arrow'},
+	['Gastraphetes']  = {kind = 'Mythic',   ws = 'Trueflight',    am = {'Ranged Accuracy+', 'Ranged Attack+', 'occasionally double or triple damage'}},
+	['Annihilator']   = {kind = 'Relic',    ws = 'Coronach',      am = {'Ranged Attack+10%, Enmity-25'}},
+	['Yoichinoyumi']  = {kind = 'Relic',    ws = 'Namas Arrow',   am = {'Ranged Accuracy+30, Snapshot+5'}},
+	['Gandiva']       = {kind = 'Empyrean', ws = "Jishnu's Radiance", am = {'30% chance of triple damage', '40% chance of triple damage', '50% chance of triple damage'}},
+	['Fail-Not']      = {kind = 'Aeonic',   ws = 'Apex Arrow',    am = {'skillchain / burst +3-4%', 'skillchain / burst +5-9%', 'skillchain / burst +10%'}},
 }
 
 local function gun() return player and player.equipment and player.equipment.range end

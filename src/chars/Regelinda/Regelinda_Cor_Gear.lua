@@ -130,7 +130,7 @@ function init_gear_sets()
     -- Fast cast sets for spells
     
     sets.precast.FC = {
-    legs={ name="Crimson Cuisses", augments={'Accuracy+20','Attack+12','"Dual Wield"+6',}},
+    legs={ name="Carmine Cuisses +1", augments={'Accuracy+20','Attack+12','"Dual Wield"+6',}},
     neck="Baetyl Pendant",
     waist="Fotia Belt",
     left_ear="Loquac. Earring",

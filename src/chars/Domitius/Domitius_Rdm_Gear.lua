@@ -472,7 +472,7 @@ head="Atro. Chapeau +2", body="Viti. Tabard +3", legs={ name="Lengo Pants", augm
 		
 	sets.engaged.EnspellOnly = {
 		head="Malignance Chapeau",neck="Dls. Torque +1",ear1="Suppanomimi",ear2="Digni. Earring",
-		body="Malignance Tabard +2",hands="Aya. Manopolas +2",ring1="Metamor. Ring +1",ring2="Chirich Ring +1",
+		body="Malignance Tabard",hands="Aya. Manopolas +2",ring1="Metamor. Ring +1",ring2="Chirich Ring +1",
 		back="Ghostfyre Cape",waist="Sailfi Belt +1",legs="Carmine Cuisses +1",feet="Malignance Boots"}
 
 	sets.engaged.Acc = {

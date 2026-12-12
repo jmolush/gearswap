@@ -344,6 +344,24 @@ function init_gear_sets()
 	--These sets will overlay based on accuracy level, regardless of other options.
 	sets.buff.Camouflage = {body="Orion Jerkin +1"}
 	sets.buff.Camouflage.Acc = {}
+	-- Aftermath sets, per gun (layered on top of the ranged set while that gun's aftermath is up).
+	-- Most specific first: .Lv3 / .Lv2 / .Lv1, then the gun's own table for any level. Empty = no change.
+	-- Gastraphetes (Mythic, Trueflight): Lv.1 R.Acc+, Lv.2 R.Atk+, Lv.3 occasionally double or triple damage.
+	-- Annihilator (Relic, Coronach): Ranged Attack+10%, Enmity-25.
+	-- Yoichinoyumi (Relic, Namas Arrow): Ranged Accuracy+30, Snapshot+5.
+	-- Armageddon (Empyrean, Wildfire): chance of triple damage (Lv.2 40%, Lv.3 50%).
+	-- Fomalhaut (Aeonic, Last Stand): skillchain and magic burst damage +3% to +10%.
+	-- Earp (Prime, Terminus).
+	-- Double Shot also has per-weapon .AM variants: sets.buff['Double Shot'][Weapons][RangedMode].AM
+	sets.midcast.RA.Aftermath = {}
+	sets.midcast.RA.Aftermath['Gastraphetes'] = {}
+	sets.midcast.RA.Aftermath['Gastraphetes'].Lv3 = {}
+	sets.midcast.RA.Aftermath['Annihilator'] = {}
+	sets.midcast.RA.Aftermath['Yoichinoyumi'] = {}
+	sets.midcast.RA.Aftermath['Armageddon'] = {}
+	sets.midcast.RA.Aftermath['Fomalhaut'] = {}
+	sets.midcast.RA.Aftermath['Earp'] = {}
+
 	sets.buff['Double Shot'] = {head="Oshosi Mask +1", body="Arc. Jerkin +3", feet="Oshosi leggings +1", back=gear.tp_ranger_jse_back}
 	sets.buff['Double Shot'].Acc = {}
 	sets.buff.Barrage = {hands="Orion Bracers +1"}

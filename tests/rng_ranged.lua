@@ -20,6 +20,21 @@ return function(sim)
     end
     sim.check(ok and am, 'Armageddon AM3 set equipped on RNG')
     sim.check(ds == nil or am < ds, 'Double Shot gear (if any) goes on after the aftermath set')
+    -- Per-gun tables from the gear file: Gastraphetes Lv.3 uses .Lv3, Lv.1 falls back to the gun table.
+    h.buff('Double Shot', false)
+    h.buff('Aftermath: Lv.3', false); sim.call(extra_user_buff_change, 'Aftermath: Lv.3', false, {})
+    sets.midcast.RA.Aftermath = { Gastraphetes = { head = 'Arcadian Beret +3', Lv3 = { head = 'Meghanada Visor +2' } } }
+    player.equipment.range = 'Gastraphetes'
+    h.buff('Aftermath: Lv.3', true); sim.call(extra_user_buff_change, 'Aftermath: Lv.3', true, {})
+    sim.clear(); sim.call(job_post_midcast, ra, nil, {})
+    sim.check(sim.equipped(sets.midcast.RA.Aftermath.Gastraphetes.Lv3), 'Gastraphetes AM3: Lv3 set')
+    h.buff('Aftermath: Lv.3', false); sim.call(extra_user_buff_change, 'Aftermath: Lv.3', false, {})
+    h.buff('Aftermath: Lv.1', true); sim.call(extra_user_buff_change, 'Aftermath: Lv.1', true, {})
+    sim.clear(); sim.call(job_post_midcast, ra, nil, {})
+    sim.check(sim.equipped(sets.midcast.RA.Aftermath.Gastraphetes), 'Gastraphetes AM1: gun set (no Lv1 set)')
+    h.buff('Double Shot', true)
+    player.equipment.range = 'Armageddon'
     core.handle_action({ actor_id = player.id, category = 2, param = 0, targets = { { id = 5102, actions = { {}, {} } } } })
+    core.ranged.am_gun = nil
     sim.check(core.ranged.stats['Armageddon + Double Shot'] and core.ranged.stats['Armageddon + Double Shot'].counts[2] == 1, 'double shot counted')
 end

@@ -503,9 +503,9 @@ main="Sakpata's Sword",sub="Aegis",ammo="Staunch Tathlum +1",
 	sets.idle.Kiting = {main="Sakpata's Sword",sub="Sacro Bulwark",ammo="Eluder's Sachet",
 		head="Sakpata's Helm",neck="Unmoving Collar +1",ear1="Odnowa Earring +1",ear2="Tuisto Earring",
 		body="Sakpata's Breastplate",hands="Sakpata's Gauntlets",ring1="Gelatinous Ring +1",ring2="Warden's Ring",
-		back="Moonlight Cape",waist="Flume Belt +1",legs="Crimson Cuisses +1",feet="Hippo. Socks +1"}
+		back="Moonlight Cape",waist="Flume Belt +1",legs="Carmine Cuisses +1",feet="Hippo. Socks +1"}
 
-	sets.Kiting = {legs="Crimson Cuisses +1"}
+	sets.Kiting = {legs="Carmine Cuisses +1"}
 
 	sets.latent_refresh = {waist="Fucho-no-obi"}
 	sets.latent_refresh_grip = {sub="Oneiros Grip"}
