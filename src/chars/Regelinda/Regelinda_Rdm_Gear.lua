@@ -58,7 +58,7 @@ function init_gear_sets()
 	-- Fast cast sets for spells
 	
 	sets.precast.FC = {       ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
-    head="Atro. Chapeau +3",
+    head="Atrophy Chapeau +3",
     body="Viti. Tabard +4",
     hands="Leyline gloves",
     legs="Aya. Cosciales +2",
@@ -166,7 +166,7 @@ head={ name="Nyame Helm", augments={'Path: B',}},
     sets.MagicBurst = {main=gear.grioavolr_nuke_staff,sub="Alber Strap",head="Ea Hat +1",neck="Mizu. Kubikazari",body="Ea Houppe. +1",hands="Amalric Gages +1",ring1="Mujin Band",legs="Ea Slops +1",feet="Jhakri Pigaches +2"}
 	
 	sets.midcast.FastRecast = {
-    head="Atro. Chapeau +3",
+    head="Atrophy Chapeau +3",
     body="Viti. Tabard +4",
     hands="Atrophy Gloves +4",
     legs={ name="Telchine Braconi", augments={'Mag. Acc.+20','"Regen"+2','Enh. Mag. eff. dur. +9',}},
@@ -277,7 +277,7 @@ head={ name="Nyame Helm", augments={'Path: B',}},
 
 	--Atrophy Gloves are better than Lethargy for me despite the set bonus for duration on others.		
 	sets.buff.ComposureOther = {head="Leth. Chappel +3",
-		body="Lethargy Sayon +3",hands="Leth. Gantherots +3",
+		body="Lethargy Sayon +3",hands="Leth. Ganth. +3",
 		legs="Leth. Fuseau +3",feet="Leth. Houseaux +3"}
 		
 	--Red Mage enhancing sets are handled in a different way from most, layered on due to the way Composure works
@@ -420,7 +420,7 @@ body="Atrophy Tabard +4",    hands="Atrophy Gloves +4",
 
 	sets.midcast['Dark Magic'] = {main="Rubicundity",sub="Ammurapi Shield",range="Kaja Bow",ammo=empty,
 		head="Amalric Coif +1",neck="Erra Pendant",ear1="Regal Earring",ear2="Malignance Earring",
-		body="Atrophy Tabard +3",hands="Leth. Gantherots +3",ring1="Metamor. Ring +1",ring2="Stikini Ring +1",
+		body="Atrophy Tabard +3",hands="Leth. Ganth. +3",ring1="Metamor. Ring +1",ring2="Stikini Ring +1",
 		back=gear.nuke_jse_back,waist="Luminary Sash",legs="Psycloth Lappas",feet="Amalric Nails +1"}
 
     sets.midcast.Drain = {main="Rubicundity",sub="Ammurapi Shield",range="Kaja Bow",ammo=empty,
@@ -442,7 +442,7 @@ body="Atrophy Tabard +4",    hands="Atrophy Gloves +4",
 
 	-- Sets for special buff conditions on spells.
 		
-	sets.buff.Saboteur = {hands="Leth. Gantherots +3"}
+	sets.buff.Saboteur = {hands="Leth. Ganth. +3"}
 	
 	sets.HPDown = {main="Contemplator +1",
     sub="Enki strap",

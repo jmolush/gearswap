@@ -223,7 +223,7 @@ head="Atro. Chapeau +2", body="Viti. Tabard +3", legs={ name="Lengo Pants", augm
 
 	--Atrophy Gloves are better than Lethargy for me despite the set bonus for duration on others.		
 	sets.buff.ComposureOther = {head="Leth. Chappel +3",
-		body="Lethargy Sayon +3",hands="Leth. Gantherots +3",
+		body="Lethargy Sayon +3",hands="Leth. Ganth. +3",
 		legs="Leth. Fuseau +2",feet="Leth. Houseaux +2"}
 		
 	--Red Mage enhancing sets are handled in a different way from most, layered on due to the way Composure works
@@ -277,7 +277,7 @@ main="Pukulatmuj +1",head="Befouled Crown",neck="Incanter's Torque",ear2="Mimir 
 	
 	sets.midcast.Dispel = sets.midcast['Enfeebling Magic'].Resistant
 	
-	sets.midcast.SkillBasedEnfeebling = set_combine(sets.midcast['Enfeebling Magic'], {ear1="Vor Earring",hands="Leth. Gantherots +3",ring1="Stikini Ring +1",legs="Psycloth Lappas"})
+	sets.midcast.SkillBasedEnfeebling = set_combine(sets.midcast['Enfeebling Magic'], {ear1="Vor Earring",hands="Leth. Ganth. +3",ring1="Stikini Ring +1",legs="Psycloth Lappas"})
 	
 	sets.midcast['Frazzle II'] = sets.midcast['Enfeebling Magic'].Resistant
 	sets.midcast['Frazzle III'] = sets.midcast.SkillBasedEnfeebling
@@ -326,12 +326,12 @@ main="Pukulatmuj +1",head="Befouled Crown",neck="Incanter's Torque",ear2="Mimir 
 		
 	sets.midcast.Impact = {main="Bunzi's Rod",sub="Ammurapi Shield",range="Kaja Bow",ammo=empty,
 		head=empty,neck="Erra Pendant",ear1="Regal Earring",ear2="Malignance Earring",
-		body="Twilight Cloak",hands="Leth. Gantherots +3",ring1="Metamor. Ring +1",ring2="Stikini Ring +1",
+		body="Twilight Cloak",hands="Leth. Ganth. +3",ring1="Metamor. Ring +1",ring2="Stikini Ring +1",
 		back=gear.nuke_jse_back,waist="Luminary Sash",legs="Merlinic Shalwar",feet="Amalric Nails +1"}
 
 	sets.midcast['Dark Magic'] = {main="Rubicundity",sub="Ammurapi Shield",range="Kaja Bow",ammo=empty,
 		head="Amalric Coif +1",neck="Erra Pendant",ear1="Regal Earring",ear2="Malignance Earring",
-		body="Atrophy Tabard +3",hands="Leth. Gantherots +3",ring1="Metamor. Ring +1",ring2="Stikini Ring +1",
+		body="Atrophy Tabard +3",hands="Leth. Ganth. +3",ring1="Metamor. Ring +1",ring2="Stikini Ring +1",
 		back=gear.nuke_jse_back,waist="Luminary Sash",legs="Psycloth Lappas",feet="Amalric Nails +1"}
 
     sets.midcast.Drain = {main="Rubicundity",sub="Ammurapi Shield",range="Kaja Bow",ammo=empty,
@@ -364,7 +364,7 @@ main="Pukulatmuj +1",head="Befouled Crown",neck="Incanter's Torque",ear2="Mimir 
 
 	-- Sets for special buff conditions on spells.
 		
-	sets.buff.Saboteur = {hands="Leth. Gantherots +3"}
+	sets.buff.Saboteur = {hands="Leth. Ganth. +3"}
 	
 	sets.HPDown = {head="Pixie Hairpin +1",ear1="Mendicant's Earring",ear2="Evans Earring",
 		body="Jhakri Robe +2",hands="Jhakri Cuffs +2",ring1="Mephitas's Ring +1",ring2="Mephitas's Ring",

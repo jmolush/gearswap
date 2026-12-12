@@ -49,7 +49,7 @@ function init_gear_sets()
 
 	-- Precast sets to enhance JAs
 	sets.precast.JA.Bolster = {body="Bagua Tunic +3"}
-	sets.precast.JA['Life Cycle'] = {body="Geo. Tunic +2",back=gear.idle_jse_back}
+	sets.precast.JA['Life Cycle'] = {body="Geomancy Tunic +2",back=gear.idle_jse_back}
 	sets.precast.JA['Radial Arcana'] = {feet="Bagua Sandals +3"}
 	sets.precast.JA['Mending Halation'] = {legs="Bagua Pants +3"}
 	sets.precast.JA['Full Circle'] = {head="Azimuth Hood +3",hands="Bagua Mitaines +4"}
@@ -171,7 +171,7 @@ range="Dunna",
     right_ear={ name="Azimuth Earring +1", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+12','Damage taken-4%',}},
     left_ring="Stikini Ring +1",
     right_ring={ name="Mephitas's Ring +1", augments={'Path: A',}},
-    back="Aurist cape +1",
+    back="Aurist's Cape +1",
 }
 		
     sets.midcast.LightWeatherCure = { main="Bunzi's Rod",
@@ -188,7 +188,7 @@ range="Dunna",
     right_ear={ name="Azimuth Earring +1", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+12','Damage taken-4%',}},
     left_ring="Stikini Ring +1",
     right_ring={ name="Mephitas's Ring +1", augments={'Path: A',}},
-    back="Aurist cape +1",}
+    back="Aurist's Cape +1",}
 		
 		--Cureset for if it's not light weather but is light day.
     sets.midcast.LightDayCure = { main="Bunzi's Rod",
@@ -205,7 +205,7 @@ range="Dunna",
     right_ear={ name="Azimuth Earring +1", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+12','Damage taken-4%',}},
     left_ring="Stikini Ring +1",
     right_ring={ name="Mephitas's Ring +1", augments={'Path: A',}},
-    back="Aurist cape +1",}
+    back="Aurist's Cape +1",}
 
     sets.midcast.Curaga = set_combine(sets.midcast.Cure, {main="Daybreak",sub="Sors Shield"})
 

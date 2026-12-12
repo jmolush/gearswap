@@ -126,7 +126,7 @@ ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
     right_ear="Regal earring",
     left_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
     right_ring="Naji's Loop",
-    back="Aurist cape +1",}
+    back="Aurist's Cape +1",}
 		
     sets.midcast.LightWeatherCure = { 
     main={ name="Serenity", augments={'MP+50','Enha.mag. skill +8','"Cure" potency +3%','"Cure" spellcasting time -9%',}},
@@ -143,7 +143,7 @@ ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
     right_ear="Regal earring",
     left_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
     right_ring="Naji's Loop",
-    back="Aurist cape +1",}
+    back="Aurist's Cape +1",}
 		
     sets.midcast.LightDayCure = { 
     main={ name="Serenity", augments={'MP+50','Enha.mag. skill +8','"Cure" potency +3%','"Cure" spellcasting time -9%',}},
@@ -160,7 +160,7 @@ ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
     right_ear="Regal earring",
     left_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
     right_ring="Naji's Loop",
-    back="Aurist cape +1",}
+    back="Aurist's Cape +1",}
 
     sets.midcast.Curaga = sets.midcast.Cure
 
@@ -265,7 +265,7 @@ back="Fi Follet Cape +1",}
     sets.midcast['Dark Magic'] = {main="Rubicundity",sub="Ammurapi Shield",ammo="Pemphredo Tathlum",
         head="Amalric Coif +1",neck="Incanter's Torque",ear1="Regal Earring",ear2="Malignance Earring",
         body="Chironic Doublet",hands="Acad. Bracers +2",ring1="Stikini Ring +1",ring2="Stikini Ring +1",
-        back="Aurist Cape +1",waist="Acuity Belt +1",legs="Chironic Hose",feet=gear.merlinic_aspir_feet}
+        back="Aurist's Cape +1",waist="Acuity Belt +1",legs="Chironic Hose",feet=gear.merlinic_aspir_feet}
 
     sets.midcast.Kaustra = {main="Akademos",sub="Enki Strap",ammo="Pemphredo Tathlum",
         head="Pixie Hairpin +1",neck="Saevus Pendant +1",ear1="Crematio Earring",ear2="Malignance Earring",
@@ -280,7 +280,7 @@ back="Fi Follet Cape +1",}
     sets.midcast.Drain = {main="Rubicundity",sub="Ammurapi Shield",ammo="Pemphredo Tathlum",
         head="Pixie Hairpin +1",neck="Erra Pendant",ear1="Regal Earring",ear2="Malignance Earring",
         body="Chironic Doublet",hands="Acad. Bracers +2",ring1="Evanescence Ring",ring2="Archon Ring",
-        back="Aurist Cape +1",waist="Fucho-no-obi",legs="Chironic Hose",feet=gear.merlinic_aspir_feet}
+        back="Aurist's Cape +1",waist="Fucho-no-obi",legs="Chironic Hose",feet=gear.merlinic_aspir_feet}
 		
     sets.midcast.Drain.Resistant = {main="Rubicundity",sub="Ammurapi Shield",ammo="Pemphredo Tathlum",
         head="Amalric Coif +1",neck="Erra Pendant",ear1="Regal Earring",ear2="Malignance Earring",

@@ -410,7 +410,7 @@ sets.precast.WS['Impulse Drive'] = {
       sets.weapons.ShiningOne = {main="Shining One",sub="Utu Grip"}
       sets.weapons.Dojikiri = {main="Dojikiri Yasutsuna",sub="Utu Grip"}
       sets.weapons.Soboro = {main="Soboro Sukehiro", sub="Khonsu"}
-      sets.weapons.DojiYoichi = {main="Dojikiri Yasutusuna",sub="Utu Grip",range="Yoichinoyumi",ammo="Yoichi's arrow"}
+      sets.weapons.DojiYoichi = {main="Dojikiri Yasutsuna",sub="Utu Grip",range="Yoichinoyumi",ammo="Yoichi's arrow"}
       sets.weapons.Prime = {main="Kusanagi", sub="Khonsu"}
 	
 	-- Buff sets

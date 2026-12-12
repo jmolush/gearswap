@@ -42,7 +42,7 @@ function init_gear_sets()
 	
 	-- Weapons sets
 	sets.weapons.BurstWeapons = {main="Bunzi's Rod",sub="Ammurapi Shield"}
-	sets.weapons.Mpaca = {main="Mpaca Staff",sub="Khonsu"}
+	sets.weapons.Mpaca = {main="Mpaca's Staff",sub="Khonsu"}
 	sets.weapons.Opashoro = {main="Opashoro",sub="Khonsu"}
 	sets.weapons.Khatvanga = {main="Khatvanga",sub="Bloodrain Strap"}
 	
@@ -352,7 +352,7 @@ ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
     waist="Hachirin-no-Obi",
     left_ear="Regal Earring",
     right_ear={ name="Wicce Earring +2", augments={'System: 1 ID: 1676 Val: 0','Mag. Acc.+16','Enmity-6','INT+7 MND+7',}},
-    left_ring="Freke ring1",
+    left_ring="Freke Ring",
     right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
     back={ name="Taranus's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10',}},}
 	

@@ -305,7 +305,7 @@ function init_gear_sets()
     waist="Yemaya Belt",
     left_ear="Telos Earring",
     right_ear="Crep. Earring",
-    left_ring="Ilibrat ring",
+    left_ring="Ilabrat Ring",
     right_ring={ name="Cacoethic Ring +1", augments={'Path: A',}},
     back={ name="Belenus's Cape", augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','"Store TP"+10',}},}
 	

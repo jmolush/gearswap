@@ -67,7 +67,7 @@ function init_gear_sets()
     neck={ name="Loricate Torque +1", augments={'Path: A',}},
     waist="Embla Sash",
     left_ear="Regal Earring",
-    right_ear="Enchantr. Earring +1",
+    right_ear="Enchntr. Earring +1",
     left_ring="Kishar Ring",
     right_ring="Weather. Ring",
     back={ name="Intarabus's Cape", augments={'CHR+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','"Fast Cast"+10','Damage taken-5%',}},}
@@ -201,7 +201,7 @@ head="Fili Calot +2",
     neck={ name="Loricate Torque +1", augments={'Path: A',}},
     waist="Plat. Mog. Belt",
     left_ear="Gersemi earring",
-    right_ear="Enchantr. Earring +1",
+    right_ear="Enchntr. Earring +1",
     left_ring="Renaye ring",
     right_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
     back={ name="Intarabus's Cape", augments={'CHR+20','Mag. Acc+20 /Mag. Dmg.+20','Mag. Acc.+10','Enmity-10','Damage taken-5%',}},}

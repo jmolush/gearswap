@@ -48,7 +48,7 @@ function init_gear_sets()
 	-- sets.buff.Sleep = {head="Frenzy Sallet"}
 	
     sets.buff['Sneak Attack'] = {}
-    sets.buff['Trick Attack'] = {"Pill. Armlets +3"}
+    sets.buff['Trick Attack'] = {hands="Pill. Armlets +3"}
 
     -- Extra Melee sets.  Apply these on top of melee sets.
     sets.Knockback = {}
@@ -88,8 +88,8 @@ function init_gear_sets()
     --------------------------------------
 
     -- Precast sets to enhance JAs
-    sets.precast.JA['Collaborator'] = {"Skulker's Bonnet"}
-    sets.precast.JA['Accomplice'] = {"Skulker's Bonnet"}
+    sets.precast.JA['Collaborator'] = {head="Skulker's Bonnet"}
+    sets.precast.JA['Accomplice'] = {head="Skulker's Bonnet"}
     sets.precast.JA['Flee'] = {} --feet="Pillager's Poulaines +1"
     sets.precast.JA['Hide'] = {body="Pillager's Vest +3"}
     sets.precast.JA['Conspirator'] = {body="Skulker's Vest"} 

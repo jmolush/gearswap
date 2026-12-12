@@ -42,7 +42,7 @@ function init_gear_sets()
 	
 	-- Weapons sets
 	sets.weapons.BurstWeapons = {main="Bunzi's Rod",sub="Ammurapi Shield"}
-	sets.weapons.Mpaca = {main="Mpaca Staff",sub="Khonsu"}
+	sets.weapons.Mpaca = {main="Mpaca's Staff",sub="Khonsu"}
 	sets.weapons.Khatvanga = {main="Khatvanga",sub="Bloodrain Strap"}
 	
     sets.buff.Sublimation = {waist="Embla Sash"}

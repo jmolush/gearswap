@@ -44,7 +44,7 @@ function init_gear_sets()
 	sets.precast.JA['Mighty Strikes'] = {}
 	sets.precast.JA["Warrior's Charge"] = {}
 	sets.precast.JA['Tomahawk'] = {ammo="Thr. Tomahawk"}
-	sets.precast.JA['Retaliation'] = {hands="Pummeler's muffler's +1"}
+	sets.precast.JA['Retaliation'] = {hands="Pumm. Mufflers +1"}
 	sets.precast.JA['Restraint'] = {hands="Boii mufflers +3"}
 	sets.precast.JA['Blood Rage'] = {}
 	sets.precast.JA['Brazen Rush'] = {}

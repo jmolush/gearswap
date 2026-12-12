@@ -49,7 +49,7 @@ function init_gear_sets()
 
 	-- Precast sets to enhance JAs
 	sets.precast.JA.Bolster = {body="Bagua Tunic +3"}
-	sets.precast.JA['Life Cycle'] = {body="Geo. Tunic +3",back=gear.idle_jse_back}
+	sets.precast.JA['Life Cycle'] = {body="Geomancy Tunic +3",back=gear.idle_jse_back}
 	sets.precast.JA['Radial Arcana'] = {feet="Bagua Sandals +4"}
 	sets.precast.JA['Mending Halation'] = {legs="Bagua Pants +3"}
 	sets.precast.JA['Full Circle'] = {head="Azimuth Hood +3",hands="Bagua Mitaines +4"}
@@ -95,7 +95,7 @@ function init_gear_sets()
 	sets.precast.FC.Impact = {ammo="Impatiens",
 		head=empty,neck="Voltsurge Torque",ear1="Enchntr. Earring +1",ear2="Malignance Earring",
 		body="Twilight Cloak",hands="Volte Gloves",ring1="Kishar Ring",ring2="Lebeche Ring",
-		back="Lifestream Cape",waist="Witful Belt",legs="Geo. Pants +3",feet="Regal Pumps +1"}
+		back="Lifestream Cape",waist="Witful Belt",legs="Geomancy Pants +3",feet="Regal Pumps +1"}
 		
 	sets.precast.FC.Dispelga = set_combine(sets.precast.FC, {main="Daybreak",sub="Genmei Shield"})
 	
@@ -130,7 +130,7 @@ sets.precast.WS["Cataclysm"] = {
 
 sets.precast.WS["Black Halo"] = {
     ammo="Oshasha's Treatise",
-    neck="Fotia's gorget",
+    neck="Fotia Gorget",
     head={ name="Nyame Helm", augments={'Path: B',}},
     body={ name="Nyame Mail", augments={'Path: B',}},
     hands="Gazu Bracelets +1",
@@ -153,7 +153,7 @@ sets.precast.WS["Black Halo"] = {
     sets.midcast.FastRecast = {main=gear.grioavolr_fc_staff,sub="Clerisy Strap +1",
 		head="Amalric Coif +1",neck="Voltsurge Torque",ear1="Enchntr. Earring +1",ear2="Malignance Earring",
 		body="Zendik Robe",hands="Volte Gloves",ring1="Kishar Ring",ring2="Prolix Ring",
-		back="Lifestream Cape",waist="Witful Belt",legs="Geo. Pants +3",feet="Regal Pumps +1"}
+		back="Lifestream Cape",waist="Witful Belt",legs="Geomancy Pants +3",feet="Regal Pumps +1"}
 
 	sets.midcast.Geomancy = {
 

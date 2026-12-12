@@ -140,7 +140,7 @@ ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
     right_ear="Regal earring",
     left_ring="Naji's Loop",
     right_ring="Stikini ring +1",
-    back="Aurist cape +1",}
+    back="Aurist's Cape +1",}
 		
     sets.midcast.LightWeatherCure = { 
     main={ name="Serenity", augments={'MP+50','Enha.mag. skill +8','"Cure" potency +3%','"Cure" spellcasting time -9%',}},
@@ -157,7 +157,7 @@ ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
     right_ear="Regal earring",
     left_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
     right_ring="Naji's Loop",
-    back="Aurist cape +1",}
+    back="Aurist's Cape +1",}
 		
     sets.midcast.LightDayCure = { 
     main={ name="Serenity", augments={'MP+50','Enha.mag. skill +8','"Cure" potency +3%','"Cure" spellcasting time -9%',}},
@@ -174,7 +174,7 @@ ammo={ name="Ghastly Tathlum +1", augments={'Path: A',}},
     right_ear="Regal earring",
     left_ring={ name="Metamor. Ring +1", augments={'Path: A',}},
     right_ring="Naji's Loop",
-    back="Aurist cape +1",}
+    back="Aurist's Cape +1",}
 
     sets.midcast.Curaga = sets.midcast.Cure
 
@@ -279,7 +279,7 @@ back="Fi Follet Cape +1",}
     sets.midcast['Dark Magic'] = {main="Rubicundity",sub="Ammurapi Shield",ammo="Pemphredo Tathlum",
         head="Amalric Coif +1",neck="Incanter's Torque",ear1="Regal Earring",ear2="Malignance Earring",
         body="Chironic Doublet",hands="Acad. Bracers +3",ring1="Stikini Ring +1",ring2="Stikini Ring +1",
-        back="Aurist Cape +1",waist="Acuity Belt +1",legs="Chironic Hose",feet=gear.merlinic_aspir_feet}
+        back="Aurist's Cape +1",waist="Acuity Belt +1",legs="Chironic Hose",feet=gear.merlinic_aspir_feet}
 
     sets.midcast.Kaustra = {main="Akademos",sub="Enki Strap",ammo="Pemphredo Tathlum",
         head="Pixie Hairpin +1",neck="Saevus Pendant +1",ear1="Crematio Earring",ear2="Malignance Earring",
@@ -294,7 +294,7 @@ back="Fi Follet Cape +1",}
     sets.midcast.Drain = {main="Rubicundity",sub="Ammurapi Shield",ammo="Pemphredo Tathlum",
         head="Pixie Hairpin +1",neck="Erra Pendant",ear1="Regal Earring",ear2="Malignance Earring",
         body="Chironic Doublet",hands="Acad. Bracers +3",ring1="Evanescence Ring",ring2="Archon Ring",
-        back="Aurist Cape +1",waist="Fucho-no-obi",legs="Chironic Hose",feet=gear.merlinic_aspir_feet}
+        back="Aurist's Cape +1",waist="Fucho-no-obi",legs="Chironic Hose",feet=gear.merlinic_aspir_feet}
 		
     sets.midcast.Drain.Resistant = {main="Rubicundity",sub="Ammurapi Shield",ammo="Pemphredo Tathlum",
         head="Amalric Coif +1",neck="Erra Pendant",ear1="Regal Earring",ear2="Malignance Earring",
@@ -530,17 +530,17 @@ main="Mpaca's Staff",sub="Khonsu",
 		
     -- Defense sets
 
-    sets.defense.PDT = {main="Malignance Pole",sub="Umbra Strap",ammo="Staunch tathlum +1 +1",
+    sets.defense.PDT = {main="Malignance Pole",sub="Umbra Strap",ammo="Staunch Tathlum +1",
         head="Gende. Caubeen +1",neck="Loricate Torque +1",ear1="Etiolation Earring",ear2="Ethereal Earring",
         body="Mallquis Saio +2",hands="Gende. Gages +1",ring1="Murky ring",ring2="Dark Ring",
         back="Umbra Cape",waist="Carrier's Sash",legs="Nyame Flanchard",feet="Battlecast Gaiters"}
 
-    sets.defense.MDT = {main="Malignance Pole",sub="Umbra Strap",ammo="Staunch tathlum +1 +1",
+    sets.defense.MDT = {main="Malignance Pole",sub="Umbra Strap",ammo="Staunch Tathlum +1",
         head="Gende. Caubeen +1",neck="Loricate Torque +1",ear1="Etiolation Earring",ear2="Ethereal Earring",
         body="Mallquis Saio +2",hands="Gende. Gages +1",ring1="Murky ring",ring2="Dark Ring",
         back="Umbra Cape",waist="Carrier's Sash",legs="Nyame Flanchard",feet="Battlecast Gaiters"}
 		
-    sets.defense.MEVA = {main="Daybreak",sub="Genmei Shield",ammo="Staunch tathlum +1 +1",
+    sets.defense.MEVA = {main="Daybreak",sub="Genmei Shield",ammo="Staunch Tathlum +1",
         head=gear.merlinic_nuke_head,neck="Warder's Charm +1",ear1="Etiolation Earring",ear2="Sanare Earring",
         body=gear.merlinic_nuke_body,hands="Gende. Gages +1",ring1="Vengeful Ring",ring2="Purity Ring",
         back=gear.nuke_jse_back,waist="Acuity Belt +1",legs="Merlinic Shalwar",feet="Amalric Nails +1"}
@@ -565,7 +565,7 @@ main="Mpaca's Staff",sub="Khonsu",
         body="Arbatel Gown +3",hands=gear.merlinic_refresh_hands,ring1="Murky ring",ring2="Sheltered Ring",
         back="Umbra Cape",waist="Carrier's Sash",legs="Assid. Pants +1",feet=gear.chironic_refresh_feet}
 		
-	sets.engaged.DT = {main="Malignance Pole", sub="Oneiros Grip",ammo="Staunch tathlum +1 +1",
+	sets.engaged.DT = {main="Malignance Pole", sub="Oneiros Grip",ammo="Staunch Tathlum +1",
         head="Gende. Caubeen +1",neck="Loricate Torque +1",ear1="Etiolation Earring",ear2="Ethereal Earring",
         body="Vrikodara Jupon",hands="Gende. Gages +1",ring1="Murky ring",ring2="Dark Ring",
         back="Umbra Cape",waist="Carrier's Sash",legs="Nyame Flanchard",feet=gear.chironic_refresh_feet}
