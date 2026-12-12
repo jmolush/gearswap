@@ -171,7 +171,7 @@ function job_post_precast(spell, spellMap, eventArgs)
 		end
 		
 		if S{25,26}:contains(spell.skill) and not data.weaponskills.elemental:contains(spell.name) then
-			if state.TrueShotMode.value and sets.TrueShot and check_sweetspot(spell) then
+			if state.TrueShotMode.value and sets.TrueShot and next(sets.TrueShot) and check_sweetspot(spell) then
 				equip(sets.TrueShot)
 			end
 			if state.Buff['Velocity Shot'] and sets.buff['Velocity Shot'] then
@@ -219,6 +219,8 @@ end
 -- Set eventArgs.handled to true if we don't want any automatic gear equipping to be done.
 function job_post_midcast(spell, spellMap, eventArgs)
 	if spell.action_type == 'Ranged Attack' then
+		-- PDL and aftermath first, then Double Shot / True Shot / Velocity Shot / Barrage on top.
+		if core and core.ranged then core.ranged.layer(spell) end
 		if state.Buff['Camouflage'] and sets.buff.Camouflage then
 			if sets.buff['Camouflage'][state.RangedMode.value] then
 				equip(sets.buff['Camouflage'][state.RangedMode.value])
@@ -265,7 +267,7 @@ function job_post_midcast(spell, spellMap, eventArgs)
 				end
 			end
 		end
-		if state.TrueShotMode.value and sets.TrueShot and check_sweetspot(spell) then
+		if state.TrueShotMode.value and sets.TrueShot and next(sets.TrueShot) and check_sweetspot(spell) then
 			equip(sets.TrueShot)
 		end
 		if state.Buff['Velocity Shot'] and sets.buff['Velocity Shot'] then
@@ -428,8 +430,13 @@ do
 	local sweetspotmax = {["Bow"] = 9.5199, ["Gun"] = 4.3189, ["Crossbow"] = 8.3999}
 
 	function check_sweetspot(spell)
-		local modified_sweetspot_min = player.model_size + spell.target.model_size + sweetspotmin[RangedWeaponType]
-		local modified_sweetspot_max = player.model_size + spell.target.model_size + sweetspotmax[RangedWeaponType]
+		local me = windower.ffxi.get_mob_by_target('me')
+		local mine = tonumber(player.model_size) or (me and tonumber(me.model_size))
+		local theirs = spell.target and tonumber(spell.target.model_size)
+		local lo, hi = sweetspotmin[RangedWeaponType], sweetspotmax[RangedWeaponType]
+		if not (mine and theirs and lo and hi and tonumber(spell.target.distance)) then return false end
+		local modified_sweetspot_min = mine + theirs + lo
+		local modified_sweetspot_max = mine + theirs + hi
 
 		if (spell.target.distance >= modified_sweetspot_min) and (spell.target.distance <= modified_sweetspot_max) then
 			return true

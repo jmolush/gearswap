@@ -407,6 +407,9 @@ local function walk(t, path, depth, stack)
     for k, v in pairs(t) do
         if type(k) == 'string' and SLOTSET[k] then
             items[#items + 1] = (slot_alias[k] or k) .. '=' .. item_name(v)
+        elseif type(k) == 'number' and (type(v) == 'string' or (type(v) == 'table' and v.name)) then
+            -- an item with no slot (eg {"Chaac Belt"}): GearSwap ignores it, so report it as a problem
+            items[#items + 1] = 'NO_SLOT=' .. item_name(v)
         elseif type(v) == 'table' and not v.name then
             children[#children + 1] = k
         end

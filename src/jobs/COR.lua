@@ -135,6 +135,8 @@ end
 
 function job_post_midcast(spell, spellMap, eventArgs)
 	if spell.action_type == 'Ranged Attack' then
+		-- PDL and aftermath first, then Triple Shot / True Shot / Barrage on top.
+		if core and core.ranged then core.ranged.layer(spell) end
 		if state.Buff['Triple Shot'] and sets.buff['Triple Shot'] then
 			if sets.buff['Triple Shot'][state.RangedMode.value] then
 				equip(sets.buff['Triple Shot'][state.RangedMode.value])
@@ -142,7 +144,7 @@ function job_post_midcast(spell, spellMap, eventArgs)
 				equip(sets.buff['Triple Shot'])
 			end
 		end
-		if state.TrueShotMode.value and sets.TrueShot and check_sweetspot(spell) then
+		if state.TrueShotMode.value and sets.TrueShot and next(sets.TrueShot) and check_sweetspot(spell) then
 			equip(sets.TrueShot)
 		end
 		if state.Buff.Barrage and sets.buff.Barrage then
@@ -180,13 +182,8 @@ end
 -- User code that supplements standard library decisions.
 -------------------------------------------------------------------------------------------------------------------
 
+-- Aftermath is handled by the ranged engine in Eis-Core (sets.midcast.RA.Aftermath[gun].LvN).
 function job_buff_change(buff, gain)
-	if player.equipment.range and buff:contains('Aftermath') then
-		classes.CustomRangedGroups:clear()
-		if (player.equipment.range == 'Death Penalty' and buffactive['Aftermath: Lv.3']) then
-			classes.CustomRangedGroups:append('AM')
-		end
-	end
 end
 
 -- Modify the default melee set after it was constructed.
@@ -398,9 +395,18 @@ function job_tick()
 	return false
 end
 
+-- Missing size or distance data (or an empty True Shot set) means "not in the sweet spot" rather than an error.
+local function size_of(t, fallback)
+	if t and tonumber(t.model_size) then return t.model_size end
+	local mob = fallback and windower.ffxi.get_mob_by_target(fallback)
+	return mob and tonumber(mob.model_size) or nil
+end
+
 function check_sweetspot(spell)
-	local modified_sweetspot_min = player.model_size + spell.target.model_size + 3.0209
-	local modified_sweetspot_max = player.model_size + spell.target.model_size + 4.3189
+	local mine, theirs = size_of(player, 'me'), size_of(spell.target)
+	if not (mine and theirs and spell.target and tonumber(spell.target.distance)) then return false end
+	local modified_sweetspot_min = mine + theirs + 3.0209
+	local modified_sweetspot_max = mine + theirs + 4.3189
 
 	if (spell.target.distance >= modified_sweetspot_min) and (spell.target.distance <= modified_sweetspot_max) then
 		return true

@@ -63,7 +63,7 @@ function init_gear_sets()
     sets.precast.CorsairRoll["Courser's Roll"] = set_combine(sets.precast.CorsairRoll, {feet="Chass. Bottes +3"})
     sets.precast.CorsairRoll["Blitzer's Roll"] = set_combine(sets.precast.CorsairRoll, {head="Chass. Tricorne +3"})
     sets.precast.CorsairRoll["Tactician's Roll"] = set_combine(sets.precast.CorsairRoll, {body="Chasseur's Frac +3"})
-    sets.precast.CorsairRoll["Allies' Roll"] = set_combine(sets.precast.CorsairRoll, {hands="Chasseur's Gants+3"})
+    sets.precast.CorsairRoll["Allies' Roll"] = set_combine(sets.precast.CorsairRoll, {hands="Chasseur's Gants +3"})
     
     sets.precast.CorsairShot = {    ammo=gear.QDbullet,
     head="Nyame Helm",
@@ -328,7 +328,7 @@ sets.precast.WS['Exenterator'] = {ammo=gear.WSbullet,
     legs={ name="Nyame Flanchard", augments={'Path: B',}},
     feet={ name="Lanun Bottes +3", augments={'Enhances "Wild Card" effect',}},
     neck={ name="Comm. Charm +2", augments={'Path: A',}},
-    waist="Hachirin no Obi",
+    waist="Hachirin-no-Obi",
     left_ear="Friomisi Earring",
     right_ear={ name="Moonshade Earring", augments={'Accuracy+4','TP Bonus +250',}},
     left_ring="Cornelia's Ring",
@@ -342,7 +342,7 @@ sets.precast.WS['Exenterator'] = {ammo=gear.WSbullet,
     legs={ name="Nyame Flanchard", augments={'Path: B',}},
     feet={ name="Lanun Bottes +3", augments={'Enhances "Wild Card" effect',}},
     neck={ name="Comm. Charm +2", augments={'Path: A',}},
-    waist="Hachirin no Obi",
+    waist="Hachirin-no-Obi",
     left_ear="Friomisi Earring",
     right_ear="Hecate's Earring",
     left_ring="Dingir Ring",
@@ -357,7 +357,7 @@ sets.precast.WS['Exenterator'] = {ammo=gear.WSbullet,
     legs={ name="Nyame Flanchard", augments={'Path: B',}},
     feet={ name="Lanun Bottes +3", augments={'Enhances "Wild Card" effect',}},
     neck={ name="Comm. Charm +2", augments={'Path: A',}},
-    waist="Hachirin no Obi",
+    waist="Hachirin-no-Obi",
     left_ear="Friomisi Earring",
     right_ear="Hecate's Earring",
     left_ring="Dingir Ring",
@@ -460,7 +460,18 @@ sets.precast.WS['Exenterator'] = {ammo=gear.WSbullet,
     back={ name="Camulus's Mantle", augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','Rng.Acc.+10','"Store TP"+10',}},}
 
 
- sets.midcast.RA.AM = {
+	-- Aftermath sets, per gun (layered on top of the ranged set while that gun's aftermath is up).
+	-- Most specific first: .Lv3 / .Lv2 / .Lv1, then the gun's own table for any level. Empty = no change.
+	-- Death Penalty (Mythic, Leaden Salute): Lv.1 R.Acc+, Lv.2 R.Atk+, Lv.3 occasionally double (40%) or triple (20%) damage.
+	-- Armageddon (Empyrean, Wildfire): chance of triple damage (Lv.2 40%, Lv.3 50%).
+	-- Fomalhaut (Aeonic, Last Stand): skillchain and magic burst damage +3% to +10%.
+	-- Earp (Prime, Terminus).
+	sets.midcast.RA.Aftermath = {}
+	sets.midcast.RA.Aftermath['Death Penalty'] = {}
+	sets.midcast.RA.Aftermath['Armageddon'] = {}
+	sets.midcast.RA.Aftermath['Fomalhaut'] = {}
+	sets.midcast.RA.Aftermath['Earp'] = {}
+	sets.midcast.RA.Aftermath['Death Penalty'].Lv3 = {
    head="Meghanada Visor +2",
     body="Meg. Cuirie +2",
     hands="Chasseur's Gants +3",
@@ -587,7 +598,7 @@ sets.precast.WS['Exenterator'] = {ammo=gear.WSbullet,
     back={ name="Camulus's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dbl.Atk."+10','Damage taken-5%',}},}
 
     sets.Kiting = {legs="Carmine Cuisses +1"}
-	sets.TreasureHunter = set_combine(sets.TreasureHunter, {"Chaac Belt"})
+	sets.TreasureHunter = set_combine(sets.TreasureHunter, {waist="Chaac Belt"})
 	sets.DWMax = {ear1="Dudgeon Earring",ear2="Heartseeker Earring",body="Adhemar Jacket +1",hands="Floral Gauntlets",waist="Reiki Yotai"}
 
 	-- Weapons sets

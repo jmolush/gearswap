@@ -580,7 +580,9 @@ function core.primary.enfeeble_acc(spell, spellMap)
 end
 
 function extra_user_post_midcast(spell, spellMap, eventArgs)
-	if spell.action_type == 'Ranged Attack' then core.pdl.ranged() end
+	-- COR and RNG layer ranged gear themselves (core.ranged.layer); other jobs get PDL here.
+	if spell.action_type == 'Ranged Attack' and not core.ranged.layered then core.pdl.ranged() end
+	core.ranged.layered = false
 	core.primary.enfeeble_acc(spell, spellMap)
 end
 
@@ -591,11 +593,138 @@ function extra_user_tick()
 	return false
 end
 
+---------------------------------------------------------------------------------------------------
+-- Ranged engine (COR and RNG): aftermath per gun, shot tracking, and one fixed layer order.
+--
+-- Midcast layers for a ranged attack, applied by the job file through core.ranged.layer(spell):
+--   Sel base set (sets.midcast.RA[gun][RangedMode]...)  ->  PDL (sets.midcast.RA.PDL, when PDL is on)
+--   ->  Aftermath (below)  ->  the job's buff layers (Triple Shot, Double Shot, True Shot, Barrage...)
+-- so Triple Shot / Quad Shot gear is never overwritten by a later generic layer.
+--
+-- Aftermath sets, most specific first (gun name as the game shows it, level as Lv1 / Lv2 / Lv3):
+--   sets.midcast.RA.Aftermath['Death Penalty'].Lv3   (also .Lv1 / .Lv2)
+--   sets.midcast.RA.Aftermath['Death Penalty']        (any level)
+-- An aftermath only counts while the gun that earned it is still equipped.
+---------------------------------------------------------------------------------------------------
+core.ranged = core.ranged or {}
+
+-- What each gun's aftermath does (BG Wiki). Display only; gear choice comes from your sets.
+core.ranged.guns = {
+	['Death Penalty'] = {kind = 'Mythic',   ws = 'Leaden Salute', am = {'Ranged Accuracy+', 'Ranged Attack+', 'occasionally double (40%) or triple (20%) damage'}},
+	['Armageddon']    = {kind = 'Empyrean', ws = 'Wildfire',      am = {'chance of triple damage', '40% chance of triple damage', '50% chance of triple damage'}},
+	['Fomalhaut']     = {kind = 'Aeonic',   ws = 'Last Stand',    am = {'skillchain / burst +3-4%', 'skillchain / burst +5-9%', 'skillchain / burst +10%'}},
+	['Earp']          = {kind = 'Prime',    ws = 'Terminus'},
+	['Gastraphetes']  = {kind = 'Mythic',   ws = 'Trueflight'},
+	['Annihilator']   = {kind = 'Relic',    ws = 'Coronach'},
+	['Yoichinoyumi']  = {kind = 'Relic',    ws = 'Namas Arrow'},
+	['Gandiva']       = {kind = 'Empyrean', ws = "Jishnu's Radiance"},
+	['Fail-Not']      = {kind = 'Aeonic',   ws = 'Apex Arrow'},
+}
+
+local function gun() return player and player.equipment and player.equipment.range end
+
+-- Current aftermath: level (1-3, or 0 for a plain 'Aftermath'), the gun it belongs to; nil if none applies.
+function core.ranged.aftermath()
+	local level
+	if buffactive['Aftermath: Lv.3'] then level = 3
+	elseif buffactive['Aftermath: Lv.2'] then level = 2
+	elseif buffactive['Aftermath: Lv.1'] then level = 1
+	elseif buffactive['Aftermath'] then level = 0
+	else return nil end
+	local g = gun()
+	if not g or g == 'empty' then return nil end
+	if core.ranged.am_gun and core.ranged.am_gun ~= g then return nil end
+	return level, g
+end
+
+function core.ranged.aftermath_set()
+	local level, g = core.ranged.aftermath()
+	if not level then return nil end
+	local root = sets.midcast and sets.midcast.RA and sets.midcast.RA.Aftermath
+	local per_gun = type(root) == 'table' and root[g]
+	if type(per_gun) ~= 'table' then return nil end
+	local mode = state.RangedMode and state.RangedMode.value
+	local lv = level > 0 and per_gun['Lv'..level]
+	if type(lv) == 'table' then
+		return type(lv[mode]) == 'table' and lv[mode] or lv
+	end
+	return type(per_gun[mode]) == 'table' and per_gun[mode] or per_gun
+end
+
+-- Called by COR / RNG job_post_midcast before their own buff layers.
+function core.ranged.layer(spell)
+	core.ranged.layered = true
+	if core.pdl.active then core.pdl.ranged() end
+	local am = core.ranged.aftermath_set()
+	if am then equip(am) end
+end
+
+-- Remember which gun earned the aftermath; forget it when the aftermath ends.
+core.on('buff', function(buff, gain)
+	if type(buff) ~= 'string' or not buff:startswith('Aftermath') then return end
+	if gain then core.ranged.am_gun = gun()
+	elseif not (buffactive['Aftermath'] or buffactive['Aftermath: Lv.1'] or buffactive['Aftermath: Lv.2'] or buffactive['Aftermath: Lv.3']) then
+		core.ranged.am_gun = nil
+	end
+end)
+
+-- Shot tracking: each ranged attack's packet carries one action per projectile, so 2 = Double Shot,
+-- 3 = Triple Shot, 4 = Quad Shot (Lanun Gants with Triple Shot up).
+core.ranged.names = {[2] = 'Double Shot', [3] = 'Triple Shot', [4] = 'Quad Shot'}
+core.ranged.log = false
+function core.ranged.reset()
+	core.ranged.stats = {}
+	core.ranged.last = nil
+end
+core.ranged.reset()
+
+function core.ranged.bucket()
+	local key = (gun() or '?')..(buffactive['Triple Shot'] and ' + Triple Shot' or buffactive['Double Shot'] and ' + Double Shot' or '')
+	local b = core.ranged.stats[key]
+	if not b then b = {shots = 0, counts = {}}; core.ranged.stats[key] = b end
+	return b, key
+end
+
+core.on('ra_done', function(hits)
+	hits = tonumber(hits) or 0
+	if hits < 1 then return end
+	local b = core.ranged.bucket()
+	b.shots = b.shots + 1
+	b.counts[hits] = (b.counts[hits] or 0) + 1
+	core.ranged.last = hits
+	if core.ranged.log and core.ranged.names[hits] then msg(core.ranged.names[hits]..'!') end
+end)
+
+function core.ranged.report()
+	local any = false
+	for key, b in pairs(core.ranged.stats) do
+		any = true
+		local parts = {}
+		for n = 2, 4 do
+			if b.counts[n] then parts[#parts + 1] = ('%s %d (%.0f%%)'):format(core.ranged.names[n], b.counts[n], 100 * b.counts[n] / b.shots) end
+		end
+		msg(('%s: %d shots. %s'):format(key, b.shots, #parts > 0 and table.concat(parts, ', ') or 'no multi-shots'))
+	end
+	if not any then msg('no ranged attacks recorded yet') end
+	local level, g = core.ranged.aftermath()
+	if level then
+		local info = core.ranged.guns[g]
+		local text = info and info.am and info.am[math.max(level, 1)]
+		msg(('Aftermath %s on %s%s%s'):format(level > 0 and 'Lv.'..level or '', g, text and ': '..text or '',
+			core.ranged.aftermath_set() and ' (aftermath set on)' or ' (no aftermath set for this gun)'))
+	end
+end
+
 function user_self_command(commandArgs, eventArgs)
 	local cmd = commandArgs[1] and commandArgs[1]:lower()
 	if cmd == 'why' then core.trace.why()
 	elseif cmd == 'trace' then core.trace.enabled = not core.trace.enabled; msg('trace '..(core.trace.enabled and 'on' or 'off'))
 	elseif cmd == 'pdl' then core.pdl.status()
+	elseif cmd == 'shots' then
+		local sub = commandArgs[2] and commandArgs[2]:lower()
+		if sub == 'reset' then core.ranged.reset(); msg('shot counts cleared')
+		elseif sub == 'log' then core.ranged.log = not core.ranged.log; msg('multi-shot messages '..(core.ranged.log and 'on' or 'off'))
+		else core.ranged.report() end
 	elseif cmd == 'settings' then
 		local sub = commandArgs[2] and commandArgs[2]:lower()
 		if sub == 'save' then msg(core.settings.save() and 'saved' or 'could not save')
