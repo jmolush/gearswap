@@ -2,7 +2,7 @@
 function character_user_job_setup()
 	state.OffenseMode:options('Normal','Acc')
 	state.HybridMode:options('Normal','DTLite','DT')
-	state.RangedMode:options('Normal','Acc','Fodder')
+	state.RangedMode:options('Normal', 'Acc')
 	state.WeaponskillMode:options('Match','Normal', 'Acc')
 	state.IdleMode:options('Normal', 'PDT')
 	state.Weapons:options('Default','DualWeapons','DualYoichi','DualAnnihilator','DualSavageWeapons','Armageddon', 'Formalhaut', 'Earp','ArebatiGun','ArebatiArma','ArebatiBow', 'ArebatiAnni')
@@ -323,18 +323,6 @@ function init_gear_sets()
     right_ring={ name="Cacoethic Ring +1", augments={'Path: A',}},
 	back={ name="Belenus's Cape", augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','"Store TP"+10',}},}
 		
-    sets.midcast.RA.Fodder = { head="Arcadian Beret +3",
-    body="Ikenga's Vest",
-    hands="Amini Glove. +3",
-    legs="Amini Bragues +3",
-    feet="Ikenga's Clogs",
-    neck="Iskur Gorget",
-    waist="Yemaya Belt",
-    left_ear="Telos Earring",
-    right_ear="Crep. Earring",
-    left_ring="Ilibrat ring",
-    right_ring={ name="Cacoethic Ring +1", augments={'Path: A',}},
-    back={ name="Belenus's Cape", augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','"Store TP"+10',}},}
 		
 	--These sets will overlay based on accuracy level, regardless of other options.
 	sets.buff.Camouflage = {body="Orion Jerkin +1"}

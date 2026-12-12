@@ -1,10 +1,10 @@
 function character_user_job_setup()
 	-- Options: Override default values
-    state.OffenseMode:options('Normal','Acc','FullAcc')
+    state.OffenseMode:options('Normal', 'Acc')
     state.HybridMode:options('Normal','DT')
 	state.WeaponskillMode:options('Match','Proc')
 	state.AutoBuffMode:options('Off','Auto','AutoMelee')
-	state.CastingMode:options('Normal','Resistant', 'Fodder', 'Proc')
+	state.CastingMode:options('Normal', 'Resistant', 'Proc')
     state.IdleMode:options('Normal','PDT','MDT','DTHippo')
     state.PhysicalDefenseMode:options('PDT','NukeLock')
 	state.MagicalDefenseMode:options('MDT')
@@ -407,7 +407,6 @@ body="Atrophy Tabard +4",    hands="Atrophy Gloves +4",
     back={ name="Sucellos's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10','Damage taken-5%',}},
 }
 		
-    sets.midcast['Elemental Magic'].Fodder = {}
 
     sets.midcast['Elemental Magic'].Proc = {}
 		
@@ -415,7 +414,6 @@ body="Atrophy Tabard +4",    hands="Atrophy Gloves +4",
 
 	sets.midcast['Elemental Magic'].HighTierNuke.Resistant = set_combine(sets.midcast['Elemental Magic'].Resistant, {head=gear.merlinic_nuke_head,ear1="Regal Earring",ring1="Metamor. Ring +1"})
 
-	sets.midcast['Elemental Magic'].HighTierNuke.Fodder = set_combine(sets.midcast['Elemental Magic'].Fodder, {head=gear.merlinic_nuke_head,ammo="Pemphredo Tathlum",ear1="Regal Earring",ring1="Metamor. Ring +1"})
 		
 	sets.midcast.Impact = {main="Bunzi's Rod",sub="Ammurapi Shield",range="Kaja Bow",ammo=empty,
 		head=empty,neck="Erra Pendant",ear1="Regal Earring",ear2="Malignance Earring",

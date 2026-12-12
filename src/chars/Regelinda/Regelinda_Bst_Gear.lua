@@ -1,7 +1,7 @@
 function character_user_job_setup()
-	state.OffenseMode:options('Normal','SomeAcc','Acc','FullAcc','Fodder')
+	state.OffenseMode:options('Normal', 'Acc')
 	state.HybridMode:options('Normal','PDT','PetTank','BothDD')
-	state.WeaponskillMode:options('Match','Normal', 'SomeAcc', 'Acc', 'FullAcc', 'Fodder')
+	state.WeaponskillMode:options('Match', 'Normal', 'Acc')
 	state.CastingMode:options('Normal')
 	state.IdleMode:options('Normal', 'Refresh', 'Reraise','SingleWield')
 	state.RestingMode:options('Normal')
@@ -156,10 +156,6 @@ function init_gear_sets()
 		body="Malignance Tabard",hands="Leyline Gloves",ring1="Ramuh Ring +1",ring2="Ramuh Ring +1",
 		back="Ground. Mantle +1",waist="Olseni Belt",legs="Flamma Dirs +2",feet="Nukumi Ocreae +1"}
 
-	sets.precast.WS.Fodder = {ammo="Paeapua",
-		head="Gavialis Helm",neck="Fotia Gorget",ear1="Brutal Earring",ear2="Sherida Earring",
-		body="Malignance Tabard",hands="Buremte Gloves",ring1="Regal Ring",ring2="Epona's Ring",
-		back="Ground. Mantle +1",waist="Fotia Belt",legs="Meg. Chausses +2",feet="Nukumi Ocreae +1"}
 
 	-- Specific weaponskill sets.
 	sets.precast.WS['Ruinator'] = set_combine(sets.precast.WS, {})
@@ -306,10 +302,6 @@ function init_gear_sets()
 		body="Malignance Tabard",hands="Malignance Gloves",ring1="Ramuh Ring +1",ring2="Ramuh Ring +1",
 		back="Ground. Mantle +1",waist="Olseni Belt",legs="Malignance Tights",feet="Malignance Boots"}
 
-	sets.engaged.Fodder = {ammo="Aurgelmir Orb +1",
-		head="Malignance Chapeau",neck="Asperity Necklace",ear1="Trux Earring",ear2="Brutal Earring",
-		body="Malignance Tabard",hands="Malignance Gloves",ring1="Petrov Ring",ring2="Epona's Ring",
-		back="Bleating Mantle",waist="Windbuffet Belt +1",legs="Malignance Tights",feet="Malignance Boots"}
 
 	-- MELEE (SINGLE-WIELD) HYBRID SETS
 	sets.engaged.PDT = {ammo="Staunch Tathlum +1",
@@ -332,10 +324,6 @@ function init_gear_sets()
 		body="Jumalik Mail",hands="Buremte Gloves",ring1="Defending Ring",ring2="Dark Ring",
 		back="Moonlight Cape",waist="Flume Belt +1",legs="Meg. Chausses +2",feet="Valorous Greaves"}
 
-	sets.engaged.Fodder.PDT = {ammo="Staunch Tathlum +1",
-		head=gear.valorous_wsd_head,neck="Loricate Torque +1",ear1="Brutal Earring",ear2="Sherida Earring",
-		body="Jumalik Mail",hands="Buremte Gloves",ring1="Defending Ring",ring2="Dark Ring",
-		back="Moonlight Cape",waist="Flume Belt +1",legs="Meg. Chausses +2",feet="Valorous Greaves"}
 
 	-- MELEE (DUAL-WIELD) SETS FOR DNC AND NIN SUBJOB
 	sets.engaged.DW = {main="Izizoeksi",sub="Hunahpu",ammo="Aurgelmir Orb +1",
@@ -358,10 +346,6 @@ function init_gear_sets()
 		body="Malignance Tabard",hands="Leyline Gloves",ring1="Ramuh Ring +1",ring2="Ramuh Ring +1",
 		back="Ground. Mantle +1",waist="Olseni Belt",legs="Flamma Dirs +2",feet="Valorous Greaves"}
 
-	sets.engaged.DW.Fodder = {ammo="Aurgelmir Orb +1",
-		head=gear.valorous_wsd_head,neck="Asperity Necklace",ear1="Dudgeon Earring",ear2="Heartseeker Earring",
-		body="Malignance Tabard",hands="Malignance Gloves",ring1="Petrov Ring",ring2="Epona's Ring",
-		back="Bleating Mantle",waist="Shetal Stone",legs="Meg. Chausses +2",feet="Valorous Greaves"}
 
 	-- MELEE (DUAL-WIELD) HYBRID SETS
 	sets.engaged.DW.PDT = set_combine(sets.engaged.PDT, {ear1="Dudgeon Earring",ear2="Heartseeker Earring",})
@@ -374,28 +358,24 @@ function init_gear_sets()
 	sets.engaged.BothDD.SomeAcc = set_combine(sets.engaged.SomeAcc, {})
 	sets.engaged.BothDD.Acc = set_combine(sets.engaged.Acc, {})
 	sets.engaged.BothDD.FullAcc = set_combine(sets.engaged.FullAcc, {})
-	sets.engaged.BothDD.Fodder = set_combine(sets.engaged.Fodder, {})
 
 	-- GEARSETS FOR MASTER ENGAGED (SINGLE-WIELD) & PET TANKING
 	sets.engaged.PetTank = set_combine(sets.engaged,{})
 	sets.engaged.PetTank.SomeAcc = set_combine(sets.engaged.SomeAcc, {})
 	sets.engaged.PetTank.Acc = set_combine(sets.engaged.Acc, {})
 	sets.engaged.PetTank.FullAcc = set_combine(sets.engaged.FullAcc, {})
-	sets.engaged.PetTank.Fodder = set_combine(sets.engaged.Fodder, {})
 
 	-- GEARSETS FOR MASTER ENGAGED (DUAL-WIELD) & PET ENGAGED
 	sets.engaged.DW.BothDD = set_combine(sets.engaged.DW,{})
 	sets.engaged.DW.BothDD.SomeAcc = set_combine(sets.engaged.DW.SomeAcc, {})
 	sets.engaged.DW.BothDD.Acc = set_combine(sets.engaged.DW.Acc, {})
 	sets.engaged.DW.BothDD.FullAcc = set_combine(sets.engaged.DW.FullAcc, {})
-	sets.engaged.DW.BothDD.Fodder = set_combine(sets.engaged.DW.Fodder, {})
 
 	-- GEARSETS FOR MASTER ENGAGED (DUAL-WIELD) & PET TANKING
 	sets.engaged.DW.PetTank = set_combine(sets.engaged.DW,{})
 	sets.engaged.DW.PetTank.SomeAcc = set_combine(sets.engaged.DW.SomeAcc, {})
 	sets.engaged.DW.PetTank.Acc = set_combine(sets.engaged.DW.Acc, {})
 	sets.engaged.DW.PetTank.FullAcc = set_combine(sets.engaged.DW.FullAcc, {})
-	sets.engaged.DW.PetTank.Fodder = set_combine(sets.engaged.DW.Fodder, {})
 
 	sets.buff['Killer Instinct'] = {body="Nukumi Gausape +1"}
 	sets.buff.Doom = set_combine(sets.buff.Doom, {})

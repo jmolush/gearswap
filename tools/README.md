@@ -23,7 +23,15 @@ tools/sim/run_all.sh src /tmp/reports                          # all characters 
 - `run_all.sh`: every character x job.
 - `set_refs.py`: literal `sets.*` paths read by library/job code (what the logic expects).
 - `undefined_calls.py`: calls in character files to functions the libraries don't define.
+- `test.sh`: runs every scenario in `tests/` (first line of each names its character and job).
+- `compare.py`: diff two `run_all.sh` report folders (errors, sets and items, modes, keybinds).
+
+## deploy.py
+
+`python3 tools/deploy.py <GearSwap folder>` is a dry run. `--apply` copies, after zipping every file it replaces into
+`.deploy-backups/`, and tags the repo `deploy-<time>`. `--restore <zip>` puts a backup back. It never deletes files.
 
 ## port/
 
 - `port_gear.py`: the December 2026 port of gear files to Selindrile HEAD conventions. See `docs/port-2026-12.md`.
+- `modes_2026.py`: Normal/DT/Acc restructure and Fodder removal. See `docs/phases-0-2.md`.

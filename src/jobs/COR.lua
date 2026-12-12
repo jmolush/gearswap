@@ -68,6 +68,8 @@ function job_setup()
 	state.AutoAmmoMode = M(true,'Auto Ammo Mode')
 	state.UseDefaultAmmo = M(true,'Use Default Ammo')
 	state.TrueShotMode = M(true,'True Shot Mode')
+	-- Quick Draw gear: Normal = sets.precast.CorsairShot, Damage = .Damage (+ Obi/Orpheus), Proc = .Proc
+	state.QuickDrawMode = M{['description'] = 'Quick Draw Mode', 'Normal', 'Damage', 'Proc'}
 	state.Buff['Triple Shot'] = buffactive['Triple Shot'] or false
 
 	-- Whether to use Luzaf's Ring
@@ -81,7 +83,7 @@ function job_setup()
 	displayroll = true
 
 	define_roll_values()
-	init_job_states({"Capacity","AutoFoodMode","AutoTrustMode","LuzafRing","AutoWSMode","RngHelper","AutoShadowMode","AutoStunMode","AutoDefenseMode"},{"AutoBuffMode","AutoSambaMode","AutoRuneMode","Weapons","OffenseMode","RangedMode","WeaponskillMode","ElementalMode","IdleMode","Passive","RuneElement","CompensatorMode","RollMode","TreasureMode",})
+	init_job_states({"Capacity","AutoFoodMode","AutoTrustMode","LuzafRing","AutoWSMode","RngHelper","AutoShadowMode","AutoStunMode","AutoDefenseMode"},{"AutoBuffMode","AutoSambaMode","AutoRuneMode","Weapons","OffenseMode","RangedMode","WeaponskillMode","ElementalMode","IdleMode","Passive","RuneElement","CompensatorMode","RollMode","QuickDrawMode","TreasureMode",})
 end
 
 
@@ -231,9 +233,9 @@ function job_post_precast(spell, spellMap, eventArgs)
 			end
 		end
 	elseif spell.type == 'CorsairShot' and not (spell.english == 'Light Shot' or spell.english == 'Dark Shot') then
-		if (state.WeaponskillMode.value == "Proc" or state.CastingMode.value == "Proc") and sets.precast.CorsairShot.Proc then
+		if (state.QuickDrawMode.value == 'Proc' or state.WeaponskillMode.value == "Proc" or state.CastingMode.value == "Proc") and sets.precast.CorsairShot.Proc then
 			equip(sets.precast.CorsairShot.Proc)
-		elseif state.CastingMode.value == 'Fodder' and sets.precast.CorsairShot.Damage then
+		elseif state.QuickDrawMode.value == 'Damage' and sets.precast.CorsairShot.Damage then
 			equip(sets.precast.CorsairShot.Damage)
 			
 			set_elemental_obi_cape_ring(spell, spellMap)

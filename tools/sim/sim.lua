@@ -86,7 +86,8 @@ windower = setmetatable({
         p:close()
         return false
     end,
-    dir_exists = function() return true end,
+    dir_exists = function(p) return os.execute('test -d "' .. p .. '"') == 0 end,
+    create_dir = function(p) os.execute('mkdir -p "' .. p .. '"') end,
     get_dir = function(path)
         local out, p = {}, io.popen('ls -1 "' .. path .. '" 2>/dev/null')
         for line in p:lines() do out[#out + 1] = line end

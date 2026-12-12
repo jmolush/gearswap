@@ -1,9 +1,9 @@
 -- Setup vars that are user-dependent.  Can override this function in a sidecar file.
 function character_user_job_setup()
 	-- Options: Override default values
-    state.OffenseMode:options('Normal','SomeAcc','Acc','FullAcc','Fodder')
-    state.WeaponskillMode:options('Match','Normal','SomeAcc','Acc','FullAcc','Fodder')
-    state.HybridMode:options('Normal')
+    state.OffenseMode:options('Normal', 'Acc')
+    state.WeaponskillMode:options('Match', 'Normal', 'Acc')
+    state.HybridMode:options('Normal', 'PDT')
     state.PhysicalDefenseMode:options('PDT', 'PDTReraise')
     state.MagicalDefenseMode:options('MDT', 'MDTReraise')
 	state.ResistDefenseMode:options('MEVA')
@@ -110,20 +110,17 @@ function init_gear_sets()
 	sets.precast.WS.SomeAcc = set_combine(sets.precast.WS, {})
 	sets.precast.WS.Acc = set_combine(sets.precast.WS, {neck="Shulmanu Collar"})
 	sets.precast.WS.FullAcc = set_combine(sets.precast.WS, {neck="Shulmanu Collar"})
-	sets.precast.WS.Fodder = set_combine(sets.precast.WS, {})
 	
 	-- Specific weaponskill sets.  Uses the base set if an appropriate WSMod version isn't found.
 	sets.precast.WS['Stardiver'] = set_combine(sets.precast.WS, {})
 	sets.precast.WS['Stardiver'].SomeAcc = set_combine(sets.precast.WS.Acc, {})
 	sets.precast.WS['Stardiver'].Acc = set_combine(sets.precast.WS.Acc, {})
-	sets.precast.WS['Stardiver'].Fodder = set_combine(sets.precast.WS.Fodder, {})
 
 	sets.precast.WS['Impulse Drive'] = set_combine(sets.precast.WS, {legs="Gleti's Breeches"})
 
 	sets.precast.WS['Drakesbane'] = set_combine(sets.precast.WS, {})
 	sets.precast.WS['Drakesbane'].SomeAcc = set_combine(sets.precast.WS.Acc, {})
 	sets.precast.WS['Drakesbane'].Acc = set_combine(sets.precast.WS.Acc, {})
-	sets.precast.WS['Drakesbane'].Fodder = set_combine(sets.precast.WS.Fodder, {})
 
 
 	
@@ -237,28 +234,21 @@ function init_gear_sets()
 		head="Flam. Zucchetto +2",neck="Shulmanu Collar",ear1="Mache Earring +1",ear2="Telos Earring",
 		body=gear.valorous_wsd_body,hands=gear.valorous_acc_hands,ring1="Ramuh Ring +1",ring2="Ramuh Ring +1",
 		back="Brigantia's Mantle",waist="Ioskeha Belt",legs="Sulev. Cuisses +2",feet="Flam. Gambieras +2"}
-    sets.engaged.Fodder = {ammo="Aurgelmir Orb +1",
-		head="Flam. Zucchetto +2",neck="Ganesha's Mala",ear1="Brutal Earring",ear2="Sherida Earring",
-		body=gear.valorous_wsd_body,hands=gear.valorous_acc_hands,ring1="Petrov Ring",ring2="Niqmaddu Ring",
-		back="Brigantia's Mantle",waist="Ioskeha Belt",legs="Sulev. Cuisses +2",feet="Flam. Gambieras +2"}
 
     sets.engaged.AM = {}
     sets.engaged.AM.SomeAcc = {}
 	sets.engaged.AM.Acc = {}
     sets.engaged.AM.FullAcc = {}
-    sets.engaged.AM.Fodder = {}
 	
     sets.engaged.PDT = {}
     sets.engaged.SomeAcc.PDT = {}
 	sets.engaged.Acc.PDT = {}
     sets.engaged.FullAcc.PDT = {}
-    sets.engaged.Fodder.PDT = {}
 	
     sets.engaged.AM.PDT = {}
     sets.engaged.AM.SomeAcc.PDT = {}
 	sets.engaged.AM.Acc.PDT = {}
     sets.engaged.AM.FullAcc.PDT = {}
-    sets.engaged.AM.Fodder.PDT = {}
 		
 	--[[ Melee sets for in Adoulin, which has an extra 2% Haste from Ionis.
 	

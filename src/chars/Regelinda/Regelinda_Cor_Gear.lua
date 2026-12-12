@@ -3,7 +3,7 @@ function character_user_job_setup()
     state.OffenseMode:options('Normal','DT')
     state.RangedMode:options('Normal', 'Acc')
     state.WeaponskillMode:options('Match','Normal', 'Acc','Proc')
-    state.CastingMode:options('Normal', 'Resistant', 'Fodder')
+    state.CastingMode:options('Normal', 'Resistant')
     state.IdleMode:options('Normal', 'PDT', 'Refresh')
 	state.HybridMode:options('Normal','DT')
 	state.ExtraMeleeMode = M{['description']='Extra Melee Mode', 'None'}
@@ -20,6 +20,7 @@ function character_user_job_setup()
 
     -- Additional local binds
 	send_command('bind ^` gs c cycle ElementalMode')
+	send_command('bind @` gs c cycle QuickDrawMode')
 	
 	
 	send_command('bind ^@!\\\\ gs c toggle LuzafRing')

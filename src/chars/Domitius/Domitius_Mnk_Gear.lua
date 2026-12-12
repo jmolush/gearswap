@@ -1,7 +1,7 @@
 function character_user_job_setup()
 	-- Options: Override default values
-    state.OffenseMode:options('Normal','Acc','FullAcc')
-    state.WeaponskillMode:options('Match','Normal','Acc','FullAcc')
+    state.OffenseMode:options('Normal', 'Acc')
+    state.WeaponskillMode:options('Match', 'Normal', 'Acc')
     state.HybridMode:options('Normal', 'PDT')
     state.PhysicalDefenseMode:options('PDT')
 	state.MagicalDefenseMode:options('MDT')
