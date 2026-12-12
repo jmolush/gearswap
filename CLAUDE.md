@@ -57,6 +57,6 @@ Live on the user's PC: deploy `deploy-20261212-170145` = commit `2a7b2dd`.
 ## Open questions for the user
 1. ~~Non-helix closer key~~ decided: **Ctrl+Alt+H** (checked free in all GearSwap files, Windower scripts and addons on alacrious).
 2. ~~Ranged accuracy~~ decided: **Shift+F9** (RangedMode) on every job; Win+F9 unbound (BLM keeps it for DeathMode).
-3. Shift+F7 to step back through weapon sets?
+3. ~~Shift+F7~~ decided and built: **Shift+F7** steps back through weapon sets (`gs c cycleback Weapons`), every job.
 4. ~~COR Win+Pause~~ decided: `roller roll` bind removed; Win+Pause is Auto buff mode again.
 5. The user's full shortcut list: deferred by the user (easy add later).
