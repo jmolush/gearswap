@@ -421,6 +421,9 @@ head="Fili Calot +2",
 
 	-- New in Selindrile 2026 (added by the port). Empty until you add gear; safe to leave empty.
 	sets.midcast.Pianissimo = {}          -- Pianissimo songs
+
+	-- F9 overrides (added 2026-12-11). Fill these in; until then they match your base set.
+	sets.midcast.SongDebuff.Acc = {}   -- enfeebling accuracy override (F9 = Acc)
 end
 
 -- Select default macro book on initial load or subjob change.

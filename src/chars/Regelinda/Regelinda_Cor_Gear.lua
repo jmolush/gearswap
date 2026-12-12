@@ -1,6 +1,6 @@
 -- Setup vars that are user-dependent.  Can override this function in a sidecar file.
 function character_user_job_setup()
-    state.OffenseMode:options('Normal','DT')
+    state.OffenseMode:options('Normal', 'DT', 'Acc')
     state.RangedMode:options('Normal', 'Acc')
     state.WeaponskillMode:options('Match','Normal', 'Acc','Proc')
     state.CastingMode:options('Normal', 'Resistant')
@@ -641,6 +641,9 @@ sets.precast.WS['Exenterator'] = {ammo=gear.WSbullet,
 	sets.precast.CorsairRoll.Recast = {}  -- RollMode Recast: roll gear when you want fast recast
 	sets.precast.CorsairRoll.Weak = {}    -- RollMode Weak: minimal roll gear
 	sets.TrueShot = {}                    -- worn when the target is in the True Shot sweet spot (TrueShotMode)
+
+	-- F9 overrides (added 2026-12-11). Fill these in; until then they match your base set.
+	sets.engaged.Acc = set_combine(sets.engaged, {})  -- high accuracy override (Sortie basement)
 end
 
 -- Select default macro book on initial load or subjob change.

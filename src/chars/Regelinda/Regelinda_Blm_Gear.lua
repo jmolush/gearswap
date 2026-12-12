@@ -1,7 +1,7 @@
 function character_user_job_setup()
 	-- Options: Override default values
 	state.CastingMode:options('Normal','Resistant','Proc','OccultAcumen')
-	state.OffenseMode:options('Normal')
+	state.OffenseMode:options('Normal', 'Acc')
 	state.HybridMode:options('Normal','DT')
 	state.IdleMode:options('Normal','PDT','DTHippo')
 	state.Weapons:options('None','BurstWeapons','Khatvanga','Mpaca')
@@ -500,6 +500,14 @@ function init_gear_sets()
 	sets.Cure_Received = {neck="Phalaina Locket",ring1="Kunaji Ring",ring2="Asklepian Ring",waist="Gishdubar Sash"}
 	sets.Self_Refresh = {back="Grapevine Cape",waist="Gishdubar Sash",feet="Inspirited Boots"}
 		
+
+	-- F9 overrides (added 2026-12-11). Fill these in; until then they match your base set.
+	sets.engaged.Acc = set_combine(sets.engaged, {})  -- high accuracy override (Sortie basement)
+	sets.midcast['Enfeebling Magic'].Acc = {}   -- enfeebling accuracy override (F9 = Acc)
+	sets.midcast.ElementalEnfeeble.Acc = {}   -- enfeebling accuracy override (F9 = Acc)
+	sets.midcast.MndEnfeebles.Acc = {}   -- enfeebling accuracy override (F9 = Acc)
+	sets.midcast.IntEnfeebles.Acc = {}   -- enfeebling accuracy override (F9 = Acc)
+	sets.midcast.Stun.Acc = {}   -- enfeebling accuracy override (F9 = Acc)
 end
 
 -- Select default macro book on initial load or subjob change.

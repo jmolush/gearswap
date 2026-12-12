@@ -40,7 +40,7 @@ def fix_options(text, path):
     return re.sub(r"state\.(\w+):options\(([^)]*)\)", repl, text)
 
 
-def remove_fodder_sets(text, path):
+def remove_fodder_sets(text, path, segment='Fodder'):
     toks = [(k, a, b) for k, a, b in tokenize(text) if k not in ('ws', 'comment')]
     def line_of(pos): return text.count('\n', 0, pos)
     cuts = []
@@ -52,7 +52,7 @@ def remove_fodder_sets(text, path):
             j, lhs_fodder = i + 1, False
             while j < len(toks) and text[toks[j][1]:toks[j][2]] not in ('=',) and line_of(toks[j][1]) == line_of(a):
                 t = text[toks[j][1]:toks[j][2]]
-                if t in ('Fodder', "'Fodder'", '"Fodder"'):
+                if t in (segment, "'" + segment + "'", '"' + segment + '"'):
                     lhs_fodder = True
                 j += 1
             if j < len(toks) and text[toks[j][1]:toks[j][2]] == '=' and lhs_fodder:
@@ -98,37 +98,42 @@ def remove_fodder_sets(text, path):
             text, n = re.subn(pattern, lambda m: '(' + rhs_src + ')', text)
             inlined += n
     if cuts:
-        log.append(f'{path}: removed {len(cuts)} Fodder sets' + (f', inlined {inlined} references to them' if inlined else ''))
+        log.append(f'{path}: removed {len(cuts)} {segment} sets' + (f', inlined {inlined} references to them' if inlined else ''))
     return text
 
 
-for char in CHARS:
-    for name in sorted(os.listdir(os.path.join(ROOT, char))):
-        m = re.match(re.escape(char) + r'_(\w+)_Gear\.lua$', name)
-        if not m or m.group(1) in SKIP:
-            continue
-        job = m.group(1)
-        path = os.path.join(ROOT, char, name)
-        rel = os.path.relpath(path, ROOT)
-        orig = open(path, 'rb').read().decode('latin-1')
-        crlf = orig.count('\r\n') > orig.count('\n') // 2
-        text = orig.replace('\r\n', '\n')
+def main():
+  for char in CHARS:
+      for name in sorted(os.listdir(os.path.join(ROOT, char))):
+          m = re.match(re.escape(char) + r'_(\w+)_Gear\.lua$', name)
+          if not m or m.group(1) in SKIP:
+              continue
+          job = m.group(1)
+          path = os.path.join(ROOT, char, name)
+          rel = os.path.relpath(path, ROOT)
+          orig = open(path, 'rb').read().decode('latin-1')
+          crlf = orig.count('\r\n') > orig.count('\n') // 2
+          text = orig.replace('\r\n', '\n')
 
-        text = fix_options(text, rel)
-        if job == 'Drg':
-            new = re.sub(r"state\.HybridMode:options\('Normal'\)", "state.HybridMode:options('Normal', 'PDT')", text)
-            if new != text:
-                log.append(f"{rel}: HybridMode adds 'PDT' (its .PDT engaged sets were unreachable)")
-                text = new
-        text = remove_fodder_sets(text, rel)
-        if job == 'Cor' and 'QuickDrawMode' not in text:
-            text = re.sub(r"(\n([ \t]*)send_command\('bind \^` gs c cycle ElementalMode'\)\n)",
-                          r"\1\2send_command('bind @` gs c cycle QuickDrawMode')\n", text, count=1)
-            log.append(f'{rel}: bind Win+` -> cycle QuickDrawMode')
+          text = fix_options(text, rel)
+          if job == 'Drg':
+              new = re.sub(r"state\.HybridMode:options\('Normal'\)", "state.HybridMode:options('Normal', 'PDT')", text)
+              if new != text:
+                  log.append(f"{rel}: HybridMode adds 'PDT' (its .PDT engaged sets were unreachable)")
+                  text = new
+          text = remove_fodder_sets(text, rel)
+          if job == 'Cor' and 'QuickDrawMode' not in text:
+              text = re.sub(r"(\n([ \t]*)send_command\('bind \^` gs c cycle ElementalMode'\)\n)",
+                            r"\1\2send_command('bind @` gs c cycle QuickDrawMode')\n", text, count=1)
+              log.append(f'{rel}: bind Win+` -> cycle QuickDrawMode')
 
-        if crlf:
-            text = text.replace('\n', '\r\n')
-        if text != orig:
-            open(path, 'wb').write(text.encode('latin-1'))
+          if crlf:
+              text = text.replace('\n', '\r\n')
+          if text != orig:
+              open(path, 'wb').write(text.encode('latin-1'))
 
-print('\n'.join(log))
+  print('\n'.join(log))
+
+
+if __name__ == '__main__':
+    main()

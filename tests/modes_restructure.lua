@@ -10,9 +10,9 @@ return function(sim)
     local fodder = 0
     for _, s in ipairs(sim.report.sets or {}) do if s.path:find('Fodder', 1, true) then fodder = fodder + 1 end end
     sim.check(sets.engaged.Fodder == nil and sets.precast.WS.Fodder == nil, 'no Fodder sets left')
-    -- WAR has no DT hybrid sets: DT falls back to the physical defense set
+    -- WAR now has its own DT override set (placeholder copy of the base engaged set)
     sim.command('set PrimaryMode DT')
-    sim.check(state.DefenseMode.value == 'Physical', 'WAR DT -> physical defense set')
-    sim.command('set PrimaryMode Normal')
-    sim.check(state.DefenseMode.value == 'None', 'leaving DT releases the defense set')
+    sim.check(state.HybridMode.value == 'DT' and state.DefenseMode.value == 'None', 'WAR DT -> HybridMode DT')
+    sim.check(sets.engaged.DT ~= nil and sets.engaged.Acc ~= nil, 'WAR has engaged DT and Acc sets')
+    for _, bad in ipairs({'SomeAcc', 'FullAcc'}) do sim.check(sets.engaged[bad] == nil, 'no '..bad..' sets left') end
 end

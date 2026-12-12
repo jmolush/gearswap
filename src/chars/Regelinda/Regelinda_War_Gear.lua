@@ -2,7 +2,7 @@ function character_user_job_setup()
 	-- Options: Override default values
     state.OffenseMode:options('Normal', 'Acc')
     state.WeaponskillMode:options('Match', 'Normal', 'Acc')
-    state.HybridMode:options('Normal')
+    state.HybridMode:options('Normal', 'DT')
     state.PhysicalDefenseMode:options('PDT', 'PDTReraise')
     state.MagicalDefenseMode:options('MDT', 'MDTReraise')
 	state.ResistDefenseMode:options('MEVA')
@@ -98,50 +98,32 @@ function init_gear_sets()
     right_ring="Niqmaddu Ring",
     back={ name="Cichol's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%',}},}
 
-	sets.precast.WS.SomeAcc = set_combine(sets.precast.WS, {back="Letalis Mantle",})
 	sets.precast.WS.Acc = set_combine(sets.precast.WS, {neck="Combatant's Torque"})
-	sets.precast.WS.FullAcc = set_combine(sets.precast.WS, {neck="Combatant's Torque"})
 
     -- Specific weaponskill sets.  Uses the base set if an appropriate WSMod version isn't found.	
     sets.precast.WS['Savage Blade'] = set_combine(sets.precast.WS, {})
-    sets.precast.WS['Savage Blade'].SomeAcc = set_combine(sets.precast.WS.SomeAcc, {})
     sets.precast.WS['Savage Blade'].Acc = set_combine(sets.precast.WS.Acc, {})
-    sets.precast.WS['Savage Blade'].FullAcc = set_combine(sets.precast.WS.FullAcc, {})
 
     sets.precast.WS['Upheaval'] = set_combine(sets.precast.WS, {})
-    sets.precast.WS['Upheaval'].SomeAcc = set_combine(sets.precast.WS.SomeAcc, {})
     sets.precast.WS['Upheaval'].Acc = set_combine(sets.precast.WS.Acc, {})
-    sets.precast.WS['Upheaval'].FullAcc = set_combine(sets.precast.WS.FullAcc, {})
      
     sets.precast.WS['Resolution'] = set_combine(sets.precast.WS, {})
-    sets.precast.WS['Resolution'].SomeAcc = set_combine(sets.precast.WS.SomeAcc, {})
     sets.precast.WS['Resolution'].Acc = set_combine(sets.precast.WS.Acc, {})
-    sets.precast.WS['Resolution'].FullAcc = set_combine(sets.precast.WS.FullAcc, {})
 	
     sets.precast.WS['Ruinator'] = set_combine(sets.precast.WS, {})
-    sets.precast.WS['Ruinator'].SomeAcc = set_combine(sets.precast.WS.SomeAcc, {})
     sets.precast.WS['Ruinator'].Acc = set_combine(sets.precast.WS.Acc, {})
-    sets.precast.WS['Ruinator'].FullAcc = set_combine(sets.precast.WS.FullAcc, {})
 	
     sets.precast.WS['Rampage'] = set_combine(sets.precast.WS, {})
-    sets.precast.WS['Rampage'].SomeAcc = set_combine(sets.precast.WS.SomeAcc, {})
     sets.precast.WS['Rampage'].Acc = set_combine(sets.precast.WS.Acc, {})
-    sets.precast.WS['Rampage'].FullAcc = set_combine(sets.precast.WS.FullAcc, {})
 	
     sets.precast.WS['Raging Rush'] = set_combine(sets.precast.WS, {})
-    sets.precast.WS['Raging Rush'].SomeAcc = set_combine(sets.precast.WS.SomeAcc, {})
     sets.precast.WS['Raging Rush'].Acc = set_combine(sets.precast.WS.Acc, {})
-    sets.precast.WS['Raging Rush'].FullAcc = set_combine(sets.precast.WS.FullAcc, {})
 	
     sets.precast.WS["Ukko's Fury"] = set_combine(sets.precast.WS, {})
-    sets.precast.WS["Ukko's Fury"].SomeAcc = set_combine(sets.precast.WS.SomeAcc, {})
     sets.precast.WS["Ukko's Fury"].Acc = set_combine(sets.precast.WS.Acc, {})
-    sets.precast.WS["Ukko's Fury"].FullAcc = set_combine(sets.precast.WS.FullAcc, {})
 	
     sets.precast.WS["King's Justice"] = set_combine(sets.precast.WS, {})
-    sets.precast.WS["King's Justice"].SomeAcc = set_combine(sets.precast.WS.SomeAcc, {})
     sets.precast.WS["King's Justice"].Acc = set_combine(sets.precast.WS.Acc, {})
-    sets.precast.WS["King's Justice"].FullAcc = set_combine(sets.precast.WS.FullAcc, {})
 
 	-- Swap to these on Moonshade using WS if at 3000 TP
 	sets.MaxTP = {ear1="Lugra Earring +1",ear2="Lugra Earring",}
@@ -257,26 +239,9 @@ sets.defense.PDT_HP = {ammo="Staunch Tathlum",
     	right_ring="Niqmaddu Ring",
 back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accuracy+10','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},}
 
-    	sets.engaged.SomeAcc = {ammo={ name="Coiste Bodhar", augments={'Path: A',}},
-    	head="Hjarrandi Helm",
-    body="Boii Lorica +2",
-    	hands="Sakpata's Gauntlets",
-    	legs="Pumm. Cuisses +3",
-    	feet="Pumm. Calligae +3",
-    	neck={ name="War. Beads +1", augments={'Path: A',}},
-    	waist="Ioskeha Belt +1",
-    	left_ear="Telos Earring",
-    	right_ear={ name="Boii Earring +1", augments={'System: 1 ID: 1676 Val: 0','Accuracy+13','Mag. Acc.+13','Crit.hit rate+4',}},
-   	 left_ring="Chirich Ring +1",
-    	right_ring="Cacoethic Ring +1",
-    	back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Dbl.Atk."+10','Phys. dmg. taken-10%',}},}
 	sets.engaged.Acc = {ammo="Aurgelmir Orb +1",
 		head="Flam. Zucchetto +2",neck="Combatant's Torque",ear1="Digni. Earring",ear2="Telos Earring",
 		body=gear.valorous_wsd_body,hands=gear.valorous_acc_hands,ring1="Flamma Ring",ring2="Niqmaddu Ring",
-		back="Cichol's Mantle",waist="Ioskeha Belt",legs="Sulev. Cuisses +2",feet="Flam. Gambieras +2"}
-    sets.engaged.FullAcc = {ammo="Aurgelmir Orb +1",
-		head="Flam. Zucchetto +2",neck="Combatant's Torque",ear1="Mache Earring +1",ear2="Telos Earring",
-		body=gear.valorous_wsd_body,hands=gear.valorous_acc_hands,ring1="Flamma Ring",ring2="Ramuh Ring +1",
 		back="Cichol's Mantle",waist="Ioskeha Belt",legs="Sulev. Cuisses +2",feet="Flam. Gambieras +2"}
 
 --[[
@@ -1305,6 +1270,9 @@ back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accur
 	sets.weapons.Loxotic = {main="Loxotic Mace",sub="Blurred Shield +1"}
 	sets.weapons.Trials = {main="Axe of Trials",sub="Utu Grip"}
 	sets.weapons.DualWeapons = {main="Firangi",sub="Reikiko"}
+
+	-- F9 overrides (added 2026-12-11). Fill these in; until then they match your base set.
+	sets.engaged.DT = set_combine(sets.engaged, {})   -- DT override
 end
 	
 -- Select default macro book on initial load or subjob change.

@@ -1,9 +1,9 @@
 -- Setup vars that are user-dependent.  Can override this function in a sidecar file.
 function character_user_job_setup()
-    state.OffenseMode:options('Normal')
+    state.OffenseMode:options('Normal', 'Acc')
     state.CastingMode:options('Normal','Resistant','Proc','OccultAcumen','9k')
     state.IdleMode:options('Normal','PDT')
-	state.HybridMode:options('Normal','PDT')
+	state.HybridMode:options('Normal', 'DT')
 	state.Weapons:options('None','Musa','Bunzi','Mpaca', 'Daybreak')
 
 	gear.nuke_jse_back = {name="Lugh's Cape",augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','"Mag.Atk.Bns."+10'}}
@@ -541,7 +541,7 @@ main="Mpaca's Staff",sub="Khonsu",
         body="Arbatel Gown +3",hands=gear.merlinic_refresh_hands,ring1="Defending Ring",ring2="Sheltered Ring",
         back="Umbra Cape",waist="Carrier's Sash",legs="Assid. Pants +1",feet=gear.chironic_refresh_feet}
 		
-	sets.engaged.PDT = {main="Malignance Pole", sub="Oneiros Grip",ammo="Staunch Tathlum +1",
+	sets.engaged.DT = {main="Malignance Pole", sub="Oneiros Grip",ammo="Staunch Tathlum +1",
         head="Gende. Caubeen +1",neck="Loricate Torque +1",ear1="Etiolation Earring",ear2="Ethereal Earring",
         body="Vrikodara Jupon",hands="Gende. Gages +1",ring1="Defending Ring",ring2="Dark Ring",
         back="Umbra Cape",waist="Carrier's Sash",legs="Nyame Flanchard",feet=gear.chironic_refresh_feet}
@@ -581,6 +581,14 @@ main="Mpaca's Staff",sub="Khonsu",
 
 	-- New in Selindrile 2026 (added by the port). Empty until you add gear; safe to leave empty.
 	sets.buff['Focalization'] = {}        -- Focalization active on black magic
+
+	-- F9 overrides (added 2026-12-11). Fill these in; until then they match your base set.
+	sets.engaged.Acc = set_combine(sets.engaged, {})  -- high accuracy override (Sortie basement)
+	sets.midcast['Enfeebling Magic'].Acc = {}   -- enfeebling accuracy override (F9 = Acc)
+	sets.midcast.ElementalEnfeeble.Acc = {}   -- enfeebling accuracy override (F9 = Acc)
+	sets.midcast.MndEnfeebles.Acc = {}   -- enfeebling accuracy override (F9 = Acc)
+	sets.midcast.IntEnfeebles.Acc = {}   -- enfeebling accuracy override (F9 = Acc)
+	sets.midcast.Stun.Acc = {}   -- enfeebling accuracy override (F9 = Acc)
 end
 
 -- Select default macro book on initial load or subjob change.

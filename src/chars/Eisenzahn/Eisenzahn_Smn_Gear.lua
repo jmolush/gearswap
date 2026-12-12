@@ -494,6 +494,12 @@ main={ name="Mpaca's Staff", augments={'Path: A',}},
     left_ring="Defending Ring",
     right_ring="Chirich Ring +1",
     back="Moonbeam Cape",}
+
+	-- F9 overrides (added 2026-12-11). Fill these in; until then they match your base set.
+	sets.engaged.DT = set_combine(sets.engaged, {})   -- DT override
+	sets.engaged.Acc = set_combine(sets.engaged, {})  -- high accuracy override (Sortie basement)
+	sets.midcast['Enfeebling Magic'].Acc = {}   -- enfeebling accuracy override (F9 = Acc)
+	sets.midcast.Stun.Acc = {}   -- enfeebling accuracy override (F9 = Acc)
 end
 
 -- Select default macro book on initial load or subjob change.

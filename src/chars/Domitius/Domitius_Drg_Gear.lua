@@ -3,7 +3,7 @@ function character_user_job_setup()
 	-- Options: Override default values
     state.OffenseMode:options('Normal', 'Acc')
     state.WeaponskillMode:options('Match', 'Normal', 'Acc')
-    state.HybridMode:options('Normal', 'PDT')
+    state.HybridMode:options('Normal', 'DT')
     state.PhysicalDefenseMode:options('PDT', 'PDTReraise')
     state.MagicalDefenseMode:options('MDT', 'MDTReraise')
 	state.ResistDefenseMode:options('MEVA')
@@ -107,19 +107,15 @@ function init_gear_sets()
     right_ring="Niqmaddu Ring",
     back={ name="Brigantia's Mantle", augments={'STR+20','Accuracy+20 Attack+20','STR+10','Weapon skill damage +10%',}},}
 		
-	sets.precast.WS.SomeAcc = set_combine(sets.precast.WS, {})
 	sets.precast.WS.Acc = set_combine(sets.precast.WS, {neck="Shulmanu Collar"})
-	sets.precast.WS.FullAcc = set_combine(sets.precast.WS, {neck="Shulmanu Collar"})
 	
 	-- Specific weaponskill sets.  Uses the base set if an appropriate WSMod version isn't found.
 	sets.precast.WS['Stardiver'] = set_combine(sets.precast.WS, {})
-	sets.precast.WS['Stardiver'].SomeAcc = set_combine(sets.precast.WS.Acc, {})
 	sets.precast.WS['Stardiver'].Acc = set_combine(sets.precast.WS.Acc, {})
 
 	sets.precast.WS['Impulse Drive'] = set_combine(sets.precast.WS, {legs="Gleti's Breeches"})
 
 	sets.precast.WS['Drakesbane'] = set_combine(sets.precast.WS, {})
-	sets.precast.WS['Drakesbane'].SomeAcc = set_combine(sets.precast.WS.Acc, {})
 	sets.precast.WS['Drakesbane'].Acc = set_combine(sets.precast.WS.Acc, {})
 
 
@@ -221,33 +217,19 @@ function init_gear_sets()
     back={ name="Brigantia's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Dbl.Atk."+10','Damage taken-5%',}},}
 
 
-    sets.engaged.SomeAcc = {ammo="Aurgelmir Orb +1",
-		head="Flam. Zucchetto +2",neck="Shulmanu Collar",ear1="Brutal Earring",ear2="Sherida Earring",
-		body=gear.valorous_wsd_body,hands=gear.valorous_acc_hands,ring1="Regal Ring",ring2="Niqmaddu Ring",
-		back="Brigantia's Mantle",waist="Ioskeha Belt",legs="Sulev. Cuisses +2",feet="Flam. Gambieras +2"}
 	sets.engaged.Acc = {ammo="Aurgelmir Orb +1",
 		head="Flam. Zucchetto +2",neck="Shulmanu Collar",ear1="Digni. Earring",ear2="Telos Earring",
 		body=gear.valorous_wsd_body,hands=gear.valorous_acc_hands,ring1="Ramuh Ring +1",ring2="Niqmaddu Ring",
 		back="Brigantia's Mantle",waist="Ioskeha Belt",legs="Sulev. Cuisses +2",feet="Flam. Gambieras +2"}
-    sets.engaged.FullAcc = {ammo="Aurgelmir Orb +1",
-		head="Flam. Zucchetto +2",neck="Shulmanu Collar",ear1="Mache Earring +1",ear2="Telos Earring",
-		body=gear.valorous_wsd_body,hands=gear.valorous_acc_hands,ring1="Ramuh Ring +1",ring2="Ramuh Ring +1",
-		back="Brigantia's Mantle",waist="Ioskeha Belt",legs="Sulev. Cuisses +2",feet="Flam. Gambieras +2"}
 
     sets.engaged.AM = {}
-    sets.engaged.AM.SomeAcc = {}
 	sets.engaged.AM.Acc = {}
-    sets.engaged.AM.FullAcc = {}
 	
-    sets.engaged.PDT = {}
-    sets.engaged.SomeAcc.PDT = {}
-	sets.engaged.Acc.PDT = {}
-    sets.engaged.FullAcc.PDT = {}
+    sets.engaged.DT = {}
+	sets.engaged.Acc.DT = {}
 	
-    sets.engaged.AM.PDT = {}
-    sets.engaged.AM.SomeAcc.PDT = {}
-	sets.engaged.AM.Acc.PDT = {}
-    sets.engaged.AM.FullAcc.PDT = {}
+    sets.engaged.AM.DT = {}
+	sets.engaged.AM.Acc.DT = {}
 		
 	--[[ Melee sets for in Adoulin, which has an extra 2% Haste from Ionis.
 	
@@ -263,17 +245,17 @@ function init_gear_sets()
     sets.engaged.Adoulin.AM.FullAcc = {}
     sets.engaged.Adoulin.AM.Fodder = {}
 	
-    sets.engaged.Adoulin.PDT = {}
-    sets.engaged.Adoulin.SomeAcc.PDT = {}
-	sets.engaged.Adoulin.Acc.PDT = {}
-    sets.engaged.Adoulin.FullAcc.PDT = {}
-    sets.engaged.Adoulin.Fodder.PDT = {}
+    sets.engaged.Adoulin.DT = {}
+    sets.engaged.Adoulin.SomeAcc.DT = {}
+	sets.engaged.Adoulin.Acc.DT = {}
+    sets.engaged.Adoulin.FullAcc.DT = {}
+    sets.engaged.Adoulin.Fodder.DT = {}
 	
-    sets.engaged.Adoulin.AM.PDT = {}
-    sets.engaged.Adoulin.AM.SomeAcc.PDT = {}
-	sets.engaged.Adoulin.AM.Acc.PDT = {}
-    sets.engaged.Adoulin.AM.FullAcc.PDT = {}
-    sets.engaged.Adoulin.AM.Fodder.PDT = {}
+    sets.engaged.Adoulin.AM.DT = {}
+    sets.engaged.Adoulin.AM.SomeAcc.DT = {}
+	sets.engaged.Adoulin.AM.Acc.DT = {}
+    sets.engaged.Adoulin.AM.FullAcc.DT = {}
+    sets.engaged.Adoulin.AM.Fodder.DT = {}
 	]]
 
 end

@@ -48,3 +48,15 @@ Saved modes live in `Windower/addons/GearSwap/data/<Character>/settings/<job>.lu
 - No `.PDL` sets exist yet in your gear files; PDL does nothing until you add some.
 - SomeAcc/FullAcc set definitions are still in the files (unreachable). Say the word and they go.
 - F9 changed meaning on non-tank jobs (was OffenseMode). Ctrl+F9 still cycles HybridMode directly.
+
+## Follow-up, 2026-12-11 evening (your decisions)
+- **F9 everywhere** (except PLD/RUN): Normal = your full-send base set, DT = `sets.engaged.DT` override,
+  Acc = `sets.engaged.Acc` override **plus** enfeebling accuracy (`.Acc` on enfeebling midcast sets, falling back
+  to `.Resistant`; never on damage spells).
+- **Consistent DT naming**: BST, DNC, DRG, MNK, SAM, SCH engaged `.PDT` sets renamed `.DT` (37 sets, identical items).
+  `sets.defense.PDT` untouched. Extra hybrids (DTLite, MDT, Pet, ...) stay reachable on Ctrl+F9.
+- **Every job now has DT and Acc**: missing `sets.engaged.DT` / `.Acc` added as copies of your base set (behave like
+  Normal until you fill them); empty `.Acc` overrides added to every enfeebling family you use.
+- **SomeAcc / FullAcc sets deleted** (476 across all files; references inlined, dependent sets unchanged).
+- **RDM** `^q` / `!q` binds removed. **GEO** keeps the forced Idris swap (UnlockGeomancy Always).
+- **Regelinda + Domitius BST and SMN**: template gear wiped to empty sets.

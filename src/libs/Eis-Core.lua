@@ -512,8 +512,36 @@ function extra_user_post_precast(spell, spellMap, eventArgs)
 	if spell.type == 'WeaponSkill' then core.pdl.weaponskill(spell) end
 end
 
+-- F9 = Acc also means enfeebling accuracy: debuffs (never damage spells) get their .Acc override.
+-- Lookup: .Acc on sets.midcast[spell], [spellMap], [skill] (first non-empty wins); if none, .Resistant the same way.
+core.primary.enfeeble_maps = S{'ElementalEnfeeble', 'MndEnfeebles', 'IntEnfeebles', 'SongDebuff', 'EnfeeblingNinjutsu', 'Stun', 'Absorb'}
+
+function core.primary.is_enfeeble(spell, spellMap)
+	if spell.action_type ~= 'Magic' then return false end
+	if spell.skill == 'Enfeebling Magic' then return true end
+	if spellMap and core.primary.enfeeble_maps:contains(spellMap) then return true end
+	if spell.skill == 'Singing' and spell.targets and spell.targets.Enemy then return true end
+	return false
+end
+
+local function non_empty(t) return type(t) == 'table' and next(t) ~= nil and t or nil end
+
+function core.primary.enfeeble_acc(spell, spellMap)
+	if not (state.PrimaryMode and state.PrimaryMode.value == 'Acc') then return end
+	if not core.primary.is_enfeeble(spell, spellMap) then return end
+	local mid = sets.midcast or {}
+	for _, variant_name in ipairs({'Acc', 'Resistant'}) do
+		for _, key in ipairs({spell.english, spellMap, spell.skill}) do
+			local base = key and mid[key]
+			local acc = type(base) == 'table' and non_empty(base[variant_name])
+			if acc then equip(acc) return acc end
+		end
+	end
+end
+
 function extra_user_post_midcast(spell, spellMap, eventArgs)
 	if spell.action_type == 'Ranged Attack' then core.pdl.ranged() end
+	core.primary.enfeeble_acc(spell, spellMap)
 end
 
 function extra_user_tick()

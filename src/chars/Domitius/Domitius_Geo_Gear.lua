@@ -1,7 +1,7 @@
 function character_user_job_setup()
 
 	-- Options: Override default values
-    state.OffenseMode:options('Normal')
+    state.OffenseMode:options('Normal', 'Acc')
 	state.CastingMode:options('Normal', 'Resistant', 'Proc')
     state.IdleMode:options('Normal','PDT')
 	state.PhysicalDefenseMode:options('PDT', 'NukeLock', 'GeoLock', 'PetPDT')
@@ -525,6 +525,15 @@ sets.precast.WS["Cataclysm"] = {
         sets.weapons.Mpaca = {main="Mpaca's Staff", sub="Khonsu"}
         sets.weapons.Malignance = {main="Malignance Pole", sub="Khonsu"}
 	sets.weapons.DualWeapons = {main='Maxentius',sub="Bunzi's Rod"}
+
+	-- F9 overrides (added 2026-12-11). Fill these in; until then they match your base set.
+	sets.engaged.DT = set_combine(sets.engaged, {})   -- DT override
+	sets.engaged.Acc = set_combine(sets.engaged, {})  -- high accuracy override (Sortie basement)
+	sets.midcast['Enfeebling Magic'].Acc = {}   -- enfeebling accuracy override (F9 = Acc)
+	sets.midcast.ElementalEnfeeble.Acc = {}   -- enfeebling accuracy override (F9 = Acc)
+	sets.midcast.MndEnfeebles.Acc = {}   -- enfeebling accuracy override (F9 = Acc)
+	sets.midcast.IntEnfeebles.Acc = {}   -- enfeebling accuracy override (F9 = Acc)
+	sets.midcast.Stun.Acc = {}   -- enfeebling accuracy override (F9 = Acc)
 end
 
 -- Select default macro book on initial load or subjob change.

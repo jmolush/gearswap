@@ -2,7 +2,7 @@ function character_user_job_setup()
 	-- Options: Override default values
     state.OffenseMode:options('Normal', 'Acc')
     state.WeaponskillMode:options('Match', 'Normal', 'Acc')
-    state.HybridMode:options('Normal')
+    state.HybridMode:options('Normal', 'DT')
     state.PhysicalDefenseMode:options('PDT', 'PDTReraise')
     state.MagicalDefenseMode:options('MDT', 'MDTReraise')
 	state.ResistDefenseMode:options('MEVA')
@@ -121,30 +121,20 @@ ammo="Knobkierrie",
 
 }
 
-	sets.precast.WS.SomeAcc = set_combine(sets.precast.WS, {})
 	sets.precast.WS.Acc = set_combine(sets.precast.WS, {})
-	sets.precast.WS.FullAcc = set_combine(sets.precast.WS, {neck="Combatant's Torque"})
 
     -- Specific weaponskill sets.  Uses the base set if an appropriate WSMod version isn't found.	
     sets.precast.WS['Catastrophe'] = set_combine(sets.precast.WS, {})
-    sets.precast.WS['Catastrophe'].SomeAcc = set_combine(sets.precast.WS.SomeAcc, {})
     sets.precast.WS['Catastrophe'].Acc = set_combine(sets.precast.WS.Acc, {})
-    sets.precast.WS['Catastrophe'].FullAcc = set_combine(sets.precast.WS.FullAcc, {})
 	
     sets.precast.WS['Torcleaver'] = set_combine(sets.precast.WS, {})
-    sets.precast.WS['Torcleaver'].SomeAcc = set_combine(sets.precast.WS.SomeAcc, {})
     sets.precast.WS['Torcleaver'].Acc = set_combine(sets.precast.WS.Acc, {})
-    sets.precast.WS['Torcleaver'].FullAcc = set_combine(sets.precast.WS.FullAcc, {})
 
     sets.precast.WS['Entropy'] = set_combine(sets.precast.WS, {})
-    sets.precast.WS['Entropy'].SomeAcc = set_combine(sets.precast.WS.SomeAcc, {})
     sets.precast.WS['Entropy'].Acc = set_combine(sets.precast.WS.Acc, {})
-    sets.precast.WS['Entropy'].FullAcc = set_combine(sets.precast.WS.FullAcc, {})
      
     sets.precast.WS['Resolution'] = set_combine(sets.precast.WS, {})
-    sets.precast.WS['Resolution'].SomeAcc = set_combine(sets.precast.WS.SomeAcc, {})
     sets.precast.WS['Resolution'].Acc = set_combine(sets.precast.WS.Acc, {})
-    sets.precast.WS['Resolution'].FullAcc = set_combine(sets.precast.WS.FullAcc, {})
            
      -- Sets to return to when not performing an action.
            
@@ -230,35 +220,7 @@ ammo="Knobkierrie",
     back={ name="Ankou's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Dbl.Atk."+10','Damage taken-5%',}},
 }
 
-    sets.engaged.SomeAcc = {ammo={ name="Coiste Bodhar", augments={'Path: A',}},
-    head="Hjarrandi Helm",
-    body="Dagon Breast.",
-    hands="Sakpata's Gauntlets",
-    legs="Sakpata's Cuisses",
-    feet="Flam. Gambieras +2",
-    neck="Vim torque +1",
-    waist="Ioskeha Belt +1",
-    left_ear="Schere earring",
-    right_ear="Telos earring",
-    left_ring="Chirich Ring +1",
-    right_ring="Niqmaddu Ring",
-    back={ name="Ankou's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Dbl.Atk."+10','Damage taken-5%',}},
-}
 	sets.engaged.Acc = {ammo={ name="Coiste Bodhar", augments={'Path: A',}},
-    head="Hjarrandi Helm",
-    body="Dagon Breast.",
-    hands="Sakpata's Gauntlets",
-    legs="Sakpata's Cuisses",
-    feet="Flam. Gambieras +2",
-    neck="Vim torque +1",
-    waist="Ioskeha Belt +1",
-    left_ear="Schere earring",
-    right_ear="Telos earring",
-    left_ring="Chirich Ring +1",
-    right_ring="Niqmaddu Ring",
-    back={ name="Ankou's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Dbl.Atk."+10','Damage taken-5%',}},
-}
-    sets.engaged.FullAcc = {ammo={ name="Coiste Bodhar", augments={'Path: A',}},
     head="Hjarrandi Helm",
     body="Dagon Breast.",
     hands="Sakpata's Gauntlets",
@@ -394,6 +356,12 @@ ammo="Knobkierrie",
 	sets.weapons.Montante = {main="Agwu's Claymore",sub="Utu Grip"}
 	sets.weapons.Anguta = {main="Agwu's scythe",sub="Utu Grip"}
 	
+
+	-- F9 overrides (added 2026-12-11). Fill these in; until then they match your base set.
+	sets.engaged.DT = set_combine(sets.engaged, {})   -- DT override
+	sets.midcast['Enfeebling Magic'].Acc = {}   -- enfeebling accuracy override (F9 = Acc)
+	sets.midcast.Stun.Acc = {}   -- enfeebling accuracy override (F9 = Acc)
+	sets.midcast.Absorb.Acc = {}   -- enfeebling accuracy override (F9 = Acc)
     end
 	
 -- Select default macro book on initial load or subjob change.
