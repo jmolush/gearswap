@@ -675,7 +675,7 @@ end
 function sc_abort(reason)
 	if not sc_chain then return end
 	for _, token in ipairs(sc_chain.tokens) do
-		coroutine.close(token)
+		core.cancel(token)
 	end
 	sc_chain = nil
 	add_to_chat(123, 'Skillchain stopped: '..reason)
@@ -705,7 +705,7 @@ end
 function sc_step(delay, cmd)
 	if not sc_chain then return end
 	local chain = sc_chain
-	local token = coroutine.schedule(function()
+	local token = core.schedule(function()
 		if sc_chain ~= chain then return end
 		local ok, reason = sc_check(cmd)
 		if not ok then
@@ -727,7 +727,7 @@ function sc_commit()
 		sc_chain = nil
 		return
 	end
-	coroutine.schedule(function()
+	core.schedule(function()
 		if sc_chain == chain then sc_chain = nil end
 	end, chain.last + 0.5)
 end

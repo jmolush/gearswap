@@ -175,11 +175,41 @@ function core.settings.load()
 	return restored
 end
 
+---------------------------------------------------------------------------------------------------
+-- Timers: every delayed Lua callback goes through core.schedule so it can be cancelled.
+-- A callback that fires after GearSwap has unloaded this file (job change, //gs reload) can close the
+-- game client with no error, so core.shutdown() cancels all of them when the file unloads.
+---------------------------------------------------------------------------------------------------
+core.timers = core.timers or {}
+function core.schedule(fn, delay)
+	local token
+	token = coroutine.schedule(function()
+		core.timers[token] = nil
+		if core.dead then return end
+		fn()
+	end, delay)
+	core.timers[token] = true
+	return token
+end
+function core.cancel(token)
+	if token and core.timers[token] then
+		core.timers[token] = nil
+		pcall(coroutine.close, token)
+	end
+end
+function core.shutdown()
+	core.dead = true
+	for token in pairs(core.timers) do pcall(coroutine.close, token) end
+	core.timers = {}
+	if sc_chain then sc_chain = nil end
+	core.seq.current = nil
+end
+
 core.settings.pending = false
 function core.settings.save_soon()
 	if core.settings.pending or core.settings.loading then return end
 	core.settings.pending = true
-	coroutine.schedule(function()
+	core.schedule(function()
 		core.settings.pending = false
 		core.settings.save()
 	end, 2)
@@ -199,7 +229,7 @@ core.seq.current = nil
 
 local function seq_cleanup(run)
 	if run.listener then core.off(run.wait_event, run.listener) end
-	if run.timer then coroutine.close(run.timer) end
+	if run.timer then core.cancel(run.timer) end
 	run.listener, run.timer, run.wait_event = nil, nil, nil
 end
 
@@ -235,11 +265,11 @@ local function seq_next(run)
 			if step.fail_on and step.fail_on(...) then return core.seq.stop(step.fail_reason or 'step failed') end
 			seq_next(run)
 		end)
-		run.timer = coroutine.schedule(function()
+		run.timer = core.schedule(function()
 			if core.seq.current == run then core.seq.stop('timed out waiting for '..step.wait) end
 		end, step.timeout or 10)
 	elseif step.delay then
-		run.timer = coroutine.schedule(function() seq_next(run) end, step.delay)
+		run.timer = core.schedule(function() seq_next(run) end, step.delay)
 	end
 	if step.act then
 		if type(step.act) == 'string' then windower.chat.input(step.act) else step.act(run) end
@@ -477,6 +507,16 @@ function extra_user_setup()
 	core.primary.setup()
 	state.PDLMode = M{['description'] = 'PDL Mode', 'Off', 'On', 'Auto'}
 	core.trace.wrap_equip()
+
+	-- Cancel every pending timer when this file unloads (job change, //gs reload).
+	if type(file_unload) == 'function' and not core.unload_wrapped then
+		core.unload_wrapped = true
+		local raw_unload = file_unload
+		file_unload = function(...)
+			core.shutdown()
+			return raw_unload(...)
+		end
+	end
 
 	-- Keys: F9 cycles Normal / DT / Acc (PLD and RUN keep F9 on OffenseMode); Ctrl+Alt+F9 cycles PDL.
 	if state.PrimaryMode then send_command('bind f9 gs c cycle PrimaryMode') else send_command('bind f9 gs c cycle OffenseMode') end
