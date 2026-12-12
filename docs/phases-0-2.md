@@ -60,3 +60,12 @@ Saved modes live in `Windower/addons/GearSwap/data/<Character>/settings/<job>.lu
 - **SomeAcc / FullAcc sets deleted** (476 across all files; references inlined, dependent sets unchanged).
 - **RDM** `^q` / `!q` binds removed. **GEO** keeps the forced Idris swap (UnlockGeomancy Always).
 - **Regelinda + Domitius BST and SMN**: template gear wiped to empty sets.
+
+## Decisions, 2026-12-12 (SCH Phase 3 scope)
+- Dropped: the Helix / Nuke burst option. The user manages when to burst with a helix; Silmaril does the bursting.
+- Keep: a non-helix skillchain closer option, with every chain mapped, cycled with a shortcut like ElementalMode.
+- Later, after everything else: a SCH Sortie UI panel (design it once all changes are in).
+- Party call-outs stay on for now.
+- On failure, stop quietly (no party message; one line in the user's own chat only).
+- COR / RNG: F7 cycles weapon sets (chosen per weapon skill; *Acc sets such as EarpAcc are high-accuracy).
+  Ranged accuracy is Win+F9 (RangedMode); the user wants an easier toggle.
