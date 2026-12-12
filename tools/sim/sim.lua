@@ -11,13 +11,23 @@
 --   windower_libs_dir  Windower/Lua addons/libs (strings.lua, tables.lua, ...)
 --   windower_root      folder containing res/ (Windower resources_data)
 
-local SRC, WLIBS, WROOT, CHAR, JOB, OUT = unpack(arg)
+local SRC, WLIBS, WROOT, CHAR, JOB, OUT, SCENARIO = unpack(arg)
 assert(OUT, 'usage: sim.lua <src> <wlibs> <wroot> <Char> <JOB> <out.json>')
 JOB = JOB:upper()
 
 local report = { char = CHAR, job = JOB, errors = {}, messages = {}, binds = {},
                  includes = {}, missing_includes = {}, sets = {}, states = {},
                  hooks = {}, gear_vars = {}, warnings = {} }
+
+-- Virtual runtime: clock, scheduled callbacks, event handlers, captured game input.
+SIM = { now = 0, queue = {}, handlers = {}, inputs = {}, next_id = 0 }
+local function sim_input(s) SIM.inputs[#SIM.inputs + 1] = { t = SIM.now, cmd = tostring(s) } end
+local function sim_register(name, fn)
+    SIM.handlers[name] = SIM.handlers[name] or {}
+    table.insert(SIM.handlers[name], fn)
+    SIM.next_id = SIM.next_id + 1
+    return SIM.next_id
+end
 
 local function err(where, e) report.errors[#report.errors + 1] = where .. ': ' .. tostring(e) end
 local function msg(s) report.messages[#report.messages + 1] = tostring(s) end
@@ -61,8 +71,8 @@ windower = setmetatable({
     addon_path = SRC .. '/',
     send_command = function(s) report.binds[#report.binds + 1] = s end,
     add_to_chat = function(c, s) msg(s or c) end,
-    register_event = function() return 1 end,
-    raw_register_event = function() return 1 end,
+    register_event = function(name, fn) return sim_register(name, fn) end,
+    raw_register_event = function(name, fn) return sim_register(name, fn) end,
     unregister_event = function() end,
     -- Windower paths -> repo layout (data/User -> chars/User, data/<Char> -> chars/<Char>, data/x -> jobs/x).
     file_exists = function(path)
@@ -84,7 +94,7 @@ windower = setmetatable({
         return out
     end,
     get_windower_settings = function() return { ui_x_res = 1920, ui_y_res = 1080, x_res = 1920, y_res = 1080 } end,
-    chat = { input = function(s) report.binds[#report.binds + 1] = 'chat:' .. tostring(s) end },
+    chat = { input = function(s) sim_input(s) end },
     ffxi = { get_info = function() return { server = 28, zone = 256, language = 'English', time = 600,
                                              day = 0, weather = 0, moon = 50, logged_in = true, menu_open = false } end },
 }, { __index = function(t, k) local m = magic('windower.' .. k); rawset(t, k, m); return m end })
@@ -190,6 +200,11 @@ local function find_file(name)
 end
 
 gearswap = { res = res, pathsearch = function(t) return find_file(t[1]) end,
+             -- copied from GearSwap statics.lua
+             unify_prefix = { ['/ma'] = '/ma', ['/magic'] = '/ma', ['/jobability'] = '/ja', ['/ja'] = '/ja', ['/item'] = '/item',
+                 ['/song'] = '/ma', ['/so'] = '/ma', ['/ninjutsu'] = '/ma', ['/weaponskill'] = '/ws', ['/ws'] = '/ws', ['/ra'] = '/ra',
+                 ['/rangedattack'] = '/ra', ['/nin'] = '/ma', ['/throw'] = '/ra', ['/range'] = '/ra', ['/shoot'] = '/ra',
+                 ['/monsterskill'] = '/ms', ['/ms'] = '/ms', ['/pet'] = '/ja', ['Monster'] = 'Monster', ['/bstpet'] = '/ja' },
              validabils = { english = { ['/ma'] = {}, ['/ja'] = {}, ['/ws'] = {} } } }
 -- Real GearSwap builds validabils from resources; Sel reads it in a few places.
 for id, s in pairs(res.spells) do if s.en then gearswap.validabils.english['/ma'][s.en:lower()] = id end end
@@ -247,7 +262,8 @@ function set_combine(...)
 end
 
 local equipped_log = {}
-function equip(...) for i = 1, select('#', ...) do equipped_log[#equipped_log + 1] = select(i, ...) end end
+SIM.equips = {}
+function equip(...) for i = 1, select('#', ...) do local v = select(i, ...); equipped_log[#equipped_log + 1] = v; SIM.equips[#SIM.equips + 1] = v end end
 function send_command(s) report.binds[#report.binds + 1] = s end
 function add_to_chat(c, s) msg(s or c) end
 function cancel_spell() end
@@ -277,9 +293,22 @@ local function widget() return setmetatable({}, { __index = function() return fu
 texts = { new = widget, destroy = function() end }
 images = { new = widget, destroy = function() end }
 package.loaded.texts, package.loaded.images = texts, images
-coroutine.schedule = function() end   -- Windower timers never fire in the sim
+-- Windower timers run on the virtual clock; scenarios move it with sim.advance().
+coroutine.schedule = function(fn, delay)
+    SIM.next_id = SIM.next_id + 1
+    local token = { id = SIM.next_id }
+    table.insert(SIM.queue, { at = SIM.now + (tonumber(delay) or 0), fn = fn, token = token, seq = SIM.next_id })
+    return token
+end
 coroutine.sleep = function() end
-coroutine.close = function() end
+coroutine.close = function(token)
+    for i = #SIM.queue, 1, -1 do if SIM.queue[i].token == token then table.remove(SIM.queue, i) end end
+end
+local _clock0, _time0 = 1000, 1797040000
+os.clock = function() return _clock0 + SIM.now end
+os.time = function(t) if t then return _time0 end return _time0 + math.floor(SIM.now) end
+_global = { pretarget_cast_delay = 0, precast_cast_delay = 0, cancel_spell = false, current_event = 'None' }
+_settings = { debug_mode = false, demo_mode = false, show_swaps = false }
 sets = {}   -- GearSwap creates this in the user environment before get_sets()
 local ok, e = pcall(include, JOB .. '.lua')
 if not ok then err('load ' .. JOB .. '.lua', e) end
@@ -288,6 +317,68 @@ if get_sets then
     if not ok then err('get_sets', e) end
 else
     err('boot', 'job file defines no get_sets()')
+end
+
+---------------------------------------------------------------------------
+-- Scenario: a file returning function(sim) run after boot
+---------------------------------------------------------------------------
+if SCENARIO and SCENARIO ~= '' then
+    report.scenario = { name = SCENARIO:match('([^/]+)$'), checks = {}, failures = {}, errors = {} }
+    local sc = report.scenario
+    local api = {}
+    function api.advance(sec)
+        local target = SIM.now + sec
+        while true do
+            table.sort(SIM.queue, function(a, b) if a.at == b.at then return a.seq < b.seq end return a.at < b.at end)
+            local nxt = SIM.queue[1]
+            if not nxt or nxt.at > target then break end
+            table.remove(SIM.queue, 1)
+            SIM.now = nxt.at
+            local ok2, e2 = pcall(nxt.fn)
+            if not ok2 then sc.errors[#sc.errors + 1] = string.format('t=%.1f scheduled: %s', SIM.now, tostring(e2)) end
+        end
+        SIM.now = target
+    end
+    function api.fire(name, ...)
+        for _, fn in ipairs(SIM.handlers[name] or {}) do
+            local ok2, e2 = pcall(fn, ...)
+            if not ok2 then sc.errors[#sc.errors + 1] = string.format('t=%.1f event %s: %s', SIM.now, name, tostring(e2)) end
+        end
+    end
+    function api.call(fn, ...)
+        local ok2, e2 = pcall(fn, ...)
+        if not ok2 then sc.errors[#sc.errors + 1] = string.format('t=%.1f call: %s', SIM.now, tostring(e2)) end
+        return ok2, e2
+    end
+    function api.command(text)   -- like typing //gs c <text>
+        local args = {}
+        for w in text:gmatch('%S+') do args[#args + 1] = w end
+        return api.call(self_command, args)
+    end
+    function api.inputs(filter)
+        local out = {}
+        for _, i in ipairs(SIM.inputs) do if not filter or i.cmd:find(filter, 1, true) then out[#out + 1] = i end end
+        return out
+    end
+    function api.clear() SIM.inputs = {}; SIM.equips = {} end
+    function api.equipped(set) for _, e in ipairs(SIM.equips) do if e == set then return true end end return false end
+    function api.check(cond, label)
+        sc.checks[#sc.checks + 1] = label
+        if not cond then sc.failures[#sc.failures + 1] = label end
+        return cond
+    end
+    function api.now() return SIM.now end
+    function api.pending() return #SIM.queue end
+    api.report = report
+    api.dir = SCENARIO:match('^(.*)/[^/]+$') or '.'
+    local chunk, e3 = loadfile(SCENARIO)
+    if not chunk then sc.errors[#sc.errors + 1] = 'load: ' .. tostring(e3)
+    else
+        local ok3, fn = pcall(chunk)
+        if ok3 and type(fn) == 'function' then api.call(fn, api) else sc.errors[#sc.errors + 1] = 'scenario: ' .. tostring(fn) end
+    end
+    sc.inputs = {}
+    for _, i in ipairs(SIM.inputs) do sc.inputs[#sc.inputs + 1] = string.format('%.1f %s', i.t, i.cmd) end
 end
 
 -- Error messages Sel prints instead of raising (optional_include, gear file pcall)
@@ -407,4 +498,13 @@ end
 local f = assert(io.open(OUT, 'w'))
 f:write(enc(report))
 f:close()
-_print(string.format('%s %s: %d errors, %d sets, %d states', CHAR, JOB, #report.errors, #report.sets, #report.states))
+if report.scenario then
+    local sc = report.scenario
+    _print(string.format('%s %s %s: %d/%d checks passed, %d errors%s', CHAR, JOB, sc.name, #sc.checks - #sc.failures, #sc.checks,
+        #sc.errors + #report.errors, (#sc.failures + #sc.errors + #report.errors == 0) and '  PASS' or '  FAIL'))
+    for _, f in ipairs(sc.failures) do _print('    failed: ' .. f) end
+    for _, e in ipairs(sc.errors) do _print('    error:  ' .. e) end
+    for _, e in ipairs(report.errors) do _print('    boot:   ' .. e) end
+else
+    _print(string.format('%s %s: %d errors, %d sets, %d states', CHAR, JOB, #report.errors, #report.sets, #report.states))
+end

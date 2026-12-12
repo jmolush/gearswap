@@ -1,0 +1,34 @@
+-- Shared scenario helpers. Load with: local h = dofile(sim.dir .. '/_helpers.lua')
+local h = {}
+h.mobs = {}
+
+-- Put a monster on <t> and make the Windower mob lookups return it.
+function h.monster(id, name)
+    local mob = { id = id, index = id % 4096, name = name or 'Test Mob', hpp = 100, status = 1, valid_target = true,
+                  is_npc = true, spawn_type = 16, distance = 100, model_size = 1, x = 0, y = 0, z = 0 }
+    h.mobs[id] = mob
+    player.target = { id = id, index = mob.index, name = mob.name, type = 'MONSTER', hpp = 100, distance = 10,
+                      model_size = 1, status = 'Engaged', isallymember = false, in_party = false, in_alliance = false }
+    windower.ffxi.get_mob_by_target = function(t)
+        if (t == 't' or t == 'bt' or t == '<t>') and player.target and player.target.type == 'MONSTER' then return h.mobs[player.target.id] end
+        if t == 'me' or t == '<me>' then return { id = player.id, name = player.name, hpp = player.hpp, status = 0 } end
+    end
+    windower.ffxi.get_mob_by_id = function(i) return h.mobs[i] end
+    return mob
+end
+
+function h.untarget() player.target = { type = 'NONE' } end
+
+function h.kill(mob) mob.hpp = 0; mob.status = 3; mob.valid_target = false
+    if player.target and player.target.id == mob.id then player.target.hpp = 0 end end
+
+function h.buff(name, on)
+    buffactive[name] = on and 1 or nil
+    buffactive[name:lower()] = on and 1 or nil
+    if state and state.Buff then state.Buff[name] = on and true or false end
+end
+
+-- Count captured inputs whose text contains `needle`.
+function h.count(sim, needle) return #sim.inputs(needle) end
+
+return h
