@@ -322,7 +322,10 @@ end
 
 -- Called for direct player commands.
 function job_self_command(commandArgs, eventArgs)
-	if commandArgs[1]:lower() == 'showcharge' then
+	if commandArgs[1]:lower() == 'sc' and commandArgs[2] and commandArgs[2]:lower() == 'stop' then
+		if sc_chain then sc_abort('stopped by you') else add_to_chat(122, 'No skillchain running.') end
+		eventArgs.handled = true
+	elseif commandArgs[1]:lower() == 'showcharge' then
 		add_to_chat(204, '~~~Current Stratagem Charges Available: ['..get_current_stratagem_count()..']~~~')
 	end
 end
@@ -437,6 +440,10 @@ function handle_job_elemental(command, target)
 		end
 		return true
 	elseif command:contains('skillchain') then
+		if sc_chain then
+			add_to_chat(123,'Abort: a skillchain is already running. (gs c sc stop to cancel it)')
+			return true
+		end
 		local immactive = 0
 		if state.Buff['Immanence'] then
 			immactive = 1
@@ -457,6 +464,7 @@ function handle_job_elemental(command, target)
 			return true
 		end
 		local last_character = string.sub(command, -1)
+		sc_begin(player.target.id)
 		
 		if last_character == '1' or last_character == '2' then
 			local skillchain = data.skillchains.scholar[last_character][state.ElementalMode.value]
@@ -470,10 +478,10 @@ function handle_job_elemental(command, target)
 			else
 				if not state.Buff['Immanence'] then windower.chat.input('/ja "Immanence" <me>') end
 				windower.chat.input('/p {'..skillchain.skillchain..'} -'..player.target.name..'- MB: '..skillchain.burst_elements..' OPEN!')
-				windower.chat.input:schedule(1.3,'/ma "'..skillchain.first_spell..'" '..player.target.id)
-				windower.chat.input:schedule(5.6,'/ja "Immanence" <me>')
-				windower.chat.input:schedule(6.9,'/p {'..skillchain.skillchain..'} -'..player.target.name..'- MB: '..skillchain.burst_elements..' CLOSE!')
-				windower.chat.input:schedule(6.9,'/ma "'..skillchain.second_spell..'" '..player.target.id)
+				sc_step(1.3,'/ma "'..skillchain.first_spell..'" '..player.target.id)
+				sc_step(5.6,'/ja "Immanence" <me>')
+				sc_step(6.9,'/p {'..skillchain.skillchain..'} -'..player.target.name..'- MB: '..skillchain.burst_elements..' CLOSE!')
+				sc_step(6.9,'/ma "'..skillchain.second_spell..'" '..player.target.id)
 			end
 		elseif last_character == '3' then
 			if state.ElementalMode.value ~= 'Fire' then
@@ -494,13 +502,13 @@ function handle_job_elemental(command, target)
 					if not state.Buff['Immanence'] then windower.chat.input('/ja "Immanence" <me>') end
 					
 					windower.chat.input('/p {Liquefaction} -'..player.target.name..'- MB: {Fire} OPEN!')
-					windower.chat.input:schedule(1.3,'/ma "Stone" '..player.target.id)
-					windower.chat.input:schedule(5.6,'/ja "Immanence" <me>')
-					windower.chat.input:schedule(6.9,'/p {Liquefaction} -'..player.target.name..'- MB: {Fire} CLOSE!')
-					windower.chat.input:schedule(6.9,'/ma "Pyrohelix" '..player.target.id)
-					windower.chat.input:schedule(13,'/ja "Immanence" <me>')
-					windower.chat.input:schedule(16.3,'/p {Fusion} -'..player.target.name..'- MB: {Fire}, {Light} CLOSE!')
-					windower.chat.input:schedule(16.3,'/ma "Ionohelix" '..player.target.id)
+					sc_step(1.3,'/ma "Stone" '..player.target.id)
+					sc_step(5.6,'/ja "Immanence" <me>')
+					sc_step(6.9,'/p {Liquefaction} -'..player.target.name..'- MB: {Fire} CLOSE!')
+					sc_step(6.9,'/ma "Pyrohelix" '..player.target.id)
+					sc_step(13,'/ja "Immanence" <me>')
+					sc_step(16.3,'/p {Fusion} -'..player.target.name..'- MB: {Fire}, {Light} CLOSE!')
+					sc_step(16.3,'/ma "Ionohelix" '..player.target.id)
 				end
 			end
 		elseif last_character == '4' then
@@ -512,13 +520,13 @@ function handle_job_elemental(command, target)
 				
 				windower.chat.input('/p Starting 4-Step {Skillchain} -'..player.target.name..'-')
 				if not state.Buff['Immanence'] then windower.chat.input('/ja "Immanence" <me>') end
-				windower.chat.input:schedule(1.3,'/ma "Aero" '..player.target.id)
-				windower.chat.input:schedule(5.6,'/ja "Immanence" <me>')
-				windower.chat.input:schedule(6.9,'/ma "Stone" '..player.target.id)
-				windower.chat.input:schedule(11.2,'/ja "Immanence" <me>')
-				windower.chat.input:schedule(12.5,'/ma "Water" '..player.target.id)
-				windower.chat.input:schedule(17.8,'/ja "Immanence" <me>')
-				windower.chat.input:schedule(19.1,'/ma "Thunder" '..player.target.id)
+				sc_step(1.3,'/ma "Aero" '..player.target.id)
+				sc_step(5.6,'/ja "Immanence" <me>')
+				sc_step(6.9,'/ma "Stone" '..player.target.id)
+				sc_step(11.2,'/ja "Immanence" <me>')
+				sc_step(12.5,'/ma "Water" '..player.target.id)
+				sc_step(17.8,'/ja "Immanence" <me>')
+				sc_step(19.1,'/ma "Thunder" '..player.target.id)
 			end
 		elseif last_character == '5' then
 			if get_current_stratagem_count() < 5 then
@@ -529,15 +537,15 @@ function handle_job_elemental(command, target)
 				
 				windower.chat.input('/p Starting 5-Step {Skillchain} -'..player.target.name..'-')
 				if not state.Buff['Immanence'] then windower.chat.input('/ja "Immanence" <me>') end
-				windower.chat.input:schedule(1.3,'/ma "Stone" '..player.target.id)
-				windower.chat.input:schedule(5.6,'/ja "Immanence" <me>')
-				windower.chat.input:schedule(6.9,'/ma "Aero" '..player.target.id)
-				windower.chat.input:schedule(11.2,'/ja "Immanence" <me>')
-				windower.chat.input:schedule(12.5,'/ma "Geohelix" '..player.target.id)
-				windower.chat.input:schedule(17.8,'/ja "Immanence" <me>')
-				windower.chat.input:schedule(19.1,'/ma "Anemohelix" '..player.target.id)
-				windower.chat.input:schedule(23.4,'/ja "Immanence" <me>')
-				windower.chat.input:schedule(24.7,'/ma "Noctohelix" '..player.target.id)
+				sc_step(1.3,'/ma "Stone" '..player.target.id)
+				sc_step(5.6,'/ja "Immanence" <me>')
+				sc_step(6.9,'/ma "Aero" '..player.target.id)
+				sc_step(11.2,'/ja "Immanence" <me>')
+				sc_step(12.5,'/ma "Geohelix" '..player.target.id)
+				sc_step(17.8,'/ja "Immanence" <me>')
+				sc_step(19.1,'/ma "Anemohelix" '..player.target.id)
+				sc_step(23.4,'/ja "Immanence" <me>')
+				sc_step(24.7,'/ma "Noctohelix" '..player.target.id)
 			end
 		elseif last_character == '6' then
 			if get_current_stratagem_count() < 5 then
@@ -550,16 +558,16 @@ function handle_job_elemental(command, target)
 				if state.DisplayMode.value then update_job_states()	end
 				windower.chat.input('/p Starting 6-Step {Skillchain} -'..player.target.name..'-')
 				windower.chat.input('/ma "Aero" <t>')
-				windower.chat.input:schedule(4.3,'/ja "Immanence" <me>')
-				windower.chat.input:schedule(5.6,'/ma "Stone" '..player.target.id)
-				windower.chat.input:schedule(9.9,'/ja "Immanence" <me>')
-				windower.chat.input:schedule(11.2,'/ma "Water" '..player.target.id)
-				windower.chat.input:schedule(15.5,'/ja "Immanence" <me>')
-				windower.chat.input:schedule(16.8,'/ma "Thunder" '..player.target.id)
-				windower.chat.input:schedule(21.1,'/ja "Immanence" <me>')
-				windower.chat.input:schedule(22.4,'/ma "Fire" '..player.target.id)
-				windower.chat.input:schedule(26.7,'/ja "Immanence" <me>')
-				windower.chat.input:schedule(28,'/ma "Thunder" '..player.target.id)
+				sc_step(4.3,'/ja "Immanence" <me>')
+				sc_step(5.6,'/ma "Stone" '..player.target.id)
+				sc_step(9.9,'/ja "Immanence" <me>')
+				sc_step(11.2,'/ma "Water" '..player.target.id)
+				sc_step(15.5,'/ja "Immanence" <me>')
+				sc_step(16.8,'/ma "Thunder" '..player.target.id)
+				sc_step(21.1,'/ja "Immanence" <me>')
+				sc_step(22.4,'/ma "Fire" '..player.target.id)
+				sc_step(26.7,'/ja "Immanence" <me>')
+				sc_step(28,'/ma "Thunder" '..player.target.id)
 			end
 		elseif command == 'wsskillchain' then
 			if player.tp < 1000 then
@@ -584,22 +592,24 @@ function handle_job_elemental(command, target)
 
 				if not state.Buff['Immanence'] then windower.chat.input('/ja "Immanence" <me>') end
 				windower.chat.input('/p {'..skillchain.skillchain..'} -'..player.target.name..'- MB: '..skillchain.burst_elements..' OPEN!')
-				windower.chat.input:schedule(1.3,'/ws "'..skillchain.weaponskill..'" '..player.target.id)
-				windower.chat.input:schedule(6.3,'/p {'..skillchain.skillchain..'} -'..player.target.name..'- MB: '..skillchain.burst_elements..' CLOSE!')
-				windower.chat.input:schedule(6.3,'/ma "'..skillchain.second_spell..'" '..player.target.id)
+				sc_step(1.3,'/ws "'..skillchain.weaponskill..'" '..player.target.id)
+				sc_step(6.3,'/p {'..skillchain.skillchain..'} -'..player.target.name..'- MB: '..skillchain.burst_elements..' CLOSE!')
+				sc_step(6.3,'/ma "'..skillchain.second_spell..'" '..player.target.id)
 			end
 		elseif command == 'endskillchain' then
 			local spell_recasts = windower.ffxi.get_spell_recasts()
-			local helix_id = get_spell_id_by_name(data.elements.helix_of[state.ElementalMode.value]..'helix')
+			local helix = data.elements.helix_of[state.ElementalMode.value]..'helix'
+			local helix_id = get_spell_id_by_name(helix)
 
-			if spell_recasts[second_spell_id] > (spell_latency + 6.3*60) then
-				add_to_chat(123,'Abort: ['..skillchain.second_spell..'] waiting on recast. ('..seconds_to_clock(spell_recasts[second_spell_id]/60)..')')
+			if spell_recasts[helix_id] > (spell_latency + 1.3*60) then
+				add_to_chat(123,'Abort: ['..helix..'] waiting on recast. ('..seconds_to_clock(spell_recasts[helix_id]/60)..')')
 			else
 				if not state.Buff['Immanence'] then windower.chat.input('/ja "Immanence" <me>') end
-				windower.chat.input:schedule(1.3,'/p {'..skillchain.skillchain..'} -'..player.target.name..'- MB: '..state.ElementalMode.value..' CLOSE!')
-				windower.chat.input:schedule(1.3,'/ma "'..data.elements.helix_of[state.ElementalMode.value]..'helix" '..target)
+				sc_step(1.3,'/p {Skillchain} -'..player.target.name..'- MB: '..state.ElementalMode.value..' CLOSE!')
+				sc_step(1.3,'/ma "'..helix..'" '..player.target.id)
 			end
 		end
+		sc_commit()
 		return true
 	end
 	return false
@@ -649,3 +659,79 @@ buff_spell_lists = {
 		{Name='Phalanx',	Buff='Phalanx',		SpellID=106,	Reapply=false},
 	},
 }
+
+-------------------------------------------------------------------------------------------------------------------
+-- Skillchain chain controller (Phase 1 hotfix)
+-- Every scheduled step of a skillchain goes through sc_step(). Before each step fires it re-checks the chain:
+-- the same target is still targeted and alive, you can still act, and Immanence steps still have a stratagem.
+-- One chain at a time; `gs c sc stop` cancels; zoning cancels.
+-------------------------------------------------------------------------------------------------------------------
+sc_chain = nil
+
+function sc_begin(target_id)
+	sc_chain = {target_id = target_id, tokens = {}, last = 0}
+end
+
+function sc_abort(reason)
+	if not sc_chain then return end
+	for _, token in ipairs(sc_chain.tokens) do
+		coroutine.close(token)
+	end
+	sc_chain = nil
+	add_to_chat(123, 'Skillchain stopped: '..reason)
+end
+
+function sc_check(cmd)
+	local chain = sc_chain
+	if not player.target or player.target.type ~= 'MONSTER' or player.target.id ~= chain.target_id then
+		return false, 'target changed'
+	end
+	local mob = windower.ffxi.get_mob_by_id(chain.target_id)
+	if not mob or mob.hpp == 0 or mob.valid_target == false then
+		return false, 'target is gone'
+	end
+	if silent_check_silence() or buffactive.stun or buffactive.sleep or buffactive.petrification or buffactive.terror then
+		return false, 'you are disabled'
+	end
+	if cmd:contains('"Immanence"') then
+		if silent_check_amnesia() then return false, 'you are amnesic' end
+		if not buffactive['Immanence'] and get_current_stratagem_count() < 1 then
+			return false, 'out of stratagems'
+		end
+	end
+	return true
+end
+
+function sc_step(delay, cmd)
+	if not sc_chain then return end
+	local chain = sc_chain
+	local token = coroutine.schedule(function()
+		if sc_chain ~= chain then return end
+		local ok, reason = sc_check(cmd)
+		if not ok then
+			sc_abort(reason)
+			return
+		end
+		windower.chat.input(cmd)
+	end, delay)
+	table.insert(chain.tokens, token)
+	if delay > chain.last then chain.last = delay end
+end
+
+-- Called once a chain command has queued its steps: release the lock when the last step has fired,
+-- or straight away if nothing was queued (for example it aborted on recast).
+function sc_commit()
+	local chain = sc_chain
+	if not chain then return end
+	if #chain.tokens == 0 then
+		sc_chain = nil
+		return
+	end
+	coroutine.schedule(function()
+		if sc_chain == chain then sc_chain = nil end
+	end, chain.last + 0.5)
+end
+
+function job_zone_change(new_id, old_id)
+	sc_abort('zoned')
+end

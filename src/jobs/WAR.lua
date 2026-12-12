@@ -191,17 +191,17 @@ function job_post_precast(spell, spellMap, eventArgs)
 		end
 		
 		if wsacc:contains('Acc') and not state.Buff['Sneak Attack'] then
-			if state.Buff.Charge and state.Buff['Mighty Strikes'] and sets.ACCWSMightyCharge then
+			if state.Buff["Warrior's Charge"] and state.Buff['Mighty Strikes'] and sets.ACCWSMightyCharge then
 				equip(sets.ACCWSMightyCharge)
-			elseif state.Buff.Charge and sets.ACCWSCharge then
+			elseif state.Buff["Warrior's Charge"] and sets.ACCWSCharge then
 				equip(sets.ACCWSCharge)
 			elseif state.Buff['Mighty Strikes'] and sets.ACCWSMighty then
-				equip(sets.AccWSMighty)
+				equip(sets.ACCWSMighty)
 			end
 		else
-			if state.Buff.Charge and state.Buff['Mighty Strikes'] and sets.WSMightyCharge then
+			if state.Buff["Warrior's Charge"] and state.Buff['Mighty Strikes'] and sets.WSMightyCharge then
 				equip(sets.WSMightyCharge)
-			elseif state.Buff.Charge and sets.WSCharge then
+			elseif state.Buff["Warrior's Charge"] and sets.WSCharge then
 				equip(sets.WSCharge)
 			elseif state.Buff['Mighty Strikes'] and sets.WSMighty then
 				equip(sets.WSMighty)

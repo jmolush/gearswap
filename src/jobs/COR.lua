@@ -150,8 +150,8 @@ function job_post_midcast(spell, spellMap, eventArgs)
 end
 
 function job_self_command(commandArgs, eventArgs)
-	if commandArgs[1]:lower() == 'elemental' and commandArgs[2]:lower() == 'quickdraw' then
-		windower.chat.input('/ja "'..data.elements.quickdraw_of[state.ElementalMode.Value]..' Shot" <t>')
+	if commandArgs[1]:lower() == 'elemental' and commandArgs[2] and commandArgs[2]:lower() == 'quickdraw' then
+		windower.chat.input('/ja "'..data.elements.quickdraw_of[state.ElementalMode.value]..' Shot" <t>')
 		eventArgs.handled = true			
 	end
 end
@@ -179,9 +179,9 @@ end
 -------------------------------------------------------------------------------------------------------------------
 
 function job_buff_change(buff, gain)
-	if player.equipment.Ranged and buff:contains('Aftermath') then
+	if player.equipment.range and buff:contains('Aftermath') then
 		classes.CustomRangedGroups:clear()
-		if (player.equipment.Ranged == 'Death Penalty' and buffactive['Aftermath: Lv.3']) then
+		if (player.equipment.range == 'Death Penalty' and buffactive['Aftermath: Lv.3']) then
 			classes.CustomRangedGroups:append('AM')
 		end
 	end
