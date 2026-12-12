@@ -45,29 +45,27 @@
 
 -- Initialization function for this job file.
 function get_sets()
-    -- Load and initialize the include file.
-    include('Sel-Include.lua')
+	-- Load and initialize the include file.
+	include('Sel-Include.lua')
 end
 
 
 -- Setup vars that are user-independent.  state.Buff vars initialized here will automatically be tracked.
 function job_setup()
 
-    state.Buff.Sekkanoki = buffactive.Sekkanoki or false
-    state.Buff.Sengikori = buffactive.Sengikori or false
-    state.Buff['Meikyo Shisui'] = buffactive['Meikyo Shisui'] or false
-	state.Buff['Aftermath: Lv.3'] = buffactive['Aftermath: Lv.3'] or false
+	state.Buff.Sekkanoki = buffactive.Sekkanoki or false
+	state.Buff.Sengikori = buffactive.Sengikori or false
+	state.Buff['Meikyo Shisui'] = buffactive['Meikyo Shisui'] or false
 	state.Buff['Third Eye'] = buffactive['Third Eye'] or false
-    state.Buff.Hasso = buffactive.Hasso or false
-    state.Buff.Seigan = buffactive.Seigan or false
+	state.Buff.Hasso = buffactive.Hasso or false
+	state.Buff.Seigan = buffactive.Seigan or false
 	state.Stance = M{['description']='Stance','Hasso','Seigan','None'}
 
 	autows = 'Tachi: Fudo'
 	rangedautows = "Apex Arrow"
 	autofood = 'Soy Ramen'
 
-	update_melee_groups()
-	init_job_states({"Capacity","AutoRuneMode","AutoTrustMode","AutoWSMode","AutoShadowMode","AutoFoodMode","AutoStunMode","AutoDefenseMode",},{"AutoBuffMode","AutoSambaMode","Weapons","OffenseMode","WeaponskillMode","Stance","IdleMode","Passive","RuneElement","TreasureMode",})
+	init_job_states({"Capacity","AutoFoodMode","AutoTrustMode","AutoWSMode","AutoJumpMode","AutoShadowMode","AutoStunMode","AutoDefenseMode"},{"AutoBuffMode","AutoSambaMode","AutoRuneMode","Weapons","OffenseMode","WeaponskillMode","Stance","IdleMode","Passive","RuneElement","TreasureMode",})
 end
 
 -------------------------------------------------------------------------------------------------------------------
@@ -108,28 +106,28 @@ function job_filtered_action(spell, eventArgs)
 		local available_ws = S(windower.ffxi.get_abilities().weapon_skills)
 		-- WS 112 is Double Thrust, meaning a Spear is equipped.
 		if available_ws:contains(112) then
-            if spell.english == "Tachi: Fudo" then
+			if spell.english == "Tachi: Fudo" then
 				windower.chat.input('/ws "Stardiver" '..spell.target.raw)
-                cancel_spell()
+				cancel_spell()
 				eventArgs.cancel = true
-            elseif spell.english == "Tachi: Shoha" then
-                send_command('@input /ws "Impulse Drive" '..spell.target.raw)
-                cancel_spell()
+			elseif spell.english == "Tachi: Shoha" then
+				send_command('@input /ws "Impulse Drive" '..spell.target.raw)
+				cancel_spell()
 				eventArgs.cancel = true
-            elseif spell.english == "Tachi: Rana" then
-                send_command('@input /ws "Penta Thrust" '..spell.target.raw)
-                cancel_spell()
+			elseif spell.english == "Tachi: Rana" then
+				send_command('@input /ws "Penta Thrust" '..spell.target.raw)
+				cancel_spell()
 				eventArgs.cancel = true
-            elseif spell.english == "Tachi: Gekko" then
-                send_command('@input /ws "Sonic Thrust" '..spell.target.raw)
-                cancel_spell()
+			elseif spell.english == "Tachi: Gekko" then
+				send_command('@input /ws "Sonic Thrust" '..spell.target.raw)
+				cancel_spell()
 				eventArgs.cancel = true
-            elseif spell.english == "Tachi: Hobaku" then
-                send_command('@input /ws "Leg Sweep" '..spell.target.raw)
-                cancel_spell()
+			elseif spell.english == "Tachi: Hobaku" then
+				send_command('@input /ws "Leg Sweep" '..spell.target.raw)
+				cancel_spell()
 				eventArgs.cancel = true
-            end
-        end
+			end
+		end
 	end
 end
 
@@ -184,12 +182,12 @@ function job_post_precast(spell, spellMap, eventArgs)
 			end
 		end
 		
-        if state.Buff.Sekkanoki then
-            equip(sets.buff.Sekkanoki)
-        end
-        if state.Buff.Sengikori then
-            equip(sets.buff.Sengikori)
-        end
+		if state.Buff.Sekkanoki then
+			equip(sets.buff.Sekkanoki)
+		end
+		if state.Buff.Sengikori then
+			equip(sets.buff.Sengikori)
+		end
 
 	end
 
@@ -198,24 +196,46 @@ end
 -- Modify the default melee set after it was constructed.
 function job_customize_melee_set(meleeSet)
 
-    if state.Buff.Hasso and state.DefenseMode.value == 'None' and state.OffenseMode.value ~= 'FullAcc' then
-		meleeSet = set_combine(meleeSet, sets.buff.Hasso)
-	elseif state.Buff.Seigan and state.Buff['Third Eye'] and not state.OffenseMode.value:contains('Acc') then
-		meleeSet = set_combine(meleeSet, sets.buff['Third Eye'])
-    end
+	if wielding('Two-Handed') then
+		if state.Buff.Hasso then
+			if state.OffenseMode.value ~= 'FullAcc' then
+				meleeSet = set_combine(meleeSet, sets.buff.Hasso)
+			end
+		elseif state.Buff.Seigan then
+			if state.Buff['Third Eye'] then
+				meleeSet = set_combine(meleeSet, sets.buff['Third Eye'])
+			else
+				meleeSet = set_combine(meleeSet, sets.buff.Seigan)
+			end
+		end
+	end
 
-    return meleeSet
+	return meleeSet
+end
+
+function job_customize_defense_set(defenseSet)
+	if state.DefenseMode.value:contains('Seigan') or state.DefenseMode.value:contains('Counter') then
+		if state.Buff.Seigan then
+			if state.Buff['Third Eye'] then
+				defenseSet = set_combine(defenseSet, sets.buff['Third Eye'])
+			else
+				defenseSet = set_combine(defenseSet, sets.buff.Seigan)
+			end
+		end
+	end
+	
+	return defenseSet
 end
 
 -- Run after the default midcast() is done.
 -- eventArgs is the same one used in job_midcast, in case information needs to be persisted.
 function job_post_midcast(spell, spellMap, eventArgs)
-    -- Effectively lock these items in place.
-    if state.HybridMode.value == 'Reraise'  or
+	-- Effectively lock these items in place.
+	if state.HybridMode.value == 'Reraise'  or
 	(state.DefenseMode.value == 'Physical' and state.PhysicalDefenseMode.value == 'PDTReraise') or
-    (state.DefenseMode.value == 'Magical' and state.MagicalDefenseMode.value == 'MDTReraise') then
-        equip(sets.Reraise)
-    end
+	(state.DefenseMode.value == 'Magical' and state.MagicalDefenseMode.value == 'MDTReraise') then
+		equip(sets.Reraise)
+	end
 end
 
 function job_aftercast(spell, spellMap, eventArgs)
@@ -223,9 +243,8 @@ function job_aftercast(spell, spellMap, eventArgs)
 		if player.tp < 750 and state.Buff['Meikyo Shisui'] then
 			send_command('cancel Meikyo Shisui')
 		end
-    elseif spell.english == "Meikyo Shisui" and not spell.interrupted and sets.buff['Meikyo Shisui'] then
-		equip(sets.buff['Meikyo Shisui'])
-		disable('feet')
+	elseif spell.english == "Meikyo Shisui" and not spell.interrupted and sets.buff['Meikyo Shisui'] then
+		internal_disable_set(sets.buff['Meikyo Shisui'], "OneHour")
 	end
 end
 
@@ -240,49 +259,26 @@ function job_tick()
 end
 
 function job_buff_change(buff, gain)
-    if buff == 'Meikyo Shisui' and not gain then
-		enable('feet')
-    end
-
-	update_melee_groups()
+	if buff == 'Meikyo Shisui' and not gain then
+		internal_enable_set("OneHour")
+	end
 end
 
 -------------------------------------------------------------------------------------------------------------------
 -- User code that supplements standard library decisions.
 -------------------------------------------------------------------------------------------------------------------
 
--- Called by the 'update' self-command, for common needs.
--- Set eventArgs.handled to true if we don't want automatic equipping of gear.
-function job_update(cmdParams, eventArgs)
-	update_melee_groups()
-end
-
 -- Set eventArgs.handled to true if we don't want the automatic display to be run.
 function display_current_job_state(eventArgs)
 
 end
 
--------------------------------------------------------------------------------------------------------------------                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
-
+-------------------------------------------------------------------------------------------------------------------                                                                                                                                             
 -- Utility functions specific to this job.
 -------------------------------------------------------------------------------------------------------------------
 
-function update_melee_groups()
-	classes.CustomMeleeGroups:clear()
-	
-    if data.areas.adoulin:contains(world.area) and buffactive.Ionis then
-		classes.CustomMeleeGroups:append('Adoulin')
-    end
-
-	if player.equipment.main then
-		if player.equipment.main == "Kogarasumaru" and state.Buff['Aftermath: Lv.3'] then
-				classes.CustomMeleeGroups:append('AM')
-		end
-	end	
-end
-
 function check_hasso()
- 	if player.status == 'Engaged' and wielding() == 'Two-Handed' and state.Stance.value ~= 'None' and not (state.Buff.Hasso or state.Buff.Seigan or state.Buff['SJ Restriction'] or silent_check_amnesia()) then
+	if player.status == 'Engaged' and wielding() == 'Two-Handed' and state.Stance.value ~= 'None' and not (state.Buff.Hasso or state.Buff.Seigan or buffactive['SJ Restriction'] or silent_check_amnesia()) then
 
 		local abil_recasts = windower.ffxi.get_ability_recasts()
 		
@@ -303,7 +299,7 @@ function check_hasso()
 end
 
 function job_check_buff()
-	if state.AutoBuffMode.value ~= 'Off' and in_combat and not state.Buff['SJ Restriction'] then
+	if state.AutoBuffMode.value ~= 'Off' and in_combat and not buffactive['SJ Restriction'] then
 		
 		local abil_recasts = windower.ffxi.get_ability_recasts()
 
