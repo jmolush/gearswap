@@ -46,7 +46,7 @@ Live on the user's PC: deploy `deploy-20261212-170145` = commit `2a7b2dd`.
 
 ## Next
 - **Phase 3, SCH (Eisenzahn first):** non-helix skillchain closer option, all chains mapped, cycled by a
-  shortcut; all 8 Sortie bosses + Aminon (counter element from its last TP move). No burst option
+  shortcut (Ctrl+Alt+H); all 8 Sortie bosses + Aminon (counter element from its last TP move). No burst option
   (user manages helix bursts; Silmaril bursts). Keep party call-outs. Stop quietly on failure.
   SCH Sortie UI panel comes last, designed after everything else.
 - **Phase 4:** WAR modes (Normal / DT / Subtle Blow / Dual Wield / Crit Aftermath), BRD Miracle Cheer
@@ -55,7 +55,7 @@ Live on the user's PC: deploy `deploy-20261212-170145` = commit `2a7b2dd`.
 - **Phase 7 (parked):** procedurally generated gear sets.
 
 ## Open questions for the user
-1. Non-helix closer key: Ctrl+Alt+` (free on SCH)?
+1. ~~Non-helix closer key~~ decided: **Ctrl+Alt+H** (checked free in all GearSwap files, Windower scripts and addons on alacrious).
 2. Ranged accuracy (Win+F9 today): fold into F9's Acc on COR/RNG, or move to Shift+F9?
 3. Shift+F7 to step back through weapon sets?
 4. COR Win+Pause runs `roller roll` but the Roller addon is not installed: restore Auto buff mode?
