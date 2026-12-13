@@ -13,7 +13,9 @@ return function(sim)
     local before = h.count(sim, '/ma ')
     local n = 0; for _ in pairs(core.timers) do n = n + 1 end
     sim.check(n > 0, 'timers are pending mid-chain ('..n..')')
+    sim.check(sc_chain ~= nil, 'a chain is running before unload')
     file_unload()
+    sim.check(sc_chain == nil, 'the shutdown event cleared the SCH chain')
     local left = 0; for _ in pairs(core.timers) do left = left + 1 end
     sim.check(left == 0, 'no timers left after unload')
     sim.advance(30)

@@ -17,7 +17,7 @@ Spec: docs/claude-bridge.md in the gearswap repo.
 
 _addon.name = 'ClaudeBridge'
 _addon.author = 'Claude for Eisenzahn'
-_addon.version = '1.0.0'
+_addon.version = '1.0.1'
 _addon.commands = {'cb', 'claudebridge'}
 
 local ok_res, res = pcall(require, 'resources')
@@ -307,7 +307,15 @@ windower.register_event('prerender', function()
 	if now - bridge.last_poll < bridge.poll_every then return end
 	bridge.last_poll = now
 	local ok, err = pcall(bridge.poll)
-	if not ok then windower.add_to_chat(167, '[ClaudeBridge] error: ' .. tostring(err)) end
+	if not ok then
+		-- report each distinct error at most once per 30 s: this runs twice a second
+		local key = tostring(err)
+		bridge.errors = bridge.errors or {}
+		if not bridge.errors[key] or now - bridge.errors[key] >= 30 then
+			bridge.errors[key] = now
+			windower.add_to_chat(167, '[ClaudeBridge] error: ' .. key)
+		end
+	end
 end)
 
 windower.register_event('incoming text', function(original, modified, mode)

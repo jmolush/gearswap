@@ -1,0 +1,240 @@
+--[[
+Eis-Modes: feature module on the Eis-Core bus (included by Eis-Core.lua).
+
+  core.primary   F9 cycles Normal / DT / Acc (PrimaryMode), mapped onto Sel's OffenseMode / HybridMode /
+                 DefenseMode. PLD and RUN keep F9 on OffenseMode. Acc also equips enfeebling .Acc overrides.
+  core.pdl       High Buff (PDL) layer, Ctrl+Alt+F9: Off / On / Auto (any two of 4+ songs, 2+ rolls,
+                 Geomancer support). DT slots always stay on top.
+Commands: gs c pdl
+]]
+local msg = core.msg
+
+---------------------------------------------------------------------------------------------------
+-- PrimaryMode: one key for Normal / DT / Acc, mapped onto Sel's OffenseMode + HybridMode
+---------------------------------------------------------------------------------------------------
+core.primary = core.primary or {}
+core.primary.skip_jobs = S{'PLD', 'RUN'}
+
+local has_option = core.has_option
+
+-- DT uses the job's own DT-type hybrid mode (first of DT, PDT, DTLite, MDT), then OffenseMode DT, and
+-- for jobs with neither (WAR, DRK, mages) your physical defense set. Leaving DT releases what DT set.
+core.primary.dt_names = {'DT', 'PDT', 'DTLite', 'MDT'}
+
+function core.primary.release_dt()
+	if core.primary.dt_via_defense and state.DefenseMode and state.DefenseMode.value == 'Physical' then
+		state.DefenseMode:reset()
+	end
+	core.primary.dt_via_defense = false
+end
+
+function core.primary.apply(value)
+	if value ~= 'DT' then core.primary.release_dt() end
+	if value == 'Normal' then
+		if has_option(state.OffenseMode, 'Normal') then state.OffenseMode:set('Normal') end
+		if has_option(state.HybridMode, 'Normal') then state.HybridMode:set('Normal') end
+	elseif value == 'DT' then
+		for _, name in ipairs(core.primary.dt_names) do
+			if has_option(state.HybridMode, name) then
+				state.HybridMode:set(name)
+				if has_option(state.OffenseMode, 'Normal') then state.OffenseMode:set('Normal') end
+				return
+			end
+		end
+		if has_option(state.OffenseMode, 'DT') then
+			state.OffenseMode:set('DT')
+		elseif state.DefenseMode then
+			state.DefenseMode:set('Physical')
+			core.primary.dt_via_defense = true
+		end
+	elseif value == 'Acc' then
+		if has_option(state.OffenseMode, 'Acc') then state.OffenseMode:set('Acc') end
+		if has_option(state.HybridMode, 'Normal') then state.HybridMode:set('Normal') end
+	end
+end
+
+function core.primary.setup()
+	if core.primary.skip_jobs:contains(player.main_job) then
+		state.PrimaryMode = nil
+		return
+	end
+	state.PrimaryMode = M{['description'] = 'Primary Mode', 'Normal', 'DT', 'Acc'}
+end
+
+---------------------------------------------------------------------------------------------------
+-- PDL (High Buff) layer
+--   Off / On / Auto. Auto: any two of { 4+ songs, 2+ rolls, Geomancer support }.
+--   Geomancer support detection arrives in Phase 5; until then core.pdl.geo_support() returns false.
+--   Sets: sets.engaged.PDL, sets.engaged.<Offense>.PDL, sets.precast.WS['Name'].PDL, sets.precast.WS.PDL,
+--         sets.midcast.RA.PDL. Missing variants fall back to the normal set. DT slots always win.
+---------------------------------------------------------------------------------------------------
+core.pdl = core.pdl or {songs = 4, rolls = 2, hold = 5, active = false, reason = '', off_since = nil}
+
+core.pdl.song_buffs = S{'Minuet','March','Madrigal','Minne','Paeon','Ballad','Mambo','Etude','Carol','Prelude',
+	'Hymnus','Aubade','Pastoral','Operetta','Capriccio','Round','Gavotte','Fantasia','Mazurka','Scherzo','Sirvente',
+	'Dirge','Honor March','Aria of Passion'}
+
+function core.pdl.counts()
+	local songs, rolls = 0, 0
+	for name, n in pairs(buffactive) do
+		if type(name) == 'string' and type(n) == 'number' and name == name:lower() then
+			-- buffactive holds both 'Minuet' and 'minuet'; count each buff once, via its lower-case key
+			local proper = nil
+			for s in core.pdl.song_buffs:it() do if s:lower() == name then proper = s break end end
+			if proper then songs = songs + n
+			elseif name:endswith(' roll') then rolls = rolls + 1 end
+		end
+	end
+	return songs, rolls
+end
+
+function core.pdl.geo_support() return false end
+
+function core.pdl.qualifies()
+	local songs, rolls = core.pdl.counts()
+	local met, why = 0, {}
+	if songs >= core.pdl.songs then met = met + 1; why[#why + 1] = songs..' songs' end
+	if rolls >= core.pdl.rolls then met = met + 1; why[#why + 1] = rolls..' rolls' end
+	if core.pdl.geo_support() then met = met + 1; why[#why + 1] = 'Geomancer' end
+	return met >= 2, table.concat(why, ', '), songs, rolls
+end
+
+function core.pdl.update()
+	if not state.PDLMode then return false end
+	local mode = state.PDLMode.value
+	local was = core.pdl.active
+	if mode == 'Off' then core.pdl.active, core.pdl.reason = false, 'off'
+	elseif mode == 'On' then core.pdl.active, core.pdl.reason = true, 'forced on'
+	else
+		local ok, why = core.pdl.qualifies()
+		if ok then
+			core.pdl.active, core.pdl.reason, core.pdl.off_since = true, why, nil
+		elseif core.pdl.active then
+			core.pdl.off_since = core.pdl.off_since or os.clock()
+			if os.clock() - core.pdl.off_since >= core.pdl.hold then
+				core.pdl.active, core.pdl.reason, core.pdl.off_since = false, 'buffs dropped', nil
+			end
+		end
+	end
+	if was ~= core.pdl.active then
+		msg('PDL '..(core.pdl.active and 'ON' or 'OFF')..' ('..core.pdl.reason..')')
+		return true
+	end
+	return false
+end
+
+local function variant(base, key)
+	return type(base) == 'table' and type(base[key]) == 'table' and base[key] or nil
+end
+
+-- The DT layer to re-apply on top of PDL so DT slots are never given up.
+local function dt_layer()
+	if state.DefenseMode and state.DefenseMode.value ~= 'None' then
+		return sets.defense and sets.defense[state[state.DefenseMode.value..'DefenseMode'].value]
+	end
+	if state.HybridMode and state.HybridMode.value ~= 'Normal' then
+		local off = state.OffenseMode and state.OffenseMode.value
+		return variant(variant(sets.engaged, off), state.HybridMode.value) or variant(sets.engaged, state.HybridMode.value)
+	end
+end
+
+function core.pdl.melee(meleeSet)
+	if not core.pdl.active then return meleeSet end
+	local off = state.OffenseMode and state.OffenseMode.value
+	local pdl = variant(variant(sets.engaged, off), 'PDL') or variant(sets.engaged, 'PDL')
+	if not pdl then return meleeSet end
+	local out = set_combine(meleeSet, pdl)
+	local dt = dt_layer()
+	if dt then out = set_combine(out, dt) end
+	return out
+end
+
+function core.pdl.weaponskill(spell)
+	if not core.pdl.active or not sets.precast or not sets.precast.WS then return end
+	local pdl = variant(sets.precast.WS[spell.english], 'PDL') or variant(sets.precast.WS, 'PDL')
+	if pdl then equip(pdl) end
+end
+
+function core.pdl.ranged()
+	if not core.pdl.active or not sets.midcast or not sets.midcast.RA then return end
+	local pdl = variant(sets.midcast.RA, 'PDL')
+	if pdl then equip(pdl) end
+end
+
+function core.pdl.status()
+	local ok, why, songs, rolls = core.pdl.qualifies()
+	msg(('PDL %s, mode %s. Songs %d/%d, rolls %d/%d, Geomancer %s. Reason: %s'):format(
+		core.pdl.active and 'ON' or 'OFF', state.PDLMode and state.PDLMode.value or '-', songs, core.pdl.songs,
+		rolls, core.pdl.rolls, core.pdl.geo_support() and 'yes' or 'no', core.pdl.reason))
+end
+
+---------------------------------------------------------------------------------------------------
+-- F9 = Acc also means enfeebling accuracy: debuffs (never damage spells) get their .Acc override.
+-- Lookup: .Acc on sets.midcast[spell], [spellMap], [skill] (first non-empty wins); if none, .Resistant the same way.
+core.primary.enfeeble_maps = S{'ElementalEnfeeble', 'MndEnfeebles', 'IntEnfeebles', 'SongDebuff', 'EnfeeblingNinjutsu', 'Stun', 'Absorb'}
+
+function core.primary.is_enfeeble(spell, spellMap)
+	if spell.action_type ~= 'Magic' then return false end
+	if spell.skill == 'Enfeebling Magic' then return true end
+	if spellMap and core.primary.enfeeble_maps:contains(spellMap) then return true end
+	if spell.skill == 'Singing' and spell.targets and spell.targets.Enemy then return true end
+	return false
+end
+
+local function non_empty(t) return type(t) == 'table' and next(t) ~= nil and t or nil end
+
+function core.primary.enfeeble_acc(spell, spellMap)
+	if not (state.PrimaryMode and state.PrimaryMode.value == 'Acc') then return end
+	if not core.primary.is_enfeeble(spell, spellMap) then return end
+	local mid = sets.midcast or {}
+	for _, variant_name in ipairs({'Acc', 'Resistant'}) do
+		for _, key in ipairs({spell.english, spellMap, spell.skill}) do
+			local base = key and mid[key]
+			local acc = type(base) == 'table' and non_empty(base[variant_name])
+			if acc then equip(acc) return acc end
+		end
+	end
+end
+
+---------------------------------------------------------------------------------------------------
+-- Wiring
+---------------------------------------------------------------------------------------------------
+core.settings.track('PrimaryMode', 'PDLMode')
+
+core.on('setup', function()
+	core.primary.setup()
+	state.PDLMode = M{['description'] = 'PDL Mode', 'Off', 'On', 'Auto'}
+	-- Keys: F9 cycles Normal / DT / Acc (PLD and RUN keep F9 on OffenseMode); Ctrl+Alt+F9 cycles PDL.
+	if state.PrimaryMode then send_command('bind f9 gs c cycle PrimaryMode') else send_command('bind f9 gs c cycle OffenseMode') end
+	send_command('bind ^!f9 gs c cycle PDLMode')
+end)
+
+core.on('settings_loaded', function()
+	if state.PrimaryMode then core.primary.apply(state.PrimaryMode.value) end
+end)
+
+core.on('mode_changing', function(field, new)
+	if field == 'Primary Mode' then core.primary.apply(new) end
+end)
+
+core.on('mode_changed', function(field)
+	if field == 'PDL Mode' then core.pdl.update() end
+end)
+
+core.filter('melee_set', core.pdl.melee)
+
+core.on('post_precast', function(spell)
+	if spell.type == 'WeaponSkill' then core.pdl.weaponskill(spell) end
+end)
+
+core.on('post_midcast', function(spell, spellMap)
+	core.primary.enfeeble_acc(spell, spellMap)
+end)
+
+core.on('tick', function()
+	if core.pdl.update() and not midaction() and player.status == 'Engaged' then
+		send_command('gs c update')
+	end
+end)
+
+core.command('pdl', function() core.pdl.status() end, 'PDL state and why')

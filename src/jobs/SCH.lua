@@ -75,6 +75,10 @@ end
 -- Setup vars that are user-independent.  state.Buff vars initialized here will automatically be tracked.
 function job_setup()
 	state.SCCallouts = M(true, 'SC Party Callouts')
+	if core then
+		core.settings.track('SCCallouts')
+		core.on('shutdown', function() sc_chain = nil end)   -- the file is unloading: drop the chain
+	end
 	
 	LowTierNukes = S{'Stone', 'Water', 'Aero', 'Fire', 'Blizzard', 'Thunder',
 		'Stone II', 'Water II', 'Aero II', 'Fire II', 'Blizzard II', 'Thunder II',

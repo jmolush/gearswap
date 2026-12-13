@@ -48,6 +48,8 @@ function get_sets()
     window:show()
 end
 function file_unload()
+    -- a timer that fires after this file unloads can close the game client
+    if idle_timer then coroutine.close(idle_timer); idle_timer = nil end
     if user_settings.save_settings then
         file_write()
     end
@@ -63,10 +65,12 @@ function status_change(new,old)
             send_command('wait 1.0;input /ma "'..gs_skill.skillup_spells[gs_skill.skillup_count]..'" <me>')
         end
     elseif new=='Resting' then
-        coroutine.schedule(go_to_idle_gear, 30)
+        if idle_timer then coroutine.close(idle_timer) end
+        idle_timer = coroutine.schedule(go_to_idle_gear, 30)
     end
 end
 function go_to_idle_gear()
+    idle_timer = nil
     equip(sets.Idle)
 end
 function filtered_action(spell)

@@ -391,6 +391,7 @@ if SCENARIO and SCENARIO ~= '' then
         return cond
     end
     function api.now() return SIM.now end
+    function api.messages() return report.messages end   -- everything printed to the chat log so far
     function api.pending() return #SIM.queue end
     api.report = report
     api.dir = SCENARIO:match('^(.*)/[^/]+$') or '.'

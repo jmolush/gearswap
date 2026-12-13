@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Tests for tools/deploy.py against a throwaway clone and a fake Windower folder (never the real one)."""
+import os, shutil, subprocess, sys, tempfile
+
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+passed = failed = 0
+
+
+def check(cond, label):
+    global passed, failed
+    if cond:
+        passed += 1
+    else:
+        failed += 1
+        print('FAIL:', label)
+
+
+def run(clone, *args):
+    r = subprocess.run([sys.executable, os.path.join(clone, 'tools', 'deploy.py'), *args], capture_output=True, text=True)
+    return r.returncode, r.stdout + r.stderr
+
+
+tmp = tempfile.mkdtemp()
+try:
+    clone = os.path.join(tmp, 'repo')
+    subprocess.run(['git', 'clone', '-q', REPO, clone], check=True)
+    for k, v in (('user.email', 'test@example.com'), ('user.name', 'test')):
+        subprocess.run(['git', '-C', clone, 'config', k, v], check=True)
+    # the clone has the committed tree; copy the working tools so the version under test is the current one
+    shutil.copy(os.path.join(REPO, 'tools', 'deploy.py'), os.path.join(clone, 'tools', 'deploy.py'))
+    subprocess.run(['git', '-C', clone, 'commit', '-qam', 'deploy.py under test', '--allow-empty'], check=True)
+
+    win = os.path.join(tmp, 'Windower', 'addons')
+    gs = os.path.join(win, 'GearSwap')
+    os.makedirs(os.path.join(gs, 'libs'))
+    open(os.path.join(gs, 'gearswap.lua'), 'w').write('-- fake')
+    open(os.path.join(gs, 'libs', 'Sel-Include.lua'), 'w').write('-- old live copy')
+    os.makedirs(os.path.join(win, 'Bidder'))
+    open(os.path.join(win, 'Bidder', 'bidder.lua'), 'w').write('-- someone else\'s addon')
+
+    code, out = run(clone, gs)
+    check(code == 0 and 'Dry run' in out, 'dry run succeeds')
+    check('changed  libs/Sel-Include.lua' in out.replace('\\', '/'), 'dry run lists the changed lib')
+    check('new      addons/ClaudeBridge/ClaudeBridge.lua' in out.replace('\\', '/'), 'dry run lists the bridge addon')
+    check(not os.path.exists(os.path.join(win, 'ClaudeBridge')), 'dry run copies nothing')
+
+    # Uncommitted change: refused.
+    with open(os.path.join(clone, 'src', 'libs', 'Eis-Core.lua'), 'a') as f:
+        f.write('\n-- uncommitted\n')
+    code, out = run(clone, gs, '--apply')
+    check(code != 0 and 'Uncommitted changes' in out, 'apply refused with uncommitted changes')
+    check(not os.path.exists(os.path.join(win, 'ClaudeBridge')), 'nothing copied when refused')
+    subprocess.run(['git', '-C', clone, 'checkout', '-q', '--', 'src'], check=True)
+
+    code, out = run(clone, gs, '--apply')
+    check(code == 0 and 'deployed' in out, 'apply succeeds on a clean tree')
+    check(os.path.isfile(os.path.join(win, 'ClaudeBridge', 'ClaudeBridge.lua')), 'bridge addon lands next to GearSwap')
+    check(os.path.isfile(os.path.join(gs, 'libs', 'Eis-Core.lua')), 'core lands in GearSwap/libs')
+    check(open(os.path.join(win, 'Bidder', 'bidder.lua')).read() == "-- someone else's addon", 'other addons untouched')
+    backups = os.listdir(os.path.join(clone, '.deploy-backups'))
+    check(len(backups) == 1, 'one backup zip written')
+    tags = subprocess.run(['git', '-C', clone, 'tag'], capture_output=True, text=True).stdout
+    check('deploy-' in tags, 'deploy tagged')
+
+    code, out = run(clone, gs)
+    check('0 new, 0 changed' in out, 'second dry run: everything matches')
+
+    code, out = run(clone, gs, '--restore', os.path.join(clone, '.deploy-backups', backups[0]))
+    check(code == 0 and open(os.path.join(gs, 'libs', 'Sel-Include.lua')).read() == '-- old live copy', 'restore puts the old file back')
+finally:
+    shutil.rmtree(tmp, ignore_errors=True)
+
+print(f'---- deploy: {passed} passed, {failed} failed')
+sys.exit(1 if failed else 0)

@@ -10,6 +10,9 @@ source .sim-env/env.sh
 fail=0
 step() { echo; echo "== $1"; }
 
+step "structure lint"
+python3 tools/sim/lint.py || fail=1
+
 step "scenario tests"
 bash tools/sim/test.sh | tail -1 | tee /tmp/check_tests.txt
 grep -q "^---- \([0-9]*\)/\1 tests passed" /tmp/check_tests.txt || fail=1
@@ -17,6 +20,10 @@ grep -q "^---- \([0-9]*\)/\1 tests passed" /tmp/check_tests.txt || fail=1
 step "ClaudeBridge tests"
 luajit tools/bridge/test_bridge.lua | tail -1 | tee /tmp/check_bridge.txt
 grep -q ", 0 failed" /tmp/check_bridge.txt || fail=1
+
+step "deploy script"
+python3 tools/test_deploy.py | tail -1 | tee /tmp/check_deploy.txt
+grep -q ", 0 failed" /tmp/check_deploy.txt || fail=1
 
 step "load every character x job"
 REP=$(mktemp -d)

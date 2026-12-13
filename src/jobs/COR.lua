@@ -67,6 +67,7 @@ function job_setup()
 	-- Whether to automatically generate bullets.
 	state.AutoAmmoMode = M(true,'Auto Ammo Mode')
 	-- What to keep stocked (Ctrl+F7): see core.ammo in Eis-Core. Auto follows the weapon set.
+	if core and core.ranged then core.ranged.owned = true end   -- this job applies the ranged layers itself
 	state.AmmoMode = M{['description'] = 'Ammo Mode', 'Auto','Chrono','Living','Both','Off'}
 	send_command('bind ^f7 gs c cycle AmmoMode')
 	state.UseDefaultAmmo = M(true,'Use Default Ammo')

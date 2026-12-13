@@ -108,6 +108,16 @@ check(sent[#sent] == 'screenshot png', 'shot=1 takes a screenshot after the capt
 events['addon command']('off')
 check(run(70, 'gs reload'):find('"status":"refused"'), 'off again: refused')
 
+-- A failing poll reports once per 30 s, not twice a second.
+local real_get_dir = windower.get_dir
+windower.get_dir = function() error('disk gone') end
+local before = #chat
+tick(10)
+local errs = 0
+for i = before + 1, #chat do if chat[i]:find('disk gone', 1, true) then errs = errs + 1 end end
+check(errs == 1, 'poll error reported once in 10 s, got ' .. errs)
+windower.get_dir = real_get_dir
+
 -- Inbox files are deleted after reading.
 check(#windower.get_dir(base .. 'in/') == 0, 'inbox emptied')
 
