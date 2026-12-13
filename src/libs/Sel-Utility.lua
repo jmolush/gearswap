@@ -1686,6 +1686,32 @@ function check_trust()
 	return false
 end
 
+-- GSX: seconds until an enchanted item (Warp Ring, Dim. Ring, ...) can be used again, or nil plus why
+-- when GearSwap can't read its timer. Sel did the arithmetic inline, so an item with no readable timer
+-- raised an error on every tick ("sel-utility.lua:1731") until /heal.
+function item_use_wait(name)
+	local info = get_usable_item(name)
+	if not info then
+		return nil, 'not in your inventory, wardrobes or satchel'
+	elseif type(info.next_use_time) ~= 'number' then
+		return nil, 'no recast data ('..tostring(info.type)..')'
+	end
+	return info.next_use_time + (local_offset - os.time())
+end
+
+-- GSX: true when the equipped item's timer says it can be used now.
+local function item_usable_now(name)
+	local info = get_usable_item(name)
+	return info and info.usable == true or false
+end
+
+-- GSX: stop the use-item loop with one message instead of retrying every tick.
+local function stop_use_item(name, why)
+	add_to_chat(123, name..': GearSwap can\'t use it automatically ('..why..'). Use it by hand.')
+	useItem = false
+	return false
+end
+
 function check_use_item()
 	if useItem then
 		local time_offset = local_offset - os.time()
@@ -1698,7 +1724,7 @@ function check_use_item()
 			local set_to_item_name = set_to_item(useItemName)
 			if item_equipped(set_to_item_name) then
 				useItemID = get_item_id_by_name(set_to_item_name)
-				if get_usable_item(set_to_item_name).usable then
+				if item_usable_now(set_to_item_name) then
 					windower.chat.input('/item "'..set_to_item_name..'" <me>')
 					add_tick_delay(2)
 					return true
@@ -1707,7 +1733,9 @@ function check_use_item()
 				send_command('get "'..set_to_item_name..'" '..consumable_bag)
 				add_tick_delay(2)
 				return true
-			elseif item_available(set_to_item_name) and ((get_usable_item(set_to_item_name).next_use_time) + time_offset) < 10 then
+			elseif item_available(set_to_item_name) and not item_use_wait(set_to_item_name) then
+				return stop_use_item(set_to_item_name, select(2, item_use_wait(set_to_item_name)))
+			elseif item_available(set_to_item_name) and item_use_wait(set_to_item_name) < 10 then
 				internal_disable_set(sets[useItemName], "UseItem")
 				send_command('gs c update')
 				add_tick_delay(2)
@@ -1719,7 +1747,7 @@ function check_use_item()
 			end
 		elseif item_equipped(useItemName) then
 			useItemID = get_item_id_by_name(useItemName)
-			if get_usable_item(useItemName).usable then
+			if item_usable_now(useItemName) then
 				windower.chat.input('/item "'..useItemName..'" <me>')
 				add_tick_delay(2)
 				return true
@@ -1728,7 +1756,9 @@ function check_use_item()
 			send_command('get "'..useItemName..'" '..consumable_bag)
 			add_tick_delay(2)
 			return true
-		elseif item_available(useItemName) and ((get_usable_item(useItemName).next_use_time) + time_offset) < 10 then
+		elseif item_available(useItemName) and not item_use_wait(useItemName) then
+			return stop_use_item(useItemName, select(2, item_use_wait(useItemName)))
+		elseif item_available(useItemName) and item_use_wait(useItemName) < 10 then
 			internal_disable_set({[useItemSlot]=useItemName}, "UseItem")
 			send_command('gs c update')
 			add_tick_delay(2)
