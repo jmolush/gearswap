@@ -67,6 +67,15 @@ function job_setup()
 	state.Buff['Sneak Attack'] = buffactive['Sneak Attack'] or false
 	state.Stance = M{['description']='Stance', 'Hasso','Seigan','None'}
 	state.ConquerorMode = M{['description']='Conqueror Mode', '250','500','1000','Always','Never'}
+	-- Phase 4 layers on top of Normal / DT / Acc (F9): Subtle Blow is an ExtraMeleeMode option (Alt+F11, sets.SubtleBlow),
+	-- CritAM layers sets.CritAM while any Aftermath is up, dual wield uses sets.engaged.DW (Sel switches by itself).
+	state.CritAM = M(true, 'Crit Aftermath')
+	if core then
+		core.settings.track('CritAM')
+		core.gear_input{jobs = 'WAR', path = 'sets.SubtleBlow', use = 'Subtle Blow layer (Alt+F11)', missing = 'Subtle Blow adds nothing'}
+		core.gear_input{jobs = 'WAR', path = 'sets.CritAM', use = 'crit layer while Aftermath is up (gs c toggle CritAM)', missing = 'no Aftermath layer'}
+		core.gear_input{jobs = 'WAR', path = 'sets.engaged.DW', use = 'engaged set while dual wielding', missing = 'dual wield uses the normal engaged set'}
+	end
 	
 
 	autows = "Ukko's Fury"
@@ -144,8 +153,16 @@ function job_customize_melee_set(meleeSet)
 	if not state.OffenseMode.value:contains('Acc') and state.HybridMode.value == 'Normal' and state.Buff['Restraint'] then
 		meleeSet = set_combine(meleeSet, sets.buff.Restraint)
 	end
+
+	if state.CritAM.value and sets.CritAM and war_aftermath() then
+		meleeSet = set_combine(meleeSet, sets.CritAM)
+	end
 	
 	return meleeSet
+end
+
+function war_aftermath()
+	return buffactive['Aftermath'] or buffactive['Aftermath: Lv.1'] or buffactive['Aftermath: Lv.2'] or buffactive['Aftermath: Lv.3']
 end
 
 -- Run after the general precast() is done.
@@ -232,6 +249,9 @@ function job_aftercast(spell, spellMap, eventArgs)
 end
 
 function job_buff_change(buff, gain)
+	if buff:startswith('Aftermath') and state.CritAM.value and player.status == 'Engaged' and not midaction() then
+		send_command('gs c update')   -- add or drop the CritAM layer
+	end
 	if buff == 'Warcry' then
 		if gain and windower.ffxi.get_ability_recasts()[2] > 297 then
 			lastwarcry = player.name

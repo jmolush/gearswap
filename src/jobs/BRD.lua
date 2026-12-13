@@ -73,7 +73,26 @@ end
 -- Setup vars that are user-independent.  state.Buff vars initialized here will automatically be tracked.
 function job_setup()
 
-	state.ExtraSongsMode = M{['description']='Extra Songs','None','Dummy','DummyLock','FullLength','FullLengthLock','Cheer','CheerLock'}
+	state.ExtraSongsMode = M{['description']='Extra Songs','None','Dummy','DummyLock','FullLength','FullLengthLock'}
+	-- Miracle Cheer (Phase 4): Off, On (next buff song only) or Lock (every buff song). gs c cycle CheerMode
+	state.CheerMode = M{['description']='Miracle Cheer','Off','On','Lock'}
+	-- Instruments per song (gear files may change these in user_job_setup):
+	--   Honor March: info.MarchInstrument. Dummy songs (info.DummySongs) and extra songs: info.ExtraSongInstrument.
+	--   Buff songs with Miracle Cheer on: info.CheerInstrument, plus sets.midcast.SongEffect.Cheer.
+	-- Silmaril sings; this only picks the instrument and gear for whatever is cast.
+	info.CheerInstrument = info.CheerInstrument or 'Miracle Cheer'
+	info.MarchInstrument = info.MarchInstrument or 'Marsyas'
+	info.DummySongs = info.DummySongs or S{"Army's Paeon", "Army's Paeon II", "Army's Paeon III", "Army's Paeon IV",
+		"Knight's Minne", "Knight's Minne II", "Fowl Aubade", "Herb Pastoral", "Shining Fantasia", "Scop's Operetta"}
+	info.CheerDuration = info.CheerDuration or 900   -- seconds a Miracle Cheer song lasts (BG Wiki: fixed 15 min)
+	brd_cheer = {}                                   -- song name -> os.time() it expires
+	if core then
+		core.settings.track('CheerMode')
+		core.gear_input{jobs = 'BRD', path = 'sets.midcast.SongEffect.Cheer', use = 'potency over duration for Miracle Cheer songs',
+			missing = 'Cheer songs use the normal song set'}
+		core.on('tick', brd_cheer_tick)
+		core.command('cheer', brd_cheer_report, 'cheer: Miracle Cheer songs and when they wear off')
+	end
 	-- Whether to use Carn (or song daggers in general) under a certain tp threshhold even when weapons are locked.
 	state.CarnMode = M{['description'] = 'Carn Mode','Default','Always','300','1000','Never'}
 	state.AutoDummyMode = M(false, 'Auto Dummy Mode')
@@ -253,8 +272,12 @@ function job_post_midcast(spell, spellMap, eventArgs)
 				equip(sets.midcast.SongEffect.DW)
 			end
 
-			if state.ExtraSongsMode.value:contains('Cheer') or (state.Pianissimode.value and state.Buff['Pianissimo'] and state.ExtraSongsMode.value == 'None') then
-				equip({range="Miracle Cheer"})
+			local instrument = brd_buff_instrument(spell)
+			if instrument then
+				if instrument == info.CheerInstrument and sets.midcast.SongEffect and sets.midcast.SongEffect.Cheer then
+					equip(sets.midcast.SongEffect.Cheer)
+				end
+				equip({range = instrument})
 			elseif state.ExtraSongsMode.value:contains('FullLength') then
 				equip(sets.midcast.Daurdabla)
 			end
@@ -282,6 +305,9 @@ function job_post_midcast(spell, spellMap, eventArgs)
 		if not state.ExtraSongsMode.value:endswith('Lock') then
 			state.ExtraSongsMode:reset()
 		end
+		if state.CheerMode.value == 'On' and not spell.targets.Enemy then
+			state.CheerMode:set('Off')   -- On is for one song
+		end
 
 		if state.DisplayMode.value then update_job_states()	end
 	end
@@ -289,7 +315,71 @@ end
 
 -- Set eventArgs.handled to true if we don't want automatic gear equipping to be done.
 function job_aftercast(spell, spellMap, eventArgs)
+	if spell.type == 'BardSong' and not spell.interrupted and brd_last_cheer == spell.english then
+		brd_cheer[spell.english] = os.time() + info.CheerDuration
+		brd_cheer_warned = nil
+	end
+	brd_last_cheer = nil
+end
 
+-------------------------------------------------------------------------------------------------------------------
+-- Miracle Cheer (Phase 4)
+-------------------------------------------------------------------------------------------------------------------
+brd_missing_warned = {}
+
+local function owned(name)
+	if not name then return false end
+	if item_available(name) then return true end
+	if not brd_missing_warned[name] then
+		brd_missing_warned[name] = true
+		add_to_chat(123, '[BRD] '..name..' not found in your inventory or wardrobes: using your normal instrument.')
+	end
+	return false
+end
+
+-- The instrument for a buff song, or nil to leave the song set's instrument alone.
+function brd_buff_instrument(spell)
+	brd_last_cheer = nil
+	if spell.english == 'Honor March' then
+		return owned(info.MarchInstrument) and info.MarchInstrument or nil
+	end
+	if state.ExtraSongsMode.value:contains('Dummy') or state.ExtraSongsMode.value:contains('FullLength') then
+		return nil   -- the extra-song sets handle these
+	end
+	if info.DummySongs:contains(spell.english) then
+		return owned(info.ExtraSongInstrument) and info.ExtraSongInstrument or nil
+	end
+	local cheer = state.CheerMode.value ~= 'Off' or (state.Pianissimode.value and state.Buff['Pianissimo'])
+	if cheer and owned(info.CheerInstrument) then
+		brd_last_cheer = spell.english
+		return info.CheerInstrument
+	end
+	return nil
+end
+
+-- One line a minute before Miracle Cheer songs wear off (they're cast together, so they end together).
+function brd_cheer_tick()
+	local soonest
+	for _, t in pairs(brd_cheer) do if not soonest or t < soonest then soonest = t end end
+	if not soonest then return end
+	local left = soonest - os.time()
+	if left <= 0 then
+		for name, t in pairs(brd_cheer) do if t <= os.time() then brd_cheer[name] = nil end end
+	elseif left <= 60 and not brd_cheer_warned then
+		brd_cheer_warned = true
+		add_to_chat(122, '[BRD] Miracle Cheer songs wear off in '..left..' s.')
+	end
+end
+
+function brd_cheer_report()
+	local names = {}
+	for name in pairs(brd_cheer) do names[#names + 1] = name end
+	table.sort(names, function(a, b) return brd_cheer[a] < brd_cheer[b] end)
+	if #names == 0 then add_to_chat(122, '[BRD] No Miracle Cheer songs running. CheerMode: '..state.CheerMode.value) return end
+	for _, name in ipairs(names) do
+		local left = brd_cheer[name] - os.time()
+		add_to_chat(122, ('[BRD] %s: %d:%02d left'):format(name, math.floor(left / 60), left % 60))
+	end
 end
 
 function job_buff_change(buff, gain)

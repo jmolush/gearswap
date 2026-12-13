@@ -7,7 +7,7 @@ function character_user_job_setup()
     state.MagicalDefenseMode:options('MDT', 'MDTReraise')
 	state.ResistDefenseMode:options('MEVA')
 	state.IdleMode:options('Normal', 'PDT','Refresh','Reraise')
-    state.ExtraMeleeMode = M{['description']='Extra Melee Mode','None'}
+    state.ExtraMeleeMode = M{['description']='Extra Melee Mode','None','SubtleBlow'}
 	state.Passive = M{['description'] = 'Passive Mode','None','Twilight'}
 	state.Weapons:options('Naegling','Chango','Loxotic','Cloudsplitter','Impulse','Trials','DualWeapons')
 
@@ -258,7 +258,15 @@ back={ name="Cichol's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','Accur
 	sets.engaged.Acc = {}
 
 --[[
-    sets.engaged.Charge = {}
+    -- GSX layers (Phase 4). Subtle Blow: Alt+F11 (Extra Melee Mode). CritAM: on while any Aftermath is up
+	-- (gs c toggle CritAM). DW: used by itself while you dual wield.
+	sets.SubtleBlow = {}
+	sets.CritAM = {}
+	sets.engaged.DW = {}
+	sets.engaged.DW.Acc = {}
+	sets.engaged.DW.DT = {}
+
+	sets.engaged.Charge = {}
 	sets.engaged.SomeAcc.Charge = {}
 	sets.engaged.Acc.Charge = {}
 	sets.engaged.FullAcc.Charge = {}
