@@ -42,7 +42,9 @@ In game: `//gs reload` after deploying.
 
 ## Status (2026-12-12)
 Done: port to Selindrile HEAD, Phases 0-2, F9 model, SCH crash fixes, COR/RNG ranged engine, item-name fixes.
-Live on the user's PC: deploy `deploy-20261212-170145` = commit `2a7b2dd`.
+Live on creationist (main PC): deploy `deploy-20261212-170145` = commit `2a7b2dd`.
+Live on alacrious (multibox/test machine): deploy `deploy-20261213-035756` = commit `5b90573` (same code as `13b72dd`).
+alacrious clone: `C:\Users\jmolu\OneDrive\Desktop\_CLAUDE\gearswap`; Windower: `C:\Program Files (x86)\Windower`.
 
 ## Next
 - **Phase 3, SCH (Eisenzahn first):** non-helix skillchain closer option, all chains mapped, cycled by a
