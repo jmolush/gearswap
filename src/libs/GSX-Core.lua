@@ -331,9 +331,11 @@ function core.seq.running() return core.seq.current ~= nil end
 core.on('zone', function() if core.seq.current then core.seq.stop('zoned') end end)
 
 ---------------------------------------------------------------------------------------------------
--- Equip trace: records which function equipped what, per action.
+-- Set resolver trail (gs c why): for each action, the set Sel picked (its path, from Sel's breadcrumbs),
+-- every GSX layer that went on or stayed off and why (core.because / core.use), and every other equip
+-- with the function that made it. The last few trails are kept: gs c why 2 shows the one before.
 ---------------------------------------------------------------------------------------------------
-core.trace = core.trace or {enabled = false, last = {}, current = {}, label = 'idle'}
+core.trace = core.trace or {enabled = false, current = {}, label = 'idle', history = {}, keep = 5}
 
 local function set_summary(set)
 	if type(set) ~= 'table' then return tostring(set) end
@@ -348,10 +350,72 @@ local function set_summary(set)
 	return table.concat(parts, ', ')
 end
 
+-- The set path Sel chose for the equip in progress, written the way you'd write it in a gear file.
+function core.trace.path()
+	local crumbs = mote_vars and mote_vars.set_breadcrumbs
+	if not crumbs or #crumbs == 0 then return nil end
+	local out
+	for _, name in ipairs(crumbs) do
+		name = tostring(name)
+		if not out then out = name
+		elseif name:find("[ ']") or name:find('^%d') then out = out..'["'..name..'"]'
+		else out = out..'.'..name end
+	end
+	return out
+end
+
+local function record(line)
+	table.insert(core.trace.current, line)
+	if core.trace.enabled then windower.add_to_chat(8, '[why '..core.trace.label..'] '..line) end
+end
+
 function core.trace.begin(label)
-	if #core.trace.current > 0 then core.trace.last = core.trace.current end
+	if #core.trace.current > 0 then
+		table.insert(core.trace.history, 1, {label = core.trace.label, lines = core.trace.current})
+		while #core.trace.history > core.trace.keep do table.remove(core.trace.history) end
+	end
 	core.trace.current = {}
 	core.trace.label = label
+	core.trace.path_seen = nil
+end
+
+-- A decision: a layer went on, stayed off, or a mode picked something. Shown by gs c why.
+function core.because(text)
+	if text then record('- '..text) end
+end
+
+-- Equip a layer and say why. Returns false (and equips nothing) for a missing or empty set.
+function core.use(set, reason)
+	if type(set) ~= 'table' or next(set) == nil then return false end
+	core.trace.reason = reason
+	local ok, err = pcall(equip, set)
+	core.trace.reason = nil
+	if not ok then error(err, 2) end
+	return true
+end
+
+-- Pick a set the way Sel's layered lookups do: walk the keys in order, stepping into each one the set
+-- defines and skipping the ones it doesn't, then take the variant (e.g. 'AM') if that level has it.
+-- core.pick(sets.buff['Double Shot'], {state.Weapons.value, state.RangedMode.value}, aftermath and 'AM')
+-- tries [weapon][mode], [weapon], [mode], then the base. Returns the set and its path ('Fail-Not.Acc.AM').
+function core.pick(base, keys, variant)
+	if type(base) ~= 'table' then return nil end
+	local cur, path = base, {}
+	for _, key in ipairs(keys or {}) do
+		local nxt = key ~= nil and rawget(cur, key)
+		if type(nxt) == 'table' then cur = nxt; path[#path + 1] = tostring(key) end
+	end
+	if variant then
+		local v = rawget(cur, variant)
+		if type(v) == 'table' then cur = v; path[#path + 1] = variant end
+	end
+	return cur, table.concat(path, '.')
+end
+
+-- Pick and equip with a reason: core.layer('Double Shot', sets.buff['Double Shot'], {...}, 'AM').
+function core.layer(name, base, keys, variant)
+	local set, path = core.pick(base, keys, variant)
+	return core.use(set, name..(path ~= '' and ' ['..path..']' or ''))
 end
 
 function core.trace.wrap_equip()
@@ -359,23 +423,32 @@ function core.trace.wrap_equip()
 	core.trace.wrapped = true
 	local raw_equip = equip
 	equip = function(...)
-		local info = debug.getinfo(2, 'nSl')
-		local where = (info and (info.name or '?')..':'..(info.currentline or 0)) or '?'
+		local tag = core.trace.reason
+		if not tag then
+			local path = core.trace.path()
+			if path and path ~= core.trace.path_seen then
+				tag = path
+				core.trace.path_seen = path
+			else
+				local info = debug.getinfo(2, 'nSl')
+				tag = (info and (info.name or '?')..':'..(info.currentline or 0)) or '?'
+			end
+		end
 		for i = 1, select('#', ...) do
-			local s = select(i, ...)
-			local line = where..'  '..set_summary(s)
-			table.insert(core.trace.current, line)
-			if core.trace.enabled then windower.add_to_chat(8, '[trace '..core.trace.label..'] '..line) end
+			record(tag..'  '..set_summary(select(i, ...)))
 		end
 		return raw_equip(...)
 	end
 end
 
-function core.trace.why()
-	local list = #core.trace.current > 0 and core.trace.current or core.trace.last
-	if #list == 0 then msg('nothing equipped yet') return end
-	msg('equip trail for '..core.trace.label..':')
-	for i, line in ipairs(list) do windower.add_to_chat(8, ('  %d. %s'):format(i, line)) end
+function core.trace.why(n)
+	n = tonumber(n) or 1
+	local trail
+	if n == 1 and #core.trace.current > 0 then trail = {label = core.trace.label, lines = core.trace.current}
+	else trail = core.trace.history[#core.trace.current > 0 and n - 1 or n] end
+	if not trail then msg(n == 1 and 'nothing equipped yet' or 'no trail '..n..' (gs c why 1-'..(#core.trace.history + 1)..')') return end
+	msg('why, '..trail.label..':')
+	for i, line in ipairs(trail.lines) do windower.add_to_chat(8, ('  %d. %s'):format(i, line)) end
 end
 
 ---------------------------------------------------------------------------------------------------
@@ -386,7 +459,7 @@ function core.command(name, fn, help)
 	core.commands[name] = {fn = fn, help = help}
 end
 
-core.command('why', function() core.trace.why() end, 'equip trail of your last action')
+core.command('why', function(args) core.trace.why(args[2]) end, 'set picked + layers on/off and why for your last action (why 2 = the one before)')
 core.command('trace', function()
 	core.trace.enabled = not core.trace.enabled
 	msg('trace '..(core.trace.enabled and 'on' or 'off'))
@@ -542,7 +615,16 @@ end
 function extra_user_post_precast(spell, spellMap, eventArgs) core.emit('post_precast', spell, spellMap, eventArgs) end
 function extra_user_post_midcast(spell, spellMap, eventArgs) core.emit('post_midcast', spell, spellMap, eventArgs) end
 function extra_user_buff_change(buff, gain, eventArgs) core.emit('buff', buff, gain) end
-function extra_user_status_change(new, old, eventArgs) core.emit('status', new, old) end
+function extra_user_status_change(new, old, eventArgs)
+	core.trace.begin(tostring(new):lower())
+	core.emit('status', new, old)
+end
+-- Sel's handle_update (gs c update) calls this before it re-equips: start a fresh trail, and clear Sel's
+-- breadcrumbs (Sel only clears them for actions and status changes, so updates kept appending to them).
+function extra_user_update(cmdParams)
+	if mote_vars and mote_vars.set_breadcrumbs then mote_vars.set_breadcrumbs:clear() end
+	core.trace.begin('update')
+end
 function extra_user_tick()
 	core.emit('tick')
 	return false

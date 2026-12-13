@@ -66,7 +66,10 @@ In game: `//gs reload` after deploying.
 
 ## Status (2026-12-13)
 Done: port to Selindrile HEAD, Phases 0-2, F9 model, SCH crash fixes, COR/RNG ranged engine, item-name fixes,
-GSX rename + multi-character tooling (alts load blank, contract, migrations, char.py, deploy.bat).
+GSX rename + multi-character tooling (alts load blank, contract, migrations, char.py, deploy.bat),
+Phase 3 SCH (`docs/sch-phase3.md`), ClaudeBridge 1.1 (registry, contract tests, AH loop), Phase 4 WAR/BRD
+(`docs/phase4.md`), Phase 5 Geomancer PDL + haste/DW tiers (`docs/phase5.md`), Phase 6 resolver trail +
+ranged lookup (`docs/phase6.md`). Not yet deployed anywhere: everything after `0405c72`.
 Live on creationist (main PC): deploy `deploy-20261212-170145` = commit `2a7b2dd` (has the COR display error fixed in `933c427`; redeploy needed).
 Live on alacrious (multibox/test machine): deploy `deploy-20261213-193949` = commit `5c7bc44` (everything above:
 core split, GSX rename, alt support, ClaudeBridge 1.0.1; old `Eis-Core.lua` removed). ClaudeBridge needs
@@ -78,21 +81,18 @@ on alacrious at `0405c72`, live = repo) and refuse to overwrite live edits; carr
 alacrious clone: `C:\Users\jmolu\OneDrive\Desktop\_CLAUDE\gearswap`; Windower: `C:\Program Files (x86)\Windower`.
 
 ## Next
-- **Phase 3, SCH (Eisenzahn first):** non-helix skillchain closer option, all chains mapped, cycled by a
-  shortcut (Ctrl+Alt+H); all 8 Sortie bosses + Aminon (counter element from its last TP move). No burst option
-  (user manages helix bursts; Silmaril bursts). Keep party call-outs. Stop quietly on failure.
-  SCH Sortie UI panel comes last, designed after everything else.
-- **Phase 4:** WAR modes (Normal / DT / Subtle Blow / Dual Wield / Crit Aftermath), BRD Miracle Cheer
-  (gear only; Domitius: Blurred Harp +1, no Marsyas/Daurdabla; Eisenzahn: Marsyas, no Daurdabla), dummy songs.
-- **Phase 5:** PDL Geomancer detection (Indi on players first, luopan second), haste/DW tiers (no GearInfo installed).
-- **ClaudeBridge v1 (built):** allowlisted in-game command bridge on alacrious via a file mailbox. Addon
-  `addons/ClaudeBridge/` (install to `Windower/addons/ClaudeBridge/`), Claude's side `tools/ingame.py` (run on alacrious:
-  `python3 tools/ingame.py status|send <who> "<cmd>"`), tests `luajit tools/bridge/test_bridge.lua`. Spec: `docs/claude-bridge.md`. Addon/plugin inventory and considerations: `docs/windower-addons.md`.
-- **ClaudeBridge next (designed, waiting for the user's go):** command registry (exact syntax per extension,
-  checked by the bridge), contract tests that run each addon's real code, and an in-game AH order loop via Bidder
-  (`//cb ah on`; stop on the first unsuccessful bid at the target price, gil short, inventory full, zone change,
-  `//cb stop`). Always ask when a request is ambiguous. Extensions first: Bidder, craft, Dimmer (Dimensional Ring
-  teleports), findAll, pointwatch (EP/hr), checkparam (character stats). Beastmen's Seal is Exclusive (not on AH).
+- **Deploy** Phases 3-6 + ClaudeBridge 1.1 to alacrious when the user says so (pull the clone first; dry run;
+  `//gs reload` and `//lua reload ClaudeBridge` after). Then test SCH Phase 3 in Sortie on Eisenzahn.
+- **Gear files to pure data (Phase 6, waiting for the user's go):** move the key binds (645 lines, identical on
+  all three characters for every job) into the job files as migration `m003_binds_to_jobs.py`; gear files keep
+  sets, macro book and lockstyle. Rewrites every gear file, so ask first and carry live edits in before.
+- **SCH Sortie UI panel:** basic panel built (`gs c toggle SCPanel`); final design after testing.
+- **Phase 4 leftovers:** BRD Cheer duration from packet 0x063, per-song HUD timers.
+- **ClaudeBridge (built, 1.1):** allowlisted in-game command bridge on alacrious via a file mailbox, command registry
+  (`addons/ClaudeBridge/registry.json`), contract tests that run each addon's real code (`tools/bridge/test_contracts.sh`),
+  AH order loop via Bidder (`//cb ah on`, `python3 tools/ingame.py ah ... --confirm`). Spec: `docs/claude-bridge.md`.
+  Addon/plugin inventory: `docs/windower-addons.md`. Always ask when a request is ambiguous. Beastmen's Seal is
+  Exclusive (not on AH).
 - **Phase 7 (parked):** procedurally generated gear sets.
 
 ## Open questions for the user

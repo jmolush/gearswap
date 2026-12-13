@@ -140,20 +140,12 @@ end
 function job_post_midcast(spell, spellMap, eventArgs)
 	if spell.action_type == 'Ranged Attack' then
 		-- PDL and aftermath first, then Triple Shot / True Shot / Barrage on top.
-		if core and core.ranged then core.ranged.layer(spell) end
-		if state.Buff['Triple Shot'] and sets.buff['Triple Shot'] then
-			if sets.buff['Triple Shot'][state.RangedMode.value] then
-				equip(sets.buff['Triple Shot'][state.RangedMode.value])
-			else
-				equip(sets.buff['Triple Shot'])
-			end
-		end
+		core.ranged.layer(spell)
+		if state.Buff['Triple Shot'] then core.layer('Triple Shot', sets.buff['Triple Shot'], {state.RangedMode.value}) end
 		if state.TrueShotMode.value and sets.TrueShot and next(sets.TrueShot) and check_sweetspot(spell) then
-			equip(sets.TrueShot)
+			core.use(sets.TrueShot, 'True Shot (sweet spot)')
 		end
-		if state.Buff.Barrage and sets.buff.Barrage then
-			equip(sets.buff.Barrage)
-		end
+		if state.Buff.Barrage then core.use(sets.buff.Barrage, 'Barrage') end
 	end
 end
 

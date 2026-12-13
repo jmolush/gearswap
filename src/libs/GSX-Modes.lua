@@ -144,27 +144,40 @@ local function dt_layer()
 	end
 end
 
+-- Why PDL is off in Auto, for gs c why: what it saw against what it needs (2 of the 3).
+function core.pdl.auto_off_reason()
+	local _, _, songs, rolls = core.pdl.qualifies()
+	return ('PDL Auto: off (songs %d/%d, rolls %d/%d, Geomancer %s; needs 2 of 3)'):format(
+		songs, core.pdl.songs, rolls, core.pdl.rolls, core.pdl.geo_support() and 'yes' or 'no')
+end
+
+local function pdl_label() return 'PDL on ('..(core.pdl.reason or '?')..')' end
+
 function core.pdl.melee(meleeSet)
-	if not core.pdl.active then return meleeSet end
+	if not core.pdl.active then
+		if state.PDLMode and state.PDLMode.value == 'Auto' then core.because(core.pdl.auto_off_reason()) end
+		return meleeSet
+	end
 	local off = state.OffenseMode and state.OffenseMode.value
-	local pdl = variant(variant(sets.engaged, off), 'PDL') or variant(sets.engaged, 'PDL')
-	if not pdl then return meleeSet end
+	local own = variant(variant(sets.engaged, off), 'PDL')
+	local pdl = own or variant(sets.engaged, 'PDL')
+	if not pdl then core.because(pdl_label()..': no sets.engaged.PDL, nothing layered') return meleeSet end
 	local out = set_combine(meleeSet, pdl)
 	local dt = dt_layer()
 	if dt then out = set_combine(out, dt) end
+	core.because(pdl_label()..': sets.engaged.'..(own and off..'.' or '')..'PDL'..(dt and ', then your DT slots on top' or ''))
 	return out
 end
 
 function core.pdl.weaponskill(spell)
 	if not core.pdl.active or not sets.precast or not sets.precast.WS then return end
-	local pdl = variant(sets.precast.WS[spell.english], 'PDL') or variant(sets.precast.WS, 'PDL')
-	if pdl then equip(pdl) end
+	local own = variant(sets.precast.WS[spell.english], 'PDL')
+	core.use(own or variant(sets.precast.WS, 'PDL'), pdl_label()..(own and ' '..spell.english or ''))
 end
 
 function core.pdl.ranged()
 	if not core.pdl.active or not sets.midcast or not sets.midcast.RA then return end
-	local pdl = variant(sets.midcast.RA, 'PDL')
-	if pdl then equip(pdl) end
+	core.use(variant(sets.midcast.RA, 'PDL'), pdl_label())
 end
 
 function core.pdl.status()
@@ -197,7 +210,7 @@ function core.primary.enfeeble_acc(spell, spellMap)
 		for _, key in ipairs({spell.english, spellMap, spell.skill}) do
 			local base = key and mid[key]
 			local acc = type(base) == 'table' and non_empty(base[variant_name])
-			if acc then equip(acc) return acc end
+			if acc then core.use(acc, 'F9 Acc: enfeebling .'..variant_name..' ('..tostring(key)..')') return acc end
 		end
 	end
 end
@@ -238,12 +251,19 @@ core.filter('melee_set', core.pdl.melee)
 core.dw = {last = nil}
 function core.dw.melee(meleeSet)
 	if not (core.haste and state.CombatForm and state.CombatForm.value == 'DW') then return meleeSet end
-	if state.DefenseMode and state.DefenseMode.value ~= 'None' then return meleeSet end
-	if state.PrimaryMode and state.PrimaryMode.value == 'DT' then return meleeSet end
-	if core.pdl.active then return meleeSet end
-	local tier = core.haste.tier()
+	local skip = (state.DefenseMode and state.DefenseMode.value ~= 'None' and 'defense mode')
+		or (state.PrimaryMode and state.PrimaryMode.value == 'DT' and 'F9 DT')
+		or (core.pdl.active and 'PDL')
+	if skip then core.because('Dual Wield tier: skipped ('..skip..')') return meleeSet end
+	local tier, need = core.haste.tier()
+	local why = ('magic haste %d/1024, gear must give %d%% DW'):format(core.haste.magic(), need)
 	local layer = sets.engaged and sets.engaged.DW and rawget(sets.engaged.DW, tier)
-	if layer then meleeSet = set_combine(meleeSet, layer) end
+	if layer then
+		meleeSet = set_combine(meleeSet, layer)
+		core.because('Dual Wield tier '..tier..' ('..why..')')
+	else
+		core.because('Dual Wield tier '..tier..' ('..why..'): no sets.engaged.DW.'..tier..', nothing layered')
+	end
 	return meleeSet
 end
 core.filter('melee_set', core.dw.melee)

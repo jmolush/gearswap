@@ -423,6 +423,7 @@ function handle_update(cmdParams)
 	end
 
 	if not eventArgs.handled and not midaction() and not (pet_midaction() or ((petWillAct + 2) > os.clock())) then
+		if extra_user_update then extra_user_update(cmdParams) end
 		if check_internal_weapons then
 			equip_weaponset()
 		end

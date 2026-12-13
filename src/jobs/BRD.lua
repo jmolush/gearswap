@@ -274,10 +274,9 @@ function job_post_midcast(spell, spellMap, eventArgs)
 
 			local instrument = brd_buff_instrument(spell)
 			if instrument then
-				if instrument == info.CheerInstrument and sets.midcast.SongEffect and sets.midcast.SongEffect.Cheer then
-					equip(sets.midcast.SongEffect.Cheer)
-				end
-				equip({range = instrument})
+				local cheer = instrument == info.CheerInstrument
+				if cheer and sets.midcast.SongEffect then core.use(sets.midcast.SongEffect.Cheer, 'Miracle Cheer: potency set') end
+				core.use({range = instrument}, cheer and 'Miracle Cheer (CheerMode '..state.CheerMode.value..')' or 'song instrument: '..instrument)
 			elseif state.ExtraSongsMode.value:contains('FullLength') then
 				equip(sets.midcast.Daurdabla)
 			end

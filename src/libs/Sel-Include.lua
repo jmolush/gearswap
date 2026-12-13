@@ -1753,6 +1753,7 @@ function get_melee_set(petStatus)
 	
 	if state.ExtraMeleeMode and state.ExtraMeleeMode.value ~= 'None' then
 		meleeSet = set_combine(meleeSet, sets[state.ExtraMeleeMode.value])
+		if core and core.because then core.because('Extra melee mode: sets.'..state.ExtraMeleeMode.value) end
 	end
 	
 	meleeSet = apply_passive(meleeSet)

@@ -27,7 +27,20 @@ return function(sim)
     sets.engaged.DW.DW11 = {waist = 'Reiki Yotai'}
     state.CombatForm:set('DW')
     player.status = 'Engaged'
+    core.trace.begin('engaged')
     sim.check(get_melee_set().waist == 'Reiki Yotai', 'sets.engaged.DW.DW11 layered')
+    local said = false
+    for _, line in ipairs(core.trace.current) do
+        if line:find('Dual Wield tier DW11 (magic haste 448/1024, gear must give 11% DW)', 1, true) then said = true end
+    end
+    sim.check(said, 'gs c why: the Dual Wield tier and its reason')
+    state.PDLMode:set('Auto')
+    core.trace.begin('engaged')
+    get_melee_set()
+    said = false
+    for _, line in ipairs(core.trace.current) do if line:find('PDL Auto: off (songs', 1, true) then said = true end end
+    sim.check(said, 'gs c why: why PDL Auto is off')
+    state.PDLMode:set('Off')
     state.CombatForm:reset()
     sim.check(get_melee_set().waist ~= 'Reiki Yotai', 'not layered when not dual wielding')
 

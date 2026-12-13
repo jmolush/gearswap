@@ -156,6 +156,7 @@ function job_customize_melee_set(meleeSet)
 
 	if state.CritAM.value and sets.CritAM and war_aftermath() then
 		meleeSet = set_combine(meleeSet, sets.CritAM)
+		core.because('Crit Aftermath: sets.CritAM (Aftermath up)')
 	end
 	
 	return meleeSet

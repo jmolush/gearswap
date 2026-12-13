@@ -231,63 +231,19 @@ end
 -- Set eventArgs.handled to true if we don't want any automatic gear equipping to be done.
 function job_post_midcast(spell, spellMap, eventArgs)
 	if spell.action_type == 'Ranged Attack' then
-		-- PDL and aftermath first, then Double Shot / True Shot / Velocity Shot / Barrage on top.
-		if core and core.ranged then core.ranged.layer(spell) end
-		if state.Buff['Camouflage'] and sets.buff.Camouflage then
-			if sets.buff['Camouflage'][state.RangedMode.value] then
-				equip(sets.buff['Camouflage'][state.RangedMode.value])
-			else
-				equip(sets.buff['Camouflage'])
-			end
-		end
-		if state.Buff['Double Shot'] and sets.buff['Double Shot'] then
-			if (core and core.ranged and core.ranged.aftermath()) then
-				if sets.buff['Double Shot'][state.Weapons.value] then
-					if sets.buff['Double Shot'][state.Weapons.value][state.RangedMode.value] then
-						if sets.buff['Double Shot'][state.Weapons.value][state.RangedMode.value].AM then
-							equip(sets.buff['Double Shot'][state.Weapons.value][state.RangedMode.value].AM)
-						else
-							equip(sets.buff['Double Shot'][state.Weapons.value][state.RangedMode.value])
-						end
-					elseif sets.buff['Double Shot'][state.Weapons.value].AM then
-						equip(sets.buff['Double Shot'][state.Weapons.value].AM)
-					else
-						equip(sets.buff['Double Shot'][state.Weapons.value])
-					end
-				elseif sets.buff['Double Shot'][state.RangedMode.value] then
-					if sets.buff['Double Shot'][state.RangedMode.value].AM then
-						equip(sets.buff['Double Shot'][state.RangedMode.value].AM)
-					else
-						equip(sets.buff['Double Shot'][state.RangedMode.value])
-					end
-				elseif sets.buff['Double Shot'].AM then
-					equip(sets.buff['Double Shot'].AM)
-				else
-					equip(sets.buff['Double Shot'])
-				end
-			else
-				if sets.buff['Double Shot'][state.Weapons.value] then
-					if sets.buff['Double Shot'][state.Weapons.value][state.RangedMode.value] then
-						equip(sets.buff['Double Shot'][state.Weapons.value][state.RangedMode.value])
-					else
-						equip(sets.buff['Double Shot'][state.Weapons.value])
-					end
-				elseif sets.buff['Double Shot'][state.RangedMode.value] then
-					equip(sets.buff['Double Shot'][state.RangedMode.value])
-				else
-					equip(sets.buff['Double Shot'])
-				end
-			end
+		-- PDL and aftermath first, then Camouflage / Double Shot / True Shot / Velocity Shot / Barrage on top.
+		-- core.layer picks [weapon][ranged mode], [weapon], [ranged mode] or the base (.AM during aftermath).
+		core.ranged.layer(spell)
+		if state.Buff['Camouflage'] then core.layer('Camouflage', sets.buff.Camouflage, {state.RangedMode.value}) end
+		if state.Buff['Double Shot'] then
+			core.layer('Double Shot', sets.buff['Double Shot'], {state.Weapons.value, state.RangedMode.value},
+				core.ranged.aftermath() and 'AM')
 		end
 		if state.TrueShotMode.value and sets.TrueShot and next(sets.TrueShot) and check_sweetspot(spell) then
-			equip(sets.TrueShot)
+			core.use(sets.TrueShot, 'True Shot (sweet spot)')
 		end
-		if state.Buff['Velocity Shot'] and sets.buff['Velocity Shot'] then
-			equip(sets.buff['Velocity Shot'])
-		end
-		if state.Buff.Barrage and sets.buff.Barrage then
-			equip(sets.buff.Barrage)
-		end
+		if state.Buff['Velocity Shot'] then core.use(sets.buff['Velocity Shot'], 'Velocity Shot') end
+		if state.Buff.Barrage then core.use(sets.buff.Barrage, 'Barrage') end
 	end
 end
 

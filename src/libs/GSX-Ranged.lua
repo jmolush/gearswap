@@ -72,7 +72,10 @@ end
 function core.ranged.layer(spell)
 	if core.pdl.active then core.pdl.ranged() end
 	local am = core.ranged.aftermath_set()
-	if am then equip(am) end
+	if am then
+		local level, g = core.ranged.aftermath()
+		core.use(am, 'Aftermath'..(level > 0 and ' Lv'..level or '')..' ('..g..')')
+	end
 end
 
 -- Remember which gun earned the aftermath; forget it when the aftermath ends.
