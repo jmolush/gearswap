@@ -5,11 +5,14 @@ A full fork of Selindrile's GearSwap framework (Windower 4, FFXI) for three char
 but less geared), **Domitius** (BRD and basic jobs). Upstream compatibility is not a goal.
 
 ## Layout
-- `src/libs/` → `Windower/addons/GearSwap/libs/` (Sel-* framework, plus `Eis-Core.lua`, our core)
+- `src/libs/` → `Windower/addons/GearSwap/libs/` (Sel-* framework, plus our core: `Eis-Core.lua` runtime,
+  `Eis-Modes.lua` and `Eis-Ranged.lua` feature modules it includes)
+- `addons/<Name>/` → `Windower/addons/<Name>/` (ClaudeBridge), deployed by the same script
 - `src/jobs/` → `GearSwap/data/` (job logic: `SCH.lua`, `COR.lua`, ...)
 - `src/chars/<Char>/` → `GearSwap/data/<Char>/` (gear files `<Char>_<Job>_Gear.lua`, globals, items)
 - `src/chars/User/User-Globals.lua` loads `Eis-Core.lua`
-- `archive/` old exports, never deployed. `docs/` write-ups. `tests/` simulator scenarios.
+- `archive/` old exports, never deployed. `docs/` write-ups. `tests/` simulator scenarios,
+  `tests/snapshots/` committed gear/bind/mode snapshots of all 66 character × job files.
 
 ## Rules
 - **Silmaril owns combat and movement automation** (singing, rolling, bursting, following, pathing). Don't rebuild
@@ -23,8 +26,11 @@ but less geared), **Domitius** (BRD and basic jobs). Upstream compatibility is n
 - SCH chains never send two chat inputs in the same frame (`sc_step` spacing).
 - **Never deploy to the live Windower folder without the user saying so.** Treat the user's PC as view-only unless asked.
 - The simulator's string.format is Windower-strict (nil in %s errors). Keep it that way.
-- Before every commit: `tools/sim/test.sh` (all pass), `luajit tools/bridge/test_bridge.lua` (bridge changes), `tools/sim/run_all.sh src <dir>` (0 errors),
-  `tools/sim/compare.py <old> <new>` (only intended changes), `tools/sim/check_items.py <dir> <res>` (0 problems).
+- Sel's `extra_user_*` hooks and `user_self_command` are defined only in `Eis-Core.lua`; features register on
+  the bus (`core.on`, `core.filter`, `core.command`, `core.settings.track`). Lint enforces it.
+- Before every commit: `tools/check.sh` must print ALL CHECKS PASSED (lint, scenario tests, bridge tests,
+  deploy tests, all 66 files load, snapshots, item names). Intended gear/bind/mode changes: `tools/check.sh --update`
+  and review the snapshot diff.
 
 ## Setup on a new machine
 ```
@@ -36,11 +42,12 @@ Deploy (Windows, from the repo): `python tools/deploy.py <path to Windower/addon
 then `--apply` (backs up replaced files to `.deploy-backups/`, tags `deploy-<time>`), `--restore <zip>` to undo.
 In game: `//gs reload` after deploying.
 
-## Core features (Eis-Core.lua)
-- Event bus, settings saved per character/job, sequencer, `gs c why` / `gs c trace`.
-- PrimaryMode (F9), enfeebling Acc overrides, PDL toggle (Ctrl+Alt+F9: Off/On/Auto; Auto = 2 of 4+ songs,
+## Core features
+- Eis-Core: event bus + filters, timers, settings saved per character/job, sequencer, `gs c why` / `gs c trace`,
+  command registry (`gs c core` lists commands). Review and layer status: `docs/review-2026-12-13.md`.
+- Eis-Modes: PrimaryMode (F9), enfeebling Acc overrides, PDL toggle (Ctrl+Alt+F9: Off/On/Auto; Auto = 2 of 4+ songs,
   2+ rolls, Geomancer support, GEO detection not built yet).
-- Ranged engine (COR/RNG): `sets.midcast.RA.Aftermath[gun].Lv1-3`, shot tracking (`gs c shots`),
+- Eis-Ranged: ranged engine (COR/RNG): `sets.midcast.RA.Aftermath[gun].Lv1-3`, shot tracking (`gs c shots`),
   layer order base → PDL → aftermath → Triple/Double Shot, True Shot, Barrage. See `docs/cor-ranged.md`.
 - Ammo restock (COR/RNG): AmmoMode on Ctrl+F7 (COR: Auto/Chrono/Living/Both/Off; RNG: Auto/Off). Auto = gear.RAbullet
   + gear.MAbullet on Death Penalty/Armageddon, or `ammo_plan[<weapon set>]` in the gear file. RNG Auto = what the
@@ -51,8 +58,8 @@ In game: `//gs reload` after deploying.
 ## Status (2026-12-13)
 Done: port to Selindrile HEAD, Phases 0-2, F9 model, SCH crash fixes, COR/RNG ranged engine, item-name fixes.
 Live on creationist (main PC): deploy `deploy-20261212-170145` = commit `2a7b2dd` (has the COR display error fixed in `933c427`; redeploy needed).
-Live on alacrious (multibox/test machine): deploy `deploy-20261213-183144` = commit `15c5d89` (everything,
-ammo modes included). ClaudeBridge v1 installed in `Windower/addons/ClaudeBridge`.
+Live on alacrious (multibox/test machine): deploy `deploy-20261213-183144` = commit `15c5d89` (ammo modes
+included). The core split `a9679fe` and ClaudeBridge 1.0.1 are not deployed yet. ClaudeBridge v1 installed in `Windower/addons/ClaudeBridge`.
 User is reloading all characters on alacrious before more building (2026-12-13).
 alacrious clone: `C:\Users\jmolu\OneDrive\Desktop\_CLAUDE\gearswap`; Windower: `C:\Program Files (x86)\Windower`.
 
