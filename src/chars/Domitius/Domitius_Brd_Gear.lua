@@ -456,7 +456,7 @@ sets.engaged.DT = {ammo={ name="Coiste Bodhar", augments={'Path: A',}},
 		back=gear.melee_jse_back,waist="Olseni Belt",legs="Aya. Cosciales +2",feet="Aya. Gambieras +2"}
 	
 sets.engaged.DW = {         
-    range={ name="Linos", augments={'Accuracy+15','"Store TP"+3','Quadruple Attack +2',}},
+    range={ name="Linos", augments={'Accuracy+12','"Store TP"+4','Quadruple Attack +3',}},
 
 head="Aya. Zucchetto +2",
     body="Ashera Harness",

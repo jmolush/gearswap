@@ -539,7 +539,7 @@ sets.midcast.Absorb = {head="Chass. Tricorne +3",
 right_ear={ name="Chas. Earring +2", augments={'System: 1 ID: 1676 Val: 0','Accuracy+16','Mag. Acc.+16','Crit.hit rate+6','STR+7 AGI+7',}},    
 left_ring="Murky ring",
     right_ring="Chirich Ring +1",
-    back={ name="Camulus's Mantle", augments={'DEX+20','Accuracy+20 Attack+20','"Dbl.Atk."+10','Damage taken-5%',}},}
+    back="Null shawl"}
 		
     sets.idle.PDT = {ammo=gear.RAbullet,
     head="Malignance Chapeau",
