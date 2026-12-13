@@ -71,17 +71,19 @@ Phase 3 SCH (`docs/sch-phase3.md`), ClaudeBridge 1.1 (registry, contract tests, 
 (`docs/phase4.md`), Phase 5 Geomancer PDL + haste/DW tiers (`docs/phase5.md`), Phase 6 resolver trail +
 ranged lookup (`docs/phase6.md`).
 Live on creationist (main PC): deploy `deploy-20261212-170145` = commit `2a7b2dd` (has the COR display error fixed in `933c427`; redeploy needed).
-Live on alacrious (multibox/test machine): deploy `deploy-20261213-233119` = commit `b3543b5` (everything above,
-Phases 3-6 and ClaudeBridge 1.1.0 included). In game after it: `//gs reload` on each character and
+Live on alacrious (multibox/test machine): deploy `deploy-20261213-234924` = commit `03e8902` (everything above,
+Phases 3-6, ClaudeBridge 1.1.0, the /warp use-item fix and the gs c why path fix). In game after it: `//gs reload` on each character and
 `//lua reload ClaudeBridge`. The user edits gear files in the live folder too (2026-12-13: Domitius
 BRD idle neck/back, carried into the repo after a deploy overwrote it; then Eisenzahn COR idle back and Domitius BRD
 Linos augments, carried in as `0405c72`). Deploys fingerprint what they put live (`gsx-deployed.json`, on alacrious at
-`b3543b5`, live = repo) and refuse to overwrite live edits; carry such edits into the repo first
+`03e8902`, live = repo) and refuse to overwrite live edits; carry such edits into the repo first
 (stage the live file, copy it over the repo file, check --update, commit).
 alacrious clone: `C:\Users\jmolu\OneDrive\Desktop\_CLAUDE\gearswap`; Windower: `C:\Program Files (x86)\Windower`.
 
 ## Next
-- **Test** SCH Phase 3 in Sortie on Eisenzahn (deployed 2026-12-13 as `b3543b5`).
+- **Test** SCH Phase 3 in Sortie on Eisenzahn (deployed 2026-12-13).
+- **/warp on Domitius (WAR):** Sel's Warp Ring fallback errored every tick at Sel-Utility.lua:1731 (ring's timer
+  unreadable; the ring is in the wardrobe). Fixed to print one line with the reason and stop; next `/warp` shows which.
 - **Gear files to pure data (Phase 6, waiting for the user's go):** move the key binds (645 lines, identical on
   all three characters for every job) into the job files as migration `m003_binds_to_jobs.py`; gear files keep
   sets, macro book and lockstyle. Rewrites every gear file, so ask first and carry live edits in before.
