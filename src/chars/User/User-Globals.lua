@@ -1,5 +1,5 @@
---Eis-Core: event bus, saved modes, sequencer, equip trace, PrimaryMode, PDL (see libs/Eis-Core.lua)
-include('Eis-Core.lua')
+--GSX-Core: event bus, saved modes, sequencer, equip trace, PrimaryMode, PDL (see libs/GSX-Core.lua)
+include('GSX-Core.lua')
 
 --Place for your settings and custom functions that are meant to affect all of your jobs and characters.
 latency = .25

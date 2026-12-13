@@ -1,5 +1,5 @@
 --[[
-Eis-Modes: feature module on the Eis-Core bus (included by Eis-Core.lua).
+GSX-Modes: feature module on the GSX-Core bus (included by GSX-Core.lua).
 
   core.primary   F9 cycles Normal / DT / Acc (PrimaryMode), mapped onto Sel's OffenseMode / HybridMode /
                  DefenseMode. PLD and RUN keep F9 on OffenseMode. Acc also equips enfeebling .Acc overrides.
@@ -200,6 +200,10 @@ end
 -- Wiring
 ---------------------------------------------------------------------------------------------------
 core.settings.track('PrimaryMode', 'PDLMode')
+
+-- Gear-file inputs (gs c contract)
+core.gear_input{path = 'sets.engaged.PDL', use = 'melee PDL layer (Ctrl+Alt+F9)', missing = 'no melee PDL layer'}
+core.gear_input{path = 'sets.precast.WS.PDL', use = 'weaponskill PDL layer', missing = 'no WS PDL layer'}
 
 core.on('setup', function()
 	core.primary.setup()

@@ -68,6 +68,7 @@ function job_setup()
 	state.Buff['Sneak Attack'] = buffactive['Sneak Attack'] or false
 	state.Buff['Trick Attack'] = buffactive['Trick Attack'] or false
 	state.Buff['Feint'] = buffactive['Feint'] or false
+	state.AmbushMode = M(false, 'Ambush Mode')   -- gear files bind it (Win+F10); defined here so a blank character loads
 
 	autows = "Rudra's Storm"
 	rangedautows = "Last Stand"

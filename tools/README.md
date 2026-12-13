@@ -23,13 +23,25 @@ tools/sim/run_all.sh src /tmp/reports                          # all characters 
 - `run_all.sh`: every character x job.
 - `set_refs.py`: literal `sets.*` paths read by library/job code (what the logic expects).
 - `undefined_calls.py`: calls in character files to functions the libraries don't define.
-- `test.sh`: runs every scenario in `tests/` (first line of each names its character and job).
+- `test.sh`: runs every scenario in `tests/` (first line of each names its character and job; `ALL` runs it on all 22 jobs).
+- `lint.py`: structure rules (hooks only in GSX-Core, timers through core.schedule, no character names in shared code).
+- `check_contract.py`: every geared character provides the gear-file inputs the modules require (`core.gear_input`).
 - `compare.py`: diff two `run_all.sh` report folders (errors, sets and items, modes, keybinds).
 
 ## deploy.py
 
 `python3 tools/deploy.py <GearSwap folder>` is a dry run. `--apply` copies, after zipping every file it replaces into
-`.deploy-backups/`, and tags the repo `deploy-<time>`. `--restore <zip>` puts a backup back. It never deletes files.
+`.deploy-backups/`, tags the repo `deploy-<time>` and logs the deploy in `.deploy-backups/deploy-log.txt`.
+`--prune` (with `--apply`) also backs up and removes retired files (`RETIRED` in the script: the old `Eis-*` names).
+`--restore <zip>` puts a backup back. Works without git (no commit check, no tag). `deploy.bat` in the repo root wraps it.
+
+## char.py, migrate.py
+
+- `char.py list | new <Name> --from <Char> [--jobs ..] | rename <Old> <New> | alt <Name>`: characters in `src/chars`
+  and the alts in `characters.txt`. Wrapped by `newchar.bat`, `renamechar.bat`, `altchar.bat`.
+- `migrate.py [--apply | --check]`: runs `migrations/mNNN_*.py` over every character's files. See the root README.
+- `win/findpy.bat`: finds Python for the .bat files, or says how to install it.
+- Tests: `test_deploy.py`, `test_tools.py` (throwaway copies, never the real folders). All run by `check.sh`.
 
 ## port/
 

@@ -66,7 +66,7 @@ function job_setup()
 	state.RollMode = M{['description'] = 'RollMode','None','Recast','Weak','RecastLock','WeakLock'}
 	-- Whether to automatically generate bullets.
 	state.AutoAmmoMode = M(true,'Auto Ammo Mode')
-	-- What to keep stocked (Ctrl+F7): see core.ammo in Eis-Core. Auto follows the weapon set.
+	-- What to keep stocked (Ctrl+F7): see core.ammo in GSX-Core. Auto follows the weapon set.
 	if core and core.ranged then core.ranged.owned = true end   -- this job applies the ranged layers itself
 	state.AmmoMode = M{['description'] = 'Ammo Mode', 'Auto','Chrono','Living','Both','Off'}
 	send_command('bind ^f7 gs c cycle AmmoMode')
@@ -186,7 +186,7 @@ end
 -- User code that supplements standard library decisions.
 -------------------------------------------------------------------------------------------------------------------
 
--- Aftermath is handled by the ranged engine in Eis-Core (sets.midcast.RA.Aftermath[gun].LvN).
+-- Aftermath is handled by the ranged engine in GSX-Core (sets.midcast.RA.Aftermath[gun].LvN).
 function job_buff_change(buff, gain)
 end
 

@@ -10,8 +10,11 @@ source .sim-env/env.sh
 fail=0
 step() { echo; echo "== $1"; }
 
-step "structure lint"
+step "structure lint (hooks, timers, no character names in shared code)"
 python3 tools/sim/lint.py || fail=1
+
+step "migrations (every character file is up to date)"
+python3 tools/migrate.py --check || fail=1
 
 step "scenario tests"
 bash tools/sim/test.sh | tail -1 | tee /tmp/check_tests.txt
@@ -24,6 +27,10 @@ grep -q ", 0 failed" /tmp/check_bridge.txt || fail=1
 step "deploy script"
 python3 tools/test_deploy.py | tail -1 | tee /tmp/check_deploy.txt
 grep -q ", 0 failed" /tmp/check_deploy.txt || fail=1
+
+step "character and migration tools"
+python3 tools/test_tools.py | tail -1 | tee /tmp/check_tools.txt
+grep -q ", 0 failed" /tmp/check_tools.txt || fail=1
 
 step "load every character x job"
 REP=$(mktemp -d)
@@ -49,6 +56,9 @@ if [ "${1:-}" = "--update" ]; then
 else
   python3 tools/sim/snapshot.py check "$REP" tests/snapshots || fail=1
 fi
+
+step "gear-file contract"
+python3 tools/sim/check_contract.py "$REP" || fail=1
 
 step "item names"
 python3 tools/sim/check_items.py "$REP" .sim-env/winroot/res | tail -1 | tee /tmp/check_items.txt

@@ -340,10 +340,18 @@ function init_include()
 	optional_include(player.name..'-Items.lua')
 	optional_include(player.name..'_Crafting.lua')
 	optional_include('User-'..player.main_job..'.lua')
-	local loaded, errormessage = pcall(include,player.name..'_'..player.main_job..'_gear.lua') -- Required Gear file.
-	if not loaded then
-		print(errormessage)
-		windower.add_to_chat(errormessage)
+	-- Gear file. A character with no gear file for this job (an alt) is not an error: GSX-Core loads it
+	-- with empty sets (core.blank). A gear file that exists but fails to load still prints its error.
+	local gear_file = player.name..'_'..player.main_job..'_gear.lua'
+	if gearswap.pathsearch({gear_file}) then
+		local loaded, errormessage = pcall(include,gear_file)
+		if not loaded then
+			print(errormessage)
+			windower.add_to_chat(errormessage)
+			gsx_gear_status = 'failed'
+		end
+	else
+		gsx_gear_status = 'missing'
 	end
 
 	-- New Display functions, needs to come after globals for user settings.

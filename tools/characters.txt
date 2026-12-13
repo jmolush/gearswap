@@ -1,0 +1,7 @@
+# Characters on the account.
+#   Geared characters are the folders in src/chars (Eisenzahn, Regelinda, Domitius); they are not listed here.
+#   Alts have no gear files. GearSwap loads them on every job with empty sets (GSX-Core core.blank).
+# Used by the lint (shared code must never name a character) and by tools/char.py.
+alt Alacrious
+alt Guinanlore
+alt Santaria

@@ -10,3 +10,5 @@ desktop.ini
 .sync/
 .deploy-backups/
 .sim-env/
+deploy-target.txt
+__pycache__/

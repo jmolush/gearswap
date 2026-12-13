@@ -1,5 +1,5 @@
 --[[
-Eis-Core: the core runtime that sits beside Selindrile's libraries.
+GSX-Core (GearSwapX): the core runtime that sits beside Selindrile's libraries.
 
 Loaded from User-Globals.lua (so every character and job gets it). It never edits Sel's code; it attaches
 through the extra_user_* hooks Sel calls (defined ONLY here; a lint check enforces that) and turns them into
@@ -12,9 +12,11 @@ Core runtime (this file)
   core.seq                 step sequencer: each step waits for a game event, not a clock
   core.trace               "why did I equip that": gs c why / gs c trace
   core.command             gs c <name> registry
+  core.gear_input          gear-file contract: what modules read from gear files (gs c contract)
+  core.blank               characters with no gear file (alts) load with empty sets
 Feature modules (included at the end)
-  Eis-Modes.lua            F9 Normal / DT / Acc, enfeebling Acc overrides, PDL (High Buff)
-  Eis-Ranged.lua           COR/RNG ranged layers, aftermath per gun, shot tracking, ammo restock
+  GSX-Modes.lua            F9 Normal / DT / Acc, enfeebling Acc overrides, PDL (High Buff)
+  GSX-Ranged.lua           COR/RNG ranged layers, aftermath per gun, shot tracking, ammo restock
 
 Bus events: setup, settings_loaded, mode_changing, mode_changed, precast, post_precast, post_midcast, tick,
 buff, status, shutdown, and from the action packet: cast_start, cast_done, interrupted, ja_done, ws_done,
@@ -22,7 +24,7 @@ ra_done, sc_landed, tp_move; plus target_changed and zone. Filter: melee_set.
 ]]
 
 core = core or {}
-core.version = '2026.12.2'
+core.version = '2026.12.3'
 
 local function msg(text) windower.add_to_chat(207, '[core] '..text) end
 
@@ -168,7 +170,7 @@ function core.settings.save()
 	if windower.create_dir and dir and not windower.dir_exists(dir) then windower.create_dir(dir) end
 	local f = io.open(path, 'w')
 	if not f then return false end
-	f:write('-- Saved by Eis-Core; safe to delete (gs c settings reset).\nreturn {\n')
+	f:write('-- Saved by GSX-Core; safe to delete (gs c settings reset).\nreturn {\n')
 	local snap = core.settings.snapshot()
 	local keys = {}
 	for k in pairs(snap) do keys[#keys + 1] = k end
@@ -399,6 +401,17 @@ core.command('seq', function(args)
 		if not core.seq.stop('stopped by you') then msg('nothing running') end
 	end
 end, 'seq stop: cancel the running sequence')
+core.command('contract', function()
+	local rows = core.contract.check()
+	if #rows == 0 then msg('no gear-file inputs for '..player.main_job) return end
+	msg('gear-file inputs for '..player.name..' '..player.main_job..(core.blank.active and ' (no gear file)' or '')..':')
+	for _, r in ipairs(rows) do
+		local e = r.entry
+		local mark = r.present and 'ok     ' or (e.level == 'required' and 'MISSING' or 'not set')
+		windower.add_to_chat(r.present and 8 or (e.level == 'required' and 167 or 8),
+			('  %s %s  %s%s'):format(mark, e.path, e.use or '', r.present and '' or (e.missing and (' ('..e.missing..')') or '')))
+	end
+end, 'contract: what this job reads from your gear file, and whether it is there')
 core.command('core', function()
 	local names = {}
 	for name in pairs(core.commands) do names[#names + 1] = name end
@@ -408,9 +421,84 @@ core.command('core', function()
 end, 'list these commands')
 
 ---------------------------------------------------------------------------------------------------
+-- Gear-file contract: what the modules read from a character's gear files, declared next to the code
+-- that reads it. required = the feature silently does nothing without it (tools/check.sh fails on a geared
+-- character that lacks it); optional = a layer or option you can add. gs c contract shows the current job.
+---------------------------------------------------------------------------------------------------
+core.contract = core.contract or {list = {}}
+-- core.gear_input{jobs = 'COR RNG' or '*', path = 'gear.RAbullet', level = 'required'|'optional',
+--                 use = 'what it is for', missing = 'what happens without it'}
+function core.gear_input(entry)
+	entry.jobs = entry.jobs or '*'
+	entry.level = entry.level or 'optional'
+	core.contract.list[#core.contract.list + 1] = entry
+end
+-- Resolve 'gear.RAbullet' or 'sets.midcast.RA.Aftermath' without creating anything (rawget).
+function core.contract.value(path)
+	local v = _G
+	for part in path:gmatch('[^%.]+') do
+		if type(v) ~= 'table' then return nil end
+		v = rawget(v, part)
+	end
+	return v
+end
+function core.contract.applies(entry, job)
+	return entry.jobs == '*' or (' '..entry.jobs..' '):find(' '..job..' ', 1, true) ~= nil
+end
+-- Entries for this job with whether the gear files provide them: {entry, present}.
+function core.contract.check(job)
+	job = job or (player and player.main_job)
+	local out = {}
+	for _, entry in ipairs(core.contract.list) do
+		if core.contract.applies(entry, job) then
+			local v = core.contract.value(entry.path)
+			local present = v ~= nil and v ~= '' and not (type(v) == 'table' and next(v) == nil)
+			out[#out + 1] = {entry = entry, present = present}
+		end
+	end
+	return out
+end
+
+---------------------------------------------------------------------------------------------------
+-- Characters with no gear file for this job (alts): load with empty sets instead of erroring.
+-- Sel-Include sets gsx_gear_status to 'missing' (no file) or 'failed' (file has an error).
+---------------------------------------------------------------------------------------------------
+core.blank = {}
+-- Job files index sets without checking (sets.midcast.Geomancy.Indi, sets.precast.JA[name], ...), so a blank
+-- character's sets are empty tables that create any missing sub-table on first use. They never create a slot
+-- or a name key, so an empty set never looks like an item and GearSwap equips nothing from them.
+core.blank.not_sets = S{'name','main','sub','range','ranged','ammo','head','neck','ear1','ear2','left_ear','right_ear',
+	'lear','rear','body','hands','ring1','ring2','left_ring','right_ring','lring','rring','back','waist','legs','feet'}
+core.blank.mt = {__index = function(t, k)
+	if type(k) ~= 'string' or core.blank.not_sets:contains(k) then return nil end
+	local child = setmetatable({}, core.blank.mt)
+	rawset(t, k, child)
+	return child
+end}
+function core.blank.init_gear_sets()
+	for _, name in ipairs({'precast','midcast','idle','engaged','defense','resting','buff','weapons'}) do
+		sets[name] = setmetatable({}, core.blank.mt)
+	end
+	setmetatable(sets, core.blank.mt)
+end
+function core.blank.check()
+	if type(init_gear_sets) == 'function' then return end
+	core.blank.active = true
+	init_gear_sets = core.blank.init_gear_sets
+	if gsx_gear_status == 'failed' then
+		msg(('gear file for %s %s has an error (above); running with empty sets'):format(player.name, player.main_job))
+	elseif gsx_gear_status ~= 'missing' then
+		msg(('gear file for %s %s defines no init_gear_sets; running with empty sets'):format(player.name, player.main_job))
+	else
+		windower.add_to_chat(8, ('[core] no gear file for %s %s: empty sets, nothing will swap'):format(player.name, player.main_job))
+	end
+end
+
+---------------------------------------------------------------------------------------------------
 -- Sel hooks -> bus. These are the only definitions of these names anywhere (lint-checked).
 ---------------------------------------------------------------------------------------------------
 function extra_user_setup()
+	core.blank.check()
 	core.trace.wrap_equip()
 
 	-- Cancel every pending timer when this file unloads (job change, //gs reload).
@@ -470,5 +558,5 @@ end
 ---------------------------------------------------------------------------------------------------
 -- Feature modules
 ---------------------------------------------------------------------------------------------------
-include('Eis-Modes.lua')
-include('Eis-Ranged.lua')
+include('GSX-Modes.lua')
+include('GSX-Ranged.lua')

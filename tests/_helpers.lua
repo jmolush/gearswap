@@ -31,4 +31,34 @@ end
 -- Count captured inputs whose text contains `needle`.
 function h.count(sim, needle) return #sim.inputs(needle) end
 
+-- A GearSwap-style action table built from the resources, as precast/midcast/aftercast receive it.
+-- kind: 'ma' (spell), 'ja' (job ability), 'ws' (weaponskill) or 'ra' (ranged attack).
+function h.action(kind, name, target)
+    target = target or { type = 'MONSTER', raw = '<t>', name = 'Test Mob', id = 7001, index = 7001 % 4096,
+                         distance = 4, model_size = 1, hpp = 100, isallymember = false, in_party = false, in_alliance = false }
+    if kind == 'ra' then
+        return { english = 'Ranged', name = 'Ranged', en = 'Ranged', type = 'Misc', action_type = 'Ranged Attack',
+                 prefix = '/range', skill = 'Marksmanship', targets = { Enemy = true }, target = target, interrupted = false }
+    end
+    local tbl = ({ ma = res.spells, ja = res.job_abilities, ws = res.weapon_skills })[kind]
+    local entry
+    for _, r in pairs(tbl) do if r.en == name then entry = r break end end
+    assert(entry, 'no ' .. kind .. ' named ' .. tostring(name))
+    local a = {}
+    for k, v in pairs(entry) do a[k] = v end
+    a.english, a.name = entry.en, entry.en
+    a.action_type = (kind == 'ma') and 'Magic' or 'Ability'
+    a.prefix = ({ ma = '/magic', ja = '/jobability', ws = '/weaponskill' })[kind]
+    if type(entry.skill) == 'number' then a.skill = res.skills[entry.skill] and res.skills[entry.skill].en end
+    if type(entry.element) == 'number' then a.element = res.elements[entry.element] and res.elements[entry.element].en end
+    if kind == 'ws' then a.type = 'WeaponSkill' end
+    a.targets = entry.targets or { Enemy = true }
+    if a.targets.Self and not a.targets.Enemy then
+        target = { type = 'SELF', raw = '<me>', name = player.name, id = player.id, distance = 0, model_size = 1, hpp = 100,
+                   isallymember = true, in_party = true, in_alliance = true }
+    end
+    a.target, a.interrupted = target, false
+    return a
+end
+
 return h

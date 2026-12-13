@@ -9,7 +9,7 @@ return function(sim)
     end
 
     -- Feature modules loaded and registered on the bus.
-    sim.check(core.primary and core.pdl and core.ranged and core.ammo, 'Eis-Modes and Eis-Ranged loaded')
+    sim.check(core.primary and core.pdl and core.ranged and core.ammo, 'GSX-Modes and GSX-Ranged loaded')
     sim.check(core.commands.why and core.commands.pdl and core.commands.ammo and core.commands.shots, 'commands registered')
 
     -- gs c core lists the commands; unknown commands fall through to Sel.

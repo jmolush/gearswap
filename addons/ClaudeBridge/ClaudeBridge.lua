@@ -16,7 +16,7 @@ Spec: docs/claude-bridge.md in the gearswap repo.
 --]]
 
 _addon.name = 'ClaudeBridge'
-_addon.author = 'Alacrious'
+_addon.author = 'Alacrious'  -- lint: names ok (author credit)
 _addon.version = '1.0.1'
 _addon.commands = {'cb', 'claudebridge'}
 
@@ -48,7 +48,7 @@ local gs_c_safe = {
 -- Folders that must never be loaded or unloaded through the bridge.
 local never_touch = {
 	gearswap_2025 = 'a second copy of GearSwap: loading both double-swaps gear',
-	eisenzahn = 'a folder of gear files, not an addon',
+	eisenzahn = 'a folder of gear files, not an addon',  -- lint: names ok (a stray folder in Windower/addons)
 	claudebridge = 'unloading the bridge would cut the connection; do it yourself in game',
 	luacore = 'unloading LuaCore stops every addon',
 }

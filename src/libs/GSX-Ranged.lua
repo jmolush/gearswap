@@ -1,5 +1,5 @@
 --[[
-Eis-Ranged: feature module on the Eis-Core bus (included by Eis-Core.lua).
+GSX-Ranged: feature module on the GSX-Core bus (included by GSX-Core.lua).
 
   core.ranged   COR/RNG ranged layers (base -> PDL -> aftermath -> job buff layers), aftermath per gun,
                 shot tracking (Double / Triple / Quad Shot rates)
@@ -242,6 +242,20 @@ end
 -- Wiring
 ---------------------------------------------------------------------------------------------------
 core.settings.track('AmmoMode')
+
+-- Gear-file inputs (gs c contract)
+core.gear_input{jobs = 'COR', path = 'gear.RAbullet', level = 'required',
+	use = 'your ranged bullet: AmmoMode Auto keeps it stocked', missing = 'Auto stocks nothing'}
+core.gear_input{jobs = 'COR', path = 'gear.MAbullet', level = 'required',
+	use = 'magic WS bullet: stocked while Death Penalty or Armageddon is in hand', missing = 'not stocked'}
+core.gear_input{jobs = 'RNG', path = 'DefaultAmmo', level = 'required',
+	use = 'ammo per weapon or weapon type: AmmoMode Auto keeps it stocked', missing = 'Auto stocks nothing'}
+core.gear_input{jobs = 'COR', path = 'ammo_plan',
+	use = 'what Auto stocks per weapon set (ammo_plan[<weapon set>])', missing = 'Auto uses gear.RAbullet / gear.MAbullet'}
+core.gear_input{jobs = 'COR RNG', path = 'sets.midcast.RA.Aftermath',
+	use = 'aftermath sets per gun (.Lv1-3)', missing = 'no aftermath layer'}
+core.gear_input{jobs = 'COR RNG', path = 'sets.midcast.RA.PDL',
+	use = 'ranged PDL layer (Ctrl+Alt+F9)', missing = 'no ranged PDL layer'}
 
 -- Jobs without their own ranged layers (anything but COR/RNG) still get PDL on ranged attacks.
 core.on('post_midcast', function(spell)

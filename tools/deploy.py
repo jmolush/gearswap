@@ -5,6 +5,8 @@ Default is a dry run: it prints what would change and touches nothing.
 
     python3 tools/deploy.py <GearSwap folder>            # dry run: list new / changed files
     python3 tools/deploy.py <GearSwap folder> --apply    # copy, after backing up every file it replaces
+    python3 tools/deploy.py <GearSwap folder> --apply --prune   # also remove retired files (backed up first)
+    deploy.bat (Windows, repo root) pulls from GitHub, shows the dry run, asks, then runs --apply --prune.
 
 Mapping (repo -> Windower):
     src/libs/*            -> addons/GearSwap/libs/*
@@ -16,9 +18,11 @@ Mapping (repo -> Windower):
   * zips every file it is about to overwrite into .deploy-backups/<timestamp>.zip in the repo
     (restore with: python3 tools/deploy.py <GearSwap folder> --restore .deploy-backups/<file>.zip)
   * tags the repo deploy-<timestamp> so you can see exactly what went live
-  * never deletes anything in the GearSwap folder
+  * appends a line to .deploy-backups/deploy-log.txt (time, commit, file counts)
+  * never deletes anything in the GearSwap folder, except with --prune: files this repo used to deploy and
+    has since renamed or retired (RETIRED below) are zipped into the backup, then removed
   * refuses to run with uncommitted changes in src/ or addons/ (the tag would not match what went live);
-    --allow-dirty overrides
+    --allow-dirty overrides. Without git installed it still deploys, but can't check that or tag.
 """
 import argparse
 import datetime
@@ -32,6 +36,14 @@ import zipfile
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(REPO, 'src')
 ADDONS = os.path.join(REPO, 'addons')
+
+# Files earlier versions of this repo deployed that nothing loads any more (paths inside the GearSwap folder).
+# --prune backs them up and removes them; otherwise the dry run just lists them.
+RETIRED = [
+    'libs/Eis-Core.lua',     # renamed GSX-Core.lua (2026-12-13)
+    'libs/Eis-Modes.lua',    # renamed GSX-Modes.lua
+    'libs/Eis-Ranged.lua',   # renamed GSX-Ranged.lua
+]
 
 
 def mapping():
@@ -68,9 +80,24 @@ def target(gs, rel):
     return os.path.join(gs, *parts)
 
 
+HAVE_GIT = shutil.which('git') is not None
+
+
 def git(*args):
+    if not HAVE_GIT:
+        return ''
     r = subprocess.run(['git', '-C', REPO, *args], capture_output=True, text=True)
     return r.stdout.strip()
+
+
+def copy_or_explain(src, dest):
+    try:
+        os.makedirs(os.path.dirname(dest), exist_ok=True)
+        shutil.copyfile(src, dest)
+    except PermissionError:
+        sys.exit(f'Windows would not let this write {dest}.\n'
+                 'Close the game client using that file if it is open, or run deploy.bat as administrator '
+                 '(right-click it, Run as administrator).')
 
 
 def main():
@@ -79,6 +106,7 @@ def main():
     ap.add_argument('--apply', action='store_true', help='actually copy (default is a dry run)')
     ap.add_argument('--restore', metavar='ZIP', help='put back the files saved in a deploy backup zip')
     ap.add_argument('--allow-dirty', action='store_true', help='deploy even with uncommitted changes in src/ or addons/')
+    ap.add_argument('--prune', action='store_true', help='with --apply: back up and remove retired files (RETIRED)')
     args = ap.parse_args()
 
     gs = os.path.abspath(args.gearswap)
@@ -95,7 +123,9 @@ def main():
                 print(f'restored {rel}')
         return
 
-    print(f'repo at {git("log", "-1", "--format=%h %s")}')
+    commit = git('log', '-1', '--format=%h %s')
+    print(f'repo at {commit}' if commit else 'git not found: deploying the files in this folder as they are '
+          '(no commit check, no tag)')
     dirty = git('status', '--porcelain', '--', 'src', 'addons')
     new, changed, same = [], [], 0
     for path, rel in mapping():
@@ -107,16 +137,23 @@ def main():
         else:
             same += 1
 
+    retired = [rel for rel in RETIRED if os.path.isfile(target(gs, rel))]
+
     for _, rel in new:
         print(f'  new      {rel}')
     for _, rel in changed:
         print(f'  changed  {rel}')
-    print(f'{len(new)} new, {len(changed)} changed, {same} unchanged')
+    for rel in retired:
+        print(f'  retired  {rel}  (not loaded any more; --prune backs it up and removes it)')
+    print(f'{len(new)} new, {len(changed)} changed, {same} unchanged'
+          + (f', {len(retired)} retired' if retired else ''))
 
     if not args.apply:
         print('Dry run: nothing copied. Re-run with --apply to deploy.')
         return
-    if not new and not changed:
+    if not args.prune:
+        retired = []
+    if not new and not changed and not retired:
         print('Nothing to deploy.')
         return
     if dirty and not args.allow_dirty:
@@ -124,24 +161,33 @@ def main():
                  '(or pass --allow-dirty):\n' + dirty)
 
     stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
-    if changed:
-        bdir = os.path.join(REPO, '.deploy-backups')
-        os.makedirs(bdir, exist_ok=True)
+    bdir = os.path.join(REPO, '.deploy-backups')
+    os.makedirs(bdir, exist_ok=True)
+    backup = [rel for _, rel in changed] + retired
+    if backup:
         zpath = os.path.join(bdir, f'{stamp}.zip')
         with zipfile.ZipFile(zpath, 'w', zipfile.ZIP_DEFLATED) as z:
-            for _, rel in changed:
+            for rel in backup:
                 z.write(target(gs, rel), rel)
-        print(f'backed up {len(changed)} files to {os.path.relpath(zpath, REPO)}')
+        print(f'backed up {len(backup)} files to {os.path.relpath(zpath, REPO)}')
 
     for path, rel in new + changed:
-        dest = target(gs, rel)
-        os.makedirs(os.path.dirname(dest), exist_ok=True)
-        shutil.copyfile(path, dest)
+        copy_or_explain(path, target(gs, rel))
     print(f'deployed {len(new) + len(changed)} files')
+    for rel in retired:
+        try:
+            os.remove(target(gs, rel))
+            print(f'removed retired {rel}')
+        except OSError as e:
+            print(f'could not remove {rel} ({e.strerror}); it is harmless, nothing loads it')
 
-    tag = f'deploy-{stamp}'
-    subprocess.run(['git', '-C', REPO, 'tag', tag], check=False)
-    print(f'tagged {tag}')
+    if HAVE_GIT:
+        tag = f'deploy-{stamp}'
+        subprocess.run(['git', '-C', REPO, 'tag', tag], check=False)
+        print(f'tagged {tag}')
+    with open(os.path.join(bdir, 'deploy-log.txt'), 'a', encoding='utf-8') as log:
+        log.write(f'{stamp}  {commit or "commit unknown (no git)"}  -> {gs}  '
+                  f'{len(new)} new, {len(changed)} changed, {len(retired)} removed\n')
 
 
 if __name__ == '__main__':

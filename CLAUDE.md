@@ -1,18 +1,22 @@
 # GearSwap rebuild: project notes
 
-A full fork of Selindrile's GearSwap framework (Windower 4, FFXI) for three characters on Bahamut:
+**GearSwapX (GSX)**: a full fork of Selindrile's GearSwap framework (Windower 4, FFXI) for three characters on Bahamut:
 **Eisenzahn** (main; plays SCH and COR in Sortie, runs all 8 bosses + Aminon), **Regelinda** (second, close
 but less geared), **Domitius** (BRD and basic jobs). Upstream compatibility is not a goal.
+Alts **Alacrious, Guinanlore, Santaria** (`tools/characters.txt`) have no gear: every job loads with empty sets
+(`core.blank` in GSX-Core). User-facing guide to characters, scripts and tools: `README.md`.
 
 ## Layout
-- `src/libs/` → `Windower/addons/GearSwap/libs/` (Sel-* framework, plus our core: `Eis-Core.lua` runtime,
-  `Eis-Modes.lua` and `Eis-Ranged.lua` feature modules it includes)
+- `src/libs/` → `Windower/addons/GearSwap/libs/` (Sel-* framework, plus our core: `GSX-Core.lua` runtime,
+  `GSX-Modes.lua` and `GSX-Ranged.lua` feature modules it includes)
 - `addons/<Name>/` → `Windower/addons/<Name>/` (ClaudeBridge), deployed by the same script
 - `src/jobs/` → `GearSwap/data/` (job logic: `SCH.lua`, `COR.lua`, ...)
 - `src/chars/<Char>/` → `GearSwap/data/<Char>/` (gear files `<Char>_<Job>_Gear.lua`, globals, items)
-- `src/chars/User/User-Globals.lua` loads `Eis-Core.lua`
+- `src/chars/User/User-Globals.lua` loads `GSX-Core.lua`
 - `archive/` old exports, never deployed. `docs/` write-ups. `tests/` simulator scenarios,
   `tests/snapshots/` committed gear/bind/mode snapshots of all 66 character × job files.
+- Repo root: `deploy.bat`, `newchar.bat`, `renamechar.bat`, `altchar.bat` (Windows; need Python, git optional).
+  Tools: `tools/char.py`, `tools/migrate.py` + `tools/migrations/`, `tools/deploy.py`.
 
 ## Rules
 - **Silmaril owns combat and movement automation** (singing, rolling, bursting, following, pathing). Don't rebuild
@@ -26,10 +30,15 @@ but less geared), **Domitius** (BRD and basic jobs). Upstream compatibility is n
 - SCH chains never send two chat inputs in the same frame (`sc_step` spacing).
 - **Never deploy to the live Windower folder without the user saying so.** Treat the user's PC as view-only unless asked.
 - The simulator's string.format is Windower-strict (nil in %s errors). Keep it that way.
-- Sel's `extra_user_*` hooks and `user_self_command` are defined only in `Eis-Core.lua`; features register on
+- Sel's `extra_user_*` hooks and `user_self_command` are defined only in `GSX-Core.lua`; features register on
   the bus (`core.on`, `core.filter`, `core.command`, `core.settings.track`). Lint enforces it.
-- Before every commit: `tools/check.sh` must print ALL CHECKS PASSED (lint, scenario tests, bridge tests,
-  deploy tests, all 66 files load, snapshots, item names). Intended gear/bind/mode changes: `tools/check.sh --update`
+- **Shared code never names a character** (src/libs, src/jobs, User-Globals, addons). Lint enforces it;
+  `lint: names ok` on a line for a non-dependency (pet name, author credit).
+- Anything a module reads from gear files is declared with `core.gear_input{...}` (contract; check fails on a
+  missing required input). A change to what gear files must contain is a migration in `tools/migrations/`,
+  never a one-off script.
+- Before every commit: `tools/check.sh` must print ALL CHECKS PASSED (lint, migrations, scenario tests incl.
+  blank alt on all 22 jobs, bridge, deploy and tool tests, all 66 files load, snapshots, contract, item names). Intended gear/bind/mode changes: `tools/check.sh --update`
   and review the snapshot diff.
 
 ## Setup on a new machine
@@ -38,16 +47,16 @@ git clone https://github.com/jmolush/gearswap && cd gearswap
 tools/setup.sh                       # needs git, python3, luajit
 source .sim-env/env.sh && tools/sim/test.sh
 ```
-Deploy (Windows, from the repo): `python tools/deploy.py <path to Windower/addons/GearSwap>` (dry run),
-then `--apply` (backs up replaced files to `.deploy-backups/`, tags `deploy-<time>`), `--restore <zip>` to undo.
+Deploy (Windows, from the repo): `deploy.bat`, or `python tools/deploy.py <path to Windower/addons/GearSwap>` (dry run),
+then `--apply --prune` (backs up replaced and retired files to `.deploy-backups/`, tags `deploy-<time>`), `--restore <zip>` to undo.
 In game: `//gs reload` after deploying.
 
 ## Core features
-- Eis-Core: event bus + filters, timers, settings saved per character/job, sequencer, `gs c why` / `gs c trace`,
-  command registry (`gs c core` lists commands). Review and layer status: `docs/review-2026-12-13.md`.
-- Eis-Modes: PrimaryMode (F9), enfeebling Acc overrides, PDL toggle (Ctrl+Alt+F9: Off/On/Auto; Auto = 2 of 4+ songs,
+- GSX-Core: event bus + filters, timers, settings saved per character/job, sequencer, `gs c why` / `gs c trace`,
+  command registry (`gs c core` lists commands), gear-file contract (`gs c contract`), blank sets for alts. Review and layer status: `docs/review-2026-12-13.md`.
+- GSX-Modes: PrimaryMode (F9), enfeebling Acc overrides, PDL toggle (Ctrl+Alt+F9: Off/On/Auto; Auto = 2 of 4+ songs,
   2+ rolls, Geomancer support, GEO detection not built yet).
-- Eis-Ranged: ranged engine (COR/RNG): `sets.midcast.RA.Aftermath[gun].Lv1-3`, shot tracking (`gs c shots`),
+- GSX-Ranged: ranged engine (COR/RNG): `sets.midcast.RA.Aftermath[gun].Lv1-3`, shot tracking (`gs c shots`),
   layer order base → PDL → aftermath → Triple/Double Shot, True Shot, Barrage. See `docs/cor-ranged.md`.
 - Ammo restock (COR/RNG): AmmoMode on Ctrl+F7 (COR: Auto/Chrono/Living/Both/Off; RNG: Auto/Off). Auto = gear.RAbullet
   + gear.MAbullet on Death Penalty/Armageddon, or `ammo_plan[<weapon set>]` in the gear file. RNG Auto = what the
@@ -56,10 +65,12 @@ In game: `//gs reload` after deploying.
   else its pouch (user owns every pouch); never swaps guns; out of combat; threshold 98. `gs c ammo [now]`.
 
 ## Status (2026-12-13)
-Done: port to Selindrile HEAD, Phases 0-2, F9 model, SCH crash fixes, COR/RNG ranged engine, item-name fixes.
+Done: port to Selindrile HEAD, Phases 0-2, F9 model, SCH crash fixes, COR/RNG ranged engine, item-name fixes,
+GSX rename + multi-character tooling (alts load blank, contract, migrations, char.py, deploy.bat).
 Live on creationist (main PC): deploy `deploy-20261212-170145` = commit `2a7b2dd` (has the COR display error fixed in `933c427`; redeploy needed).
 Live on alacrious (multibox/test machine): deploy `deploy-20261213-183144` = commit `15c5d89` (ammo modes
-included). The core split `a9679fe` and ClaudeBridge 1.0.1 are not deployed yet. ClaudeBridge v1 installed in `Windower/addons/ClaudeBridge`.
+included). Not deployed yet: the core split `a9679fe`, ClaudeBridge 1.0.1, the GSX rename and alt support
+(first deploy of the rename should use `--prune` / deploy.bat to remove the three `Eis-*` files). ClaudeBridge v1 installed in `Windower/addons/ClaudeBridge`.
 User is reloading all characters on alacrious before more building (2026-12-13).
 alacrious clone: `C:\Users\jmolu\OneDrive\Desktop\_CLAUDE\gearswap`; Windower: `C:\Program Files (x86)\Windower`.
 

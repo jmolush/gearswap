@@ -54,7 +54,7 @@ end
 function job_setup()
 
 	state.AutoAmmoMode = M(true,'Auto Ammo Mode')
-	-- What to keep stocked (Ctrl+F7): see core.ammo in Eis-Core. Auto follows the weapon set.
+	-- What to keep stocked (Ctrl+F7): see core.ammo in GSX-Core. Auto follows the weapon set.
 	if core and core.ranged then core.ranged.owned = true end   -- this job applies the ranged layers itself
 	state.AmmoMode = M{['description'] = 'Ammo Mode', 'Auto','Off'}
 	send_command('bind ^f7 gs c cycle AmmoMode')
@@ -298,7 +298,7 @@ end
 -- Called when a player gains or loses a buff.
 -- buff == buff gained or lost
 -- gain == true if the buff was gained, false if it was lost.
--- Aftermath is handled by the ranged engine in Eis-Core (sets.midcast.RA.Aftermath[gun].LvN).
+-- Aftermath is handled by the ranged engine in GSX-Core (sets.midcast.RA.Aftermath[gun].LvN).
 function job_buff_change(buff, gain)
 end
 

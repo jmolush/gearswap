@@ -223,6 +223,7 @@ local function find_file(name)
 end
 
 gearswap = { res = res, pathsearch = function(t) return find_file(t[1]) end,
+             refresh_globals = function() end, equip_list = {}, language = 'english',
              -- copied from GearSwap statics.lua
              unify_prefix = { ['/ma'] = '/ma', ['/magic'] = '/ma', ['/jobability'] = '/ja', ['/ja'] = '/ja', ['/item'] = '/item',
                  ['/song'] = '/ma', ['/so'] = '/ma', ['/ninjutsu'] = '/ma', ['/weaponskill'] = '/ws', ['/ws'] = '/ws', ['/ra'] = '/ra',
@@ -497,6 +498,15 @@ if os.getenv('SIM_DUMP_GLOBALS') then
     for k, v in pairs(_G) do if type(v) == 'function' or (type(v) == 'table' and getmetatable(v) and getmetatable(v).__call) then f:write(k, '\n') end end
     for k in pairs(string) do f:write(k, '\n') end
     f:close()
+end
+
+-- Gear-file contract (GSX-Core): what the modules read from this character's gear files, and whether it is there.
+report.contract = {}
+if type(core) == 'table' and core.contract and core.contract.check then
+    report.blank = core.blank and core.blank.active or false
+    for _, r in ipairs(core.contract.check(JOB)) do
+        report.contract[#report.contract + 1] = { path = r.entry.path, level = r.entry.level, present = r.present }
+    end
 end
 
 if type(gear) == 'table' then
