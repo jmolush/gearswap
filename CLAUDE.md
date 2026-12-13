@@ -51,8 +51,8 @@ In game: `//gs reload` after deploying.
 ## Status (2026-12-13)
 Done: port to Selindrile HEAD, Phases 0-2, F9 model, SCH crash fixes, COR/RNG ranged engine, item-name fixes.
 Live on creationist (main PC): deploy `deploy-20261212-170145` = commit `2a7b2dd` (has the COR display error fixed in `933c427`; redeploy needed).
-Live on alacrious (multibox/test machine): deploy `deploy-20261213-040203` = commit `933c427` (ammo modes
-`c08248d`/`d9b988a` committed, not deployed). ClaudeBridge v1 installed in `Windower/addons/ClaudeBridge`.
+Live on alacrious (multibox/test machine): deploy `deploy-20261213-183144` = commit `15c5d89` (everything,
+ammo modes included). ClaudeBridge v1 installed in `Windower/addons/ClaudeBridge`.
 User is reloading all characters on alacrious before more building (2026-12-13).
 alacrious clone: `C:\Users\jmolu\OneDrive\Desktop\_CLAUDE\gearswap`; Windower: `C:\Program Files (x86)\Windower`.
 
