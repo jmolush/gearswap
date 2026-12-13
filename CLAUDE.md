@@ -52,6 +52,8 @@ Live on the user's PC: deploy `deploy-20261212-170145` = commit `2a7b2dd`.
 - **Phase 4:** WAR modes (Normal / DT / Subtle Blow / Dual Wield / Crit Aftermath), BRD Miracle Cheer
   (gear only; Domitius: Blurred Harp +1, no Marsyas/Daurdabla; Eisenzahn: Marsyas, no Daurdabla), dummy songs.
 - **Phase 5:** PDL Geomancer detection (Indi on players first, luopan second), haste/DW tiers (no GearInfo installed).
+- **ClaudeBridge (spec'd, not built):** allowlisted in-game command bridge on alacrious via a file mailbox.
+  Spec: `docs/claude-bridge.md`. Addon/plugin inventory and considerations: `docs/windower-addons.md`.
 - **Phase 7 (parked):** procedurally generated gear sets.
 
 ## Open questions for the user
@@ -60,3 +62,5 @@ Live on the user's PC: deploy `deploy-20261212-170145` = commit `2a7b2dd`.
 3. ~~Shift+F7~~ decided and built: **Shift+F7** steps back through weapon sets (`gs c cycleback Weapons`), every job.
 4. ~~COR Win+Pause~~ decided: `roller roll` bind removed; Win+Pause is Auto buff mode again.
 5. The user's full shortcut list: deferred by the user (easy add later).
+6. Which Windower profile is launched on alacrious (startup addon lists differ)?
+7. ClaudeBridge tier C (Silmaril and other automation commands): only on explicit request, or block entirely?
