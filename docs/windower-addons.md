@@ -4,6 +4,9 @@
 "profile" = only in some `scripts/autoload/profile.*.txt` files. Official = in the Windower/Lua repo.
 `?` = purpose read from the addon's own files or name, not confirmed.
 
+## Chosen for ClaudeBridge first (2026-12-13)
+Bidder, craft, Dimmer, findAll, pointwatch, checkparam.
+
 ## Which list actually loads
 The user launches the **720** profile (sometimes 1080). Their `scripts/autoload/profile.*.txt` files were last
 generated in May 2026 and differ from `settings.xml`; both end with `exec init.txt`. On 2026-12-12 `lua load send`
@@ -24,7 +27,7 @@ and `lua load Silmaril` were added to `scripts/init.txt` so those two load on 72
 | autojoin | official | Auto-accepts party invites | — |
 | ConsoleBG | official | Console background | — |
 | Debuffed | official | Shows debuffs on your target | Useful for enfeebling Acc testing |
-| Dimmer | official | Dims the screen | Uses IPC between instances |
+| Dimmer | official | Dimensional Ring teleports | Uses IPC between instances. Chosen for the bridge |
 | DistancePlus | official | Distance display with ranged sweet spot | Useful for True Shot testing |
 | equipviewer | official | On-screen equipment display | Visual check of swaps; bridge snapshot gives the same as text |
 | FastCS | official | Speeds up cutscenes | — |

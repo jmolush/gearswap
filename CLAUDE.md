@@ -48,10 +48,12 @@ In game: `//gs reload` after deploying.
   Gastraphetes → Quelling Bolt). Source: gun in hand,
   else its pouch (user owns every pouch); never swaps guns; out of combat; threshold 98. `gs c ammo [now]`.
 
-## Status (2026-12-12)
+## Status (2026-12-13)
 Done: port to Selindrile HEAD, Phases 0-2, F9 model, SCH crash fixes, COR/RNG ranged engine, item-name fixes.
 Live on creationist (main PC): deploy `deploy-20261212-170145` = commit `2a7b2dd` (has the COR display error fixed in `933c427`; redeploy needed).
-Live on alacrious (multibox/test machine): deploy `deploy-20261213-040203` = commit `933c427`.
+Live on alacrious (multibox/test machine): deploy `deploy-20261213-040203` = commit `933c427` (ammo modes
+`c08248d`/`d9b988a` committed, not deployed). ClaudeBridge v1 installed in `Windower/addons/ClaudeBridge`.
+User is reloading all characters on alacrious before more building (2026-12-13).
 alacrious clone: `C:\Users\jmolu\OneDrive\Desktop\_CLAUDE\gearswap`; Windower: `C:\Program Files (x86)\Windower`.
 
 ## Next
@@ -65,6 +67,11 @@ alacrious clone: `C:\Users\jmolu\OneDrive\Desktop\_CLAUDE\gearswap`; Windower: `
 - **ClaudeBridge v1 (built):** allowlisted in-game command bridge on alacrious via a file mailbox. Addon
   `addons/ClaudeBridge/` (install to `Windower/addons/ClaudeBridge/`), Claude's side `tools/ingame.py` (run on alacrious:
   `python3 tools/ingame.py status|send <who> "<cmd>"`), tests `luajit tools/bridge/test_bridge.lua`. Spec: `docs/claude-bridge.md`. Addon/plugin inventory and considerations: `docs/windower-addons.md`.
+- **ClaudeBridge next (designed, waiting for the user's go):** command registry (exact syntax per extension,
+  checked by the bridge), contract tests that run each addon's real code, and an in-game AH order loop via Bidder
+  (`//cb ah on`; stop on the first unsuccessful bid at the target price, gil short, inventory full, zone change,
+  `//cb stop`). Always ask when a request is ambiguous. Extensions first: Bidder, craft, Dimmer (Dimensional Ring
+  teleports), findAll, pointwatch (EP/hr), checkparam (character stats). Beastmen's Seal is Exclusive (not on AH).
 - **Phase 7 (parked):** procedurally generated gear sets.
 
 ## Open questions for the user
