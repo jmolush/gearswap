@@ -71,8 +71,10 @@ Live on creationist (main PC): deploy `deploy-20261212-170145` = commit `2a7b2dd
 Live on alacrious (multibox/test machine): deploy `deploy-20261213-193949` = commit `5c7bc44` (everything above:
 core split, GSX rename, alt support, ClaudeBridge 1.0.1; old `Eis-Core.lua` removed). ClaudeBridge needs
 `//lua reload ClaudeBridge` to pick up 1.0.1. The user edits gear files in the live folder too (2026-12-13: Domitius
-BRD idle neck/back, carried into the repo after a deploy overwrote it). Deploys now fingerprint what they put live
-(`gsx-deployed.json`) and refuse to overwrite live edits; carry such edits into the repo before deploying.
+BRD idle neck/back, carried into the repo after a deploy overwrote it; then Eisenzahn COR idle back and Domitius BRD
+Linos augments, carried in as `0405c72`). Deploys now fingerprint what they put live (`gsx-deployed.json`, written
+on alacrious at `0405c72`, live = repo) and refuse to overwrite live edits; carry such edits into the repo first
+(stage the live file, copy it over the repo file, check --update, commit).
 alacrious clone: `C:\Users\jmolu\OneDrive\Desktop\_CLAUDE\gearswap`; Windower: `C:\Program Files (x86)\Windower`.
 
 ## Next
