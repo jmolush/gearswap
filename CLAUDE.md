@@ -62,5 +62,6 @@ Live on the user's PC: deploy `deploy-20261212-170145` = commit `2a7b2dd`.
 3. ~~Shift+F7~~ decided and built: **Shift+F7** steps back through weapon sets (`gs c cycleback Weapons`), every job.
 4. ~~COR Win+Pause~~ decided: `roller roll` bind removed; Win+Pause is Auto buff mode again.
 5. The user's full shortcut list: deferred by the user (easy add later).
-6. Which Windower profile is launched on alacrious (startup addon lists differ)?
+6. ~~Windower profile~~ answered: alacrious launches the **720** profile (1080 also used). `send` and `Silmaril`
+   added to `scripts/init.txt` (run by the 720, 1080 and test profiles); backup `init.txt.bak-20261213-0356`.
 7. ClaudeBridge tier C (Silmaril and other automation commands): only on explicit request, or block entirely?
