@@ -34,6 +34,8 @@ tools/sim/run_all.sh src /tmp/reports                          # all characters 
 `.deploy-backups/`, tags the repo `deploy-<time>` and logs the deploy in `.deploy-backups/deploy-log.txt`.
 `--prune` (with `--apply`) also backs up and removes retired files (`RETIRED` in the script: the old `Eis-*` names).
 `--restore <zip>` puts a backup back. Works without git (no commit check, no tag). `deploy.bat` in the repo root wraps it.
+It fingerprints what it deployed (`<GearSwap>/gsx-deployed.json`); a file edited in the live folder since then shows as
+`EDITED` and `--apply` refuses to overwrite it unless `--overwrite-live`.
 
 ## char.py, migrate.py
 

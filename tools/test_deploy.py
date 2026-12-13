@@ -87,12 +87,31 @@ try:
     with zipfile.ZipFile(os.path.join(clone, '.deploy-backups', zips(clone)[-1])) as z:
         check('libs/Eis-Core.lua' in [n.replace('\\', '/') for n in z.namelist()], 'the removed file is in the backup zip')
 
+    # A file edited in the live folder after a deploy (a gear tweak in place) is flagged and never overwritten
+    # silently; --overwrite-live replaces it after backing it up.
+    check(os.path.isfile(os.path.join(gs, 'gsx-deployed.json')), 'deploy records fingerprints in the GearSwap folder')
+    gear = os.path.join(gs, 'data', 'User', 'User-Globals.lua')
+    with open(gear, 'a') as f:
+        f.write('\n-- my live tweak\n')
+    code, out = run(clone, gs)
+    check(code == 0 and 'EDITED   data/User/User-Globals.lua' in out.replace('\\', '/') and '1 edited live' in out,
+          'dry run flags the file edited live')
+    code, out = run(clone, gs, '--apply')
+    check(code != 0 and 'edited in the live folder' in out and 'my live tweak' in open(gear).read(),
+          'apply refuses and leaves the live edit alone')
+
     # No git on the PC (deploy.bat on a fresh Windows machine): still deploys, says it can't check or tag.
-    open(os.path.join(gs, 'libs', 'Sel-Include.lua'), 'w').write('-- edited live')
     time.sleep(1.1)
-    code, out = run(clone, gs, '--apply', env={'PATH': '', 'SYSTEMROOT': os.environ.get('SYSTEMROOT', '')})
+    code, out = run(clone, gs, '--apply', '--overwrite-live', env={'PATH': '', 'SYSTEMROOT': os.environ.get('SYSTEMROOT', '')})
     check(code == 0 and 'git not found' in out and 'deployed 1 files' in out, 'deploys without git')
     check('tagged' not in out, 'no tag without git')
+    check('my live tweak' not in open(gear).read(), '--overwrite-live replaces the live edit')
+    with zipfile.ZipFile(os.path.join(clone, '.deploy-backups', zips(clone)[-1])) as z:
+        check(any('User-Globals' in n for n in z.namelist()), 'the overwritten live edit is in the backup zip')
+    code, out = run(clone, gs)
+    check('0 new, 0 changed' in out and 'EDITED' not in out, 'after overwrite, the live folder matches again')
+    log = open(os.path.join(clone, '.deploy-backups', 'deploy-log.txt')).read().splitlines()
+    check(log[1].endswith('1 removed') and log[-1].endswith('0 removed'), 'deploy log counts actual removals')
 
     code, out = run(clone, gs, '--restore', os.path.join(clone, '.deploy-backups', first_zip))
     check(code == 0 and open(os.path.join(gs, 'libs', 'Sel-Include.lua')).read() == '-- old live copy', 'restore puts the old file back')

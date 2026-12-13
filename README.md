@@ -54,6 +54,11 @@ it is, without pulling or tagging): `winget install -e --id Git.Git`.
 right-click `deploy.bat` and choose Run as administrator. After a deploy: `//gs reload` on each character.
 To undo one: `python tools\deploy.py "<GearSwap folder>" --restore .deploy-backups\<time>.zip`.
 
+**Edits made in the live folder are protected.** Each deploy records a fingerprint of every file it put there
+(`gsx-deployed.json` in the GearSwap folder). If you tweak a gear file in place between deploys, the next deploy
+lists it as `EDITED` and refuses to overwrite it until the edit is in the repo (ask Claude to carry it over), or
+you pass `--overwrite-live` (it's backed up first).
+
 The character scripts only change the repo. After one, check, commit and deploy (each prints the steps), or
 ask Claude to pick it up.
 

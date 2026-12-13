@@ -19,6 +19,10 @@ Mapping (repo -> Windower):
     (restore with: python3 tools/deploy.py <GearSwap folder> --restore .deploy-backups/<file>.zip)
   * tags the repo deploy-<timestamp> so you can see exactly what went live
   * appends a line to .deploy-backups/deploy-log.txt (time, commit, file counts)
+  * records what it deployed in <GearSwap folder>/gsx-deployed.json (a fingerprint per file). On the next run, a
+    live file that no longer matches its fingerprint was edited in the live folder (eg a gear tweak between
+    deploys): it is listed as "edited live" and --apply refuses to overwrite it until the edit is in the repo,
+    or --overwrite-live is given (the backup is still taken).
   * never deletes anything in the GearSwap folder, except with --prune: files this repo used to deploy and
     has since renamed or retired (RETIRED below) are zipped into the backup, then removed
   * refuses to run with uncommitted changes in src/ or addons/ (the tag would not match what went live);
@@ -27,6 +31,8 @@ Mapping (repo -> Windower):
 import argparse
 import datetime
 import filecmp
+import hashlib
+import json
 import os
 import shutil
 import subprocess
@@ -90,6 +96,29 @@ def git(*args):
     return r.stdout.strip()
 
 
+MANIFEST = 'gsx-deployed.json'   # in the GearSwap folder: what the last deploy put there
+
+
+def fingerprint(path):
+    with open(path, 'rb') as f:
+        return hashlib.sha1(f.read()).hexdigest()
+
+
+def load_manifest(gs):
+    try:
+        with open(os.path.join(gs, MANIFEST), encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def save_manifest(gs, commit, files):
+    data = {'note': 'Written by the GearSwapX deploy (tools/deploy.py): what it last deployed. Safe to delete.',
+            'commit': commit, 'time': datetime.datetime.now().isoformat(timespec='seconds'), 'files': files}
+    with open(os.path.join(gs, MANIFEST), 'w', encoding='utf-8') as f:
+        json.dump(data, f, indent=1, sort_keys=True)
+
+
 def copy_or_explain(src, dest):
     try:
         os.makedirs(os.path.dirname(dest), exist_ok=True)
@@ -107,6 +136,8 @@ def main():
     ap.add_argument('--restore', metavar='ZIP', help='put back the files saved in a deploy backup zip')
     ap.add_argument('--allow-dirty', action='store_true', help='deploy even with uncommitted changes in src/ or addons/')
     ap.add_argument('--prune', action='store_true', help='with --apply: back up and remove retired files (RETIRED)')
+    ap.add_argument('--overwrite-live', action='store_true',
+                    help='with --apply: replace files edited in the live folder since the last deploy (backed up first)')
     args = ap.parse_args()
 
     gs = os.path.abspath(args.gearswap)
@@ -138,23 +169,39 @@ def main():
             same += 1
 
     retired = [rel for rel in RETIRED if os.path.isfile(target(gs, rel))]
+    # A changed file whose live copy no longer matches what the last deploy put there was edited in place.
+    deployed = load_manifest(gs).get('files', {})
+    key = lambda rel: rel.replace('\\', '/')
+    edited = [rel for _, rel in changed
+              if key(rel) in deployed and fingerprint(target(gs, rel)) != deployed[key(rel)]]
 
     for _, rel in new:
         print(f'  new      {rel}')
     for _, rel in changed:
-        print(f'  changed  {rel}')
+        if rel in edited:
+            print(f'  EDITED   {rel}  (changed in the live folder since the last deploy; the repo copy would replace it)')
+        else:
+            print(f'  changed  {rel}')
     for rel in retired:
         print(f'  retired  {rel}  (not loaded any more; --prune backs it up and removes it)')
     print(f'{len(new)} new, {len(changed)} changed, {same} unchanged'
-          + (f', {len(retired)} retired' if retired else ''))
+          + (f', {len(retired)} retired' if retired else '') + (f', {len(edited)} edited live' if edited else ''))
 
     if not args.apply:
         print('Dry run: nothing copied. Re-run with --apply to deploy.')
         return
+    if edited and not args.overwrite_live:
+        sys.exit(f'{len(edited)} file(s) were edited in the live folder since the last deploy (EDITED above). '
+                 'Nothing was copied.\nPut those edits into the repo first (or ask Claude to), then deploy again. '
+                 'To replace them anyway (they are backed up first): --overwrite-live')
     if not args.prune:
         retired = []
     if not new and not changed and not retired:
-        print('Nothing to deploy.')
+        if not deployed:   # first run with fingerprints: record what is live (it matches the repo)
+            save_manifest(gs, commit, {key(rel): fingerprint(path) for path, rel in mapping()})
+            print(f'Nothing to deploy. Recorded the deployed files in {MANIFEST}.')
+        else:
+            print('Nothing to deploy.')
         return
     if dirty and not args.allow_dirty:
         sys.exit('Uncommitted changes in src/ or addons/; commit first so the deploy tag matches what goes live '
@@ -174,12 +221,16 @@ def main():
     for path, rel in new + changed:
         copy_or_explain(path, target(gs, rel))
     print(f'deployed {len(new) + len(changed)} files')
+    removed = 0
     for rel in retired:
         try:
             os.remove(target(gs, rel))
+            removed += 1
             print(f'removed retired {rel}')
         except OSError as e:
             print(f'could not remove {rel} ({e.strerror}); it is harmless, nothing loads it')
+    # Fingerprints of every mapped file as it now stands live (all match the repo after the copy).
+    save_manifest(gs, commit, {key(rel): fingerprint(path) for path, rel in mapping()})
 
     if HAVE_GIT:
         tag = f'deploy-{stamp}'
@@ -187,7 +238,7 @@ def main():
         print(f'tagged {tag}')
     with open(os.path.join(bdir, 'deploy-log.txt'), 'a', encoding='utf-8') as log:
         log.write(f'{stamp}  {commit or "commit unknown (no git)"}  -> {gs}  '
-                  f'{len(new)} new, {len(changed)} changed, {len(retired)} removed\n')
+                  f'{len(new)} new, {len(changed)} changed, {removed} removed\n')
 
 
 if __name__ == '__main__':

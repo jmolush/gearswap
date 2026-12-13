@@ -68,10 +68,11 @@ In game: `//gs reload` after deploying.
 Done: port to Selindrile HEAD, Phases 0-2, F9 model, SCH crash fixes, COR/RNG ranged engine, item-name fixes,
 GSX rename + multi-character tooling (alts load blank, contract, migrations, char.py, deploy.bat).
 Live on creationist (main PC): deploy `deploy-20261212-170145` = commit `2a7b2dd` (has the COR display error fixed in `933c427`; redeploy needed).
-Live on alacrious (multibox/test machine): deploy `deploy-20261213-183144` = commit `15c5d89` (ammo modes
-included). Not deployed yet: the core split `a9679fe`, ClaudeBridge 1.0.1, the GSX rename and alt support
-(first deploy of the rename should use `--prune` / deploy.bat to remove the three `Eis-*` files). ClaudeBridge v1 installed in `Windower/addons/ClaudeBridge`.
-User is reloading all characters on alacrious before more building (2026-12-13).
+Live on alacrious (multibox/test machine): deploy `deploy-20261213-193949` = commit `5c7bc44` (everything above:
+core split, GSX rename, alt support, ClaudeBridge 1.0.1; old `Eis-Core.lua` removed). ClaudeBridge needs
+`//lua reload ClaudeBridge` to pick up 1.0.1. The user edits gear files in the live folder too (2026-12-13: Domitius
+BRD idle neck/back, carried into the repo after a deploy overwrote it). Deploys now fingerprint what they put live
+(`gsx-deployed.json`) and refuse to overwrite live edits; carry such edits into the repo before deploying.
 alacrious clone: `C:\Users\jmolu\OneDrive\Desktop\_CLAUDE\gearswap`; Windower: `C:\Program Files (x86)\Windower`.
 
 ## Next
