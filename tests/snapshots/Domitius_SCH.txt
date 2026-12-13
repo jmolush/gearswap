@@ -75,6 +75,7 @@ bind ^t gs c cycle treasuremode
 bind !t input /target <bt>
 bind ^o fillmode
 bind @m gs c mount Omega
+bind ^!h gs c cycle SCCloser
 bind ^` gs c cycle ElementalMode
 bind !` gs c scholar power
 bind @` gs c cycle MagicBurstMode
@@ -162,7 +163,10 @@ RestingMode = Normal   [Normal]
 RngHelper = false
 RngHelperQuickDraw = false
 RuneElement = Ignis   [Ignis, Gelus, Flabra, Tellus, Sulpor, Unda, Lux, Tenebrae]
+SCBoss = true
 SCCallouts = true
+SCCloser = Helix   [Helix, Non-helix]
+SCPanel = false
 SelectNPCTargets = false
 SelfWarp2Block = true
 SkillchainMode = Off   [Off, Single, Lock]

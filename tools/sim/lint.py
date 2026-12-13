@@ -7,7 +7,7 @@
    the core may use coroutine.schedule only if its file_unload cancels it: a callback that fires after
    GearSwap unloads the file can close the game client.
 3. The SCH chain never uses windower.chat.input:schedule (the old fixed-timeline pattern); it uses sc_step.
-4. Feature modules (GSX-Modes, GSX-Ranged) don't define Sel hooks or global functions; they register on the bus.
+4. Feature modules (every GSX-* file but GSX-Core) don't define Sel hooks or global functions; they register on the bus.
 5. Shared code (src/libs, src/jobs, src/chars/User, addons/) never names a character (src/chars folders and the
    alts in tools/characters.txt). It is deployed once per machine and runs for every character; anything
    per-character belongs in that character's folder. A line that names one for another reason (a pet called
@@ -41,7 +41,7 @@ for base, _, files in os.walk(ROOT):
                     problems.append(f'{rel}: uses coroutine.schedule without cancelling it in file_unload (use core.schedule)')
         if rel == os.path.join('jobs', 'SCH.lua') and 'chat.input:schedule' in code:
             problems.append(f'{rel}: uses windower.chat.input:schedule in the chain (use sc_step)')
-        if rel in (os.path.join('libs', 'GSX-Modes.lua'), os.path.join('libs', 'GSX-Ranged.lua')):
+        if os.path.dirname(rel) == 'libs' and name.startswith('GSX-') and name != 'GSX-Core.lua':
             for m in GLOBAL_FN.finditer(code):
                 problems.append(f'{rel}: defines global function {m.group(1)} (feature modules use core.* only)')
 

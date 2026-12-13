@@ -61,4 +61,19 @@ function h.action(kind, name, target)
     return a
 end
 
+-- A monster TP move landing (action packet category 11), by the move's name.
+function h.tp(mob_id, move)
+    local id
+    for i, a in pairs(res.monster_abilities) do if a.en == move then id = i break end end
+    assert(id, 'no monster ability named ' .. tostring(move))
+    core.handle_action({ actor_id = mob_id, category = 11, param = id, targets = { { id = player.id, actions = { {} } } } })
+end
+
+-- The spells a chain cast, in order: {'Stone', 'Pyrohelix'}
+function h.casts(sim)
+    local out = {}
+    for _, i in ipairs(sim.inputs('/ma ')) do out[#out + 1] = i.cmd:match('/ma "([^"]+)"') end
+    return out
+end
+
 return h

@@ -560,3 +560,4 @@ end
 ---------------------------------------------------------------------------------------------------
 include('GSX-Modes.lua')
 include('GSX-Ranged.lua')
+include('GSX-Combat.lua')

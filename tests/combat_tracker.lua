@@ -1,0 +1,20 @@
+-- sim: Eisenzahn SCH
+-- The combat tracker remembers each mob's last TP move and skillchain, forgets on zoning, and gs c boss explains.
+return function(sim)
+    local h = dofile(sim.dir .. '/_helpers.lua')
+    h.monster(5701, 'Gartell')
+    h.tp(5701, 'Chokehold')
+    local m = core.combat.mob(5701)
+    sim.check(m.tp and m.tp.name == 'Chokehold' and m.hand == 'Wind', 'Gartell Chokehold: Wind hands')
+    h.tp(5701, 'Shrieking Gale')
+    sim.check(m.hand == 'Thunder', 'Shrieking Gale swaps to Thunder hands')
+    sim.clear()
+    sim.command('boss hand wind')
+    sim.check(m.hand == 'Wind', 'gs c boss hand wind sets it')
+    local said = table.concat(sim.messages(), '\n')
+    sim.check(said:find('Wind hands: Ice only', 1, true) ~= nil, 'gs c boss explains')
+    core.emit('sc_landed', 5701, 'Fusion', player.id)
+    sim.check(m.sc and m.sc.name == 'Fusion', 'skillchain remembered')
+    core.emit('zone', 1, 2)
+    sim.check(next(core.combat.mobs) == nil, 'forgotten on zoning')
+end

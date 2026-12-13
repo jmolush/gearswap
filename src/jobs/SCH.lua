@@ -75,9 +75,17 @@ end
 -- Setup vars that are user-independent.  state.Buff vars initialized here will automatically be tracked.
 function job_setup()
 	state.SCCallouts = M(true, 'SC Party Callouts')
+	state.SCCloser = M{['description']='SC Closer', 'Helix', 'Non-helix'}   -- Ctrl+Alt+H
+	state.SCBoss = M(true, 'SC Sortie Bosses')   -- pick the element and spells each Sortie boss needs
+	state.SCPanel = M(false, 'SC Panel')         -- gs c toggle SCPanel
+	send_command('bind ^!h gs c cycle SCCloser')
 	if core then
-		core.settings.track('SCCallouts')
-		core.on('shutdown', function() sc_chain = nil end)   -- the file is unloading: drop the chain
+		core.settings.track('SCCallouts', 'SCCloser', 'SCBoss', 'SCPanel')
+		core.on('shutdown', function() sc_chain = nil; sc_panel_destroy() end)   -- the file is unloading
+		core.on('interrupted', function() if sc_chain then sc_abort('your cast was interrupted') end end)
+		core.on('boss_advice', sc_boss_advice)
+		core.on('tick', sc_panel_update)
+		core.on('mode_changed', function(field) if field == 'SC Panel' then sc_panel_update() end end)
 	end
 	
 	LowTierNukes = S{'Stone', 'Water', 'Aero', 'Fire', 'Blizzard', 'Thunder',
@@ -126,6 +134,19 @@ function job_setup()
 		['Ice'] = 		{['skillchain'] = 'Induration', 	['weaponskill'] = 'Starburst',		['second_spell'] = 'Cryohelix',		['burst_elements'] = '{Ice}'},
 		['Water'] = 	{['skillchain'] = 'Reverberation', 	['weaponskill'] = 'Omniscience',	['second_spell'] = 'Hydrohelix',	['burst_elements'] = '{Water}'},
 		['Dark'] = 		{['skillchain'] = 'Compression', 	['weaponskill'] = 'Omniscience',	['second_spell'] = 'Noctohelix',	['burst_elements'] = '{Dark}'},
+	}
+	-- Non-helix closers (BG Wiki, Community Scholar Guide: Immanence skillchains). Light and Dark have no
+	-- tier I spell: Light falls back to Fusion, Dark has no non-helix chain.
+	data.skillchains.scholar_nonhelix = {
+		['1'] = {
+			['Fire'] = {'Stone', 'Fire'}, ['Wind'] = {'Stone', 'Aero'}, ['Lightning'] = {'Water', 'Thunder'},
+			['Earth'] = {'Fire', 'Stone'}, ['Ice'] = {'Water', 'Blizzard'}, ['Water'] = {'Stone', 'Water'},
+		},
+		['2'] = {
+			['Fire'] = {'Fire', 'Thunder'}, ['Light'] = {'Fire', 'Thunder'},
+			['Wind'] = {'Blizzard', 'Water'}, ['Lightning'] = {'Blizzard', 'Water'},
+			['Ice'] = {'Luminohelix', 'Stone'}, ['Water'] = {'Luminohelix', 'Stone'},
+		},
 	}
 	init_job_states({"Capacity","AutoFoodMode","AutoTrustMode","AutoWSMode","AutoNukeMode","AutoShadowMode","AutoStunMode","AutoDefenseMode"},{"AutoBuffMode","AutoRuneMode","Weapons","OffenseMode","WeaponskillMode","IdleMode","Passive","RuneElement","RecoverMode","ElementalMode","CastingMode","TreasureMode",})
 end
@@ -469,10 +490,21 @@ function handle_job_elemental(command, target)
 			return true
 		end
 		local last_character = string.sub(command, -1)
+		local rules = sc_rules(player.target.id)
+		if rules.use and rules.use ~= state.ElementalMode.value then
+			state.ElementalMode:set(rules.use)
+			add_to_chat(122, '[SC] '..rules.why)
+		end
 		sc_begin(player.target.id)
 		
 		if last_character == '1' or last_character == '2' then
-			local skillchain = data.skillchains.scholar[last_character][state.ElementalMode.value]
+			local skillchain, why = sc_pick(last_character, state.ElementalMode.value, rules)
+			if not skillchain then
+				add_to_chat(123, 'Abort: '..why)
+				sc_commit()
+				return true
+			end
+			if skillchain.note then add_to_chat(122, '[SC] '..skillchain.note) end
 			local spell_recasts = windower.ffxi.get_spell_recasts()
 			local first_spell_id = get_spell_id_by_name(skillchain.first_spell)
 			local second_spell_id = get_spell_id_by_name(skillchain.second_spell)
@@ -489,7 +521,10 @@ function handle_job_elemental(command, target)
 				sc_step(6.9,'/ma "'..skillchain.second_spell..'" '..player.target.id)
 			end
 		elseif last_character == '3' then
-			if state.ElementalMode.value ~= 'Fire' then
+			local allowed, why = sc_allowed({'Stone', 'Pyrohelix', 'Ionohelix'}, rules)
+			if not allowed then
+				add_to_chat(123, 'Abort: '..why)
+			elseif state.ElementalMode.value ~= 'Fire' then
 				add_to_chat(123,'Abort: Fire is the only element with a consecutive 3-step skillchain.')
 			elseif (get_current_stratagem_count() + immactive) < 3 then
 				add_to_chat(123,'Abort: You have less than three stratagems available.')
@@ -517,7 +552,10 @@ function handle_job_elemental(command, target)
 				end
 			end
 		elseif last_character == '4' then
-			if (get_current_stratagem_count() + immactive) < 4 then
+			local allowed, why = sc_allowed({'Aero', 'Stone', 'Water', 'Thunder'}, rules)
+			if not allowed then
+				add_to_chat(123, 'Abort: '..why)
+			elseif (get_current_stratagem_count() + immactive) < 4 then
 				add_to_chat(123,'Abort: You have less than four stratagems available.')
 			else
 				state.CastingMode:set('Proc')
@@ -534,7 +572,10 @@ function handle_job_elemental(command, target)
 				sc_step(19.1,'/ma "Thunder" '..player.target.id)
 			end
 		elseif last_character == '5' then
-			if get_current_stratagem_count() < 5 then
+			local allowed, why = sc_allowed({'Stone', 'Aero', 'Geohelix', 'Anemohelix', 'Noctohelix'}, rules)
+			if not allowed then
+				add_to_chat(123, 'Abort: '..why)
+			elseif get_current_stratagem_count() < 5 then
 				add_to_chat(123,'Abort: You have less than five stratagems available.')
 			else
 				state.CastingMode:set('Proc')
@@ -553,7 +594,10 @@ function handle_job_elemental(command, target)
 				sc_step(24.7,'/ma "Noctohelix" '..player.target.id)
 			end
 		elseif last_character == '6' then
-			if get_current_stratagem_count() < 5 then
+			local allowed, why = sc_allowed({'Aero', 'Stone', 'Water', 'Thunder', 'Fire', 'Thunder'}, rules)
+			if not allowed then
+				add_to_chat(123, 'Abort: '..why)
+			elseif get_current_stratagem_count() < 5 then
 				add_to_chat(123,'Abort: You have less than five stratagems available.')
 			elseif not state.Buff['Immanence'] then
 				add_to_chat(123,'Immanence not active, wait for stratagem cooldown. - Activating Immanence.')
@@ -578,13 +622,19 @@ function handle_job_elemental(command, target)
 			if player.tp < 1000 then
 				add_to_chat(123,"Abort: You don't have enough TP for this skillchain.")
 			else
-				local skillchain = data.skillchains.scholar['ws'][state.ElementalMode.value]
+				local skillchain, why = sc_ws_chain(state.ElementalMode.value, rules)
+				if not skillchain then
+					add_to_chat(123, 'Abort: '..why)
+					sc_commit()
+					return true
+				end
 				local available_ws = S(windower.ffxi.get_abilities().weapon_skills)
 				local weaponskill_id = get_weaponskill_id_by_name(skillchain.weaponskill)
 
 				if not available_ws:contains(weaponskill_id) then
 					add_to_chat(123,"Abort: You don't have access to ["..skillchain.weaponskill.."].")
-					return
+					sc_commit()   -- release the one-chain lock
+					return true
 				end
 				
 				local spell_recasts = windower.ffxi.get_spell_recasts()
@@ -592,7 +642,8 @@ function handle_job_elemental(command, target)
 				
 				if spell_recasts[second_spell_id] > (spell_latency + 6.3*60) then
 					add_to_chat(123,'Abort: ['..skillchain.second_spell..'] waiting on recast. ('..seconds_to_clock(spell_recasts[second_spell_id]/60)..')')
-					return
+					sc_commit()
+					return true
 				end
 
 				if not state.Buff['Immanence'] then windower.chat.input('/ja "Immanence" <me>') end
@@ -603,10 +654,12 @@ function handle_job_elemental(command, target)
 			end
 		elseif command == 'endskillchain' then
 			local spell_recasts = windower.ffxi.get_spell_recasts()
-			local helix = data.elements.helix_of[state.ElementalMode.value]..'helix'
-			local helix_id = get_spell_id_by_name(helix)
+			local helix, why = sc_end_spell(state.ElementalMode.value, rules)
+			local helix_id = helix and get_spell_id_by_name(helix)
 
-			if spell_recasts[helix_id] > (spell_latency + 1.3*60) then
+			if not helix then
+				add_to_chat(123, 'Abort: '..why)
+			elseif spell_recasts[helix_id] > (spell_latency + 1.3*60) then
 				add_to_chat(123,'Abort: ['..helix..'] waiting on recast. ('..seconds_to_clock(spell_recasts[helix_id]/60)..')')
 			else
 				if not state.Buff['Immanence'] then windower.chat.input('/ja "Immanence" <me>') end
@@ -759,4 +812,232 @@ end
 
 function job_zone_change(new_id, old_id)
 	sc_abort('zoned')
+end
+
+-------------------------------------------------------------------------------------------------------------------
+-- Phase 3: which spells make the chain
+-- Immanence skillchain properties (BG Wiki, Immanence and Community Scholar Guide). Tier I helixes, so a closing
+-- helix doesn't overwrite a magic burst.
+-------------------------------------------------------------------------------------------------------------------
+sc_spells = {
+	['Stone'] = {prop = 'Scission', element = 'Earth'},
+	['Water'] = {prop = 'Reverberation', element = 'Water'},
+	['Aero'] = {prop = 'Detonation', element = 'Wind'},
+	['Fire'] = {prop = 'Liquefaction', element = 'Fire'},
+	['Blizzard'] = {prop = 'Induration', element = 'Ice'},
+	['Thunder'] = {prop = 'Impaction', element = 'Lightning'},
+	['Geohelix'] = {prop = 'Scission', element = 'Earth', helix = true},
+	['Hydrohelix'] = {prop = 'Reverberation', element = 'Water', helix = true},
+	['Anemohelix'] = {prop = 'Detonation', element = 'Wind', helix = true},
+	['Pyrohelix'] = {prop = 'Liquefaction', element = 'Fire', helix = true},
+	['Cryohelix'] = {prop = 'Induration', element = 'Ice', helix = true},
+	['Ionohelix'] = {prop = 'Impaction', element = 'Lightning', helix = true},
+	['Noctohelix'] = {prop = 'Compression', element = 'Dark', helix = true},
+	['Luminohelix'] = {prop = 'Transfixion', element = 'Light', helix = true},
+}
+sc_spell_order = {'Stone', 'Water', 'Aero', 'Fire', 'Blizzard', 'Thunder', 'Geohelix', 'Hydrohelix', 'Anemohelix',
+	'Pyrohelix', 'Cryohelix', 'Ionohelix', 'Noctohelix', 'Luminohelix'}
+-- The tier I spell with the same property as each helix (Light and Dark have none)
+sc_tier1_of = {Geohelix = 'Stone', Hydrohelix = 'Water', Anemohelix = 'Aero', Pyrohelix = 'Fire',
+	Cryohelix = 'Blizzard', Ionohelix = 'Thunder'}
+
+local no_rules = {avoid = {}, no_helix = false}
+
+-- The boss's rules for a target (core.sortie), or none. Off with gs c toggle SCBoss.
+function sc_rules(target_id)
+	if not (core and core.sortie and state.SCBoss and state.SCBoss.value) then return no_rules end
+	local a = core.sortie.advice(core.combat.mob(target_id))
+	return a or no_rules
+end
+
+-- Walk a list of spells as a multi-step chain: the skillchains it makes, or nil if a step breaks it.
+function sc_walk(names)
+	local cur = sc_spells[names[1]] and sc_spells[names[1]].prop
+	local made = {}
+	for i = 2, #names do
+		local nxt = sc_spells[names[i]]
+		local sc = cur and nxt and core.sc.result(cur, nxt.prop)
+		if not sc then return nil end
+		made[#made + 1] = sc
+		cur = sc
+	end
+	return made
+end
+
+-- Can these spells go on this target? Checks the boss's no-helix rule and elements it heals from,
+-- both for each spell and for each skillchain they make.
+function sc_allowed(names, rules)
+	rules = rules or no_rules
+	for _, n in ipairs(names) do
+		local sp = sc_spells[n]
+		if sp and sp.helix and rules.no_helix then return false, (rules.boss or 'this target')..': no helix' end
+		if sp and rules.avoid[sp.element] then return false, ('%s: no %s (%s)'):format(rules.boss or 'this target', sp.element, n) end
+	end
+	for _, sc in ipairs(sc_walk(names) or {}) do
+		for _, e in ipairs(core.sc.burst[sc] or {}) do
+			if rules.avoid[e] then return false, ('%s: no %s (%s carries %s)'):format(rules.boss or 'this target', e, sc, e) end
+		end
+	end
+	return true
+end
+
+local function chain_entry(first, second, sc, note)
+	return {skillchain = sc, first_spell = first, second_spell = second, burst_elements = core.sc.burst_text(sc), note = note}
+end
+
+-- Does first -> second make a skillchain of this level that bursts the element, within the closer mode and rules?
+local function sc_fits(first, second, level, element, rules, nonhelix)
+	local f, s = sc_spells[first], sc_spells[second]
+	if not (f and s) or first == second then return nil end
+	if nonhelix and s.helix then return nil end
+	local sc = core.sc.result(f.prop, s.prop)
+	if not sc or core.sc.level[sc] ~= tonumber(level) or not core.sc.bursts(sc, element) then return nil end
+	if not sc_allowed({first, second}, rules) then return nil end
+	return sc
+end
+
+-- Every pair that fits, best first: the closer mode's preference, then fewer helixes, then the cheaper spells.
+local function sc_search(level, element, rules, nonhelix)
+	local found = {}
+	for i, first in ipairs(sc_spell_order) do
+		for j, second in ipairs(sc_spell_order) do
+			local sc = sc_fits(first, second, level, element, rules, nonhelix)
+			if sc then
+				local helixes = (sc_spells[first].helix and 1 or 0) + (sc_spells[second].helix and 1 or 0)
+				local closer_pref = (not nonhelix and not sc_spells[second].helix) and 1 or 0
+				found[#found + 1] = {first = first, second = second, sc = sc, key = closer_pref * 1000 + helixes * 100 + i * 2 + j}
+			end
+		end
+	end
+	table.sort(found, function(a, b) return a.key < b.key end)
+	return found[1]
+end
+
+-- The chain for level '1' or '2' and an element: your usual chain when it fits the closer mode and the boss,
+-- otherwise the best pair that does, otherwise the other level. nil and a reason when nothing fits.
+function sc_pick(level, element, rules)
+	rules = rules or no_rules
+	local nonhelix = (state.SCCloser and state.SCCloser.value == 'Non-helix') or rules.no_helix
+	local mode = nonhelix and 'non-helix' or 'helix'
+	for _, lv in ipairs({level, level == '1' and '2' or '1'}) do
+		local note = lv ~= level and ('no level %s %s chain for %s here; using level %s'):format(level, mode, element, lv) or nil
+		local usual
+		if nonhelix then
+			local p = data.skillchains.scholar_nonhelix[lv] and data.skillchains.scholar_nonhelix[lv][element]
+			usual = p and {p[1], p[2]}
+		else
+			local e = data.skillchains.scholar[lv] and data.skillchains.scholar[lv][element]
+			usual = e and {e.first_spell, e.second_spell}
+		end
+		local sc = usual and sc_fits(usual[1], usual[2], lv, element, rules, nonhelix)
+		if sc then return chain_entry(usual[1], usual[2], sc, note) end
+		local best = sc_search(lv, element, rules, nonhelix)
+		if best then return chain_entry(best.first, best.second, best.sc, note) end
+	end
+	local why = ('no %s skillchain bursts %s'):format(mode, element)
+	if rules.boss then why = why..' within '..rules.boss..'\'s rules' end
+	return nil, why
+end
+
+-- Weapon skill chains: the closing helix becomes its tier I spell in non-helix mode.
+function sc_ws_chain(element, rules)
+	rules = rules or no_rules
+	local e = data.skillchains.scholar['ws'][element]
+	if not e then return nil, 'no weapon skill chain for '..element end
+	local second = e.second_spell
+	if (state.SCCloser.value == 'Non-helix') or rules.no_helix then
+		second = sc_tier1_of[second]
+		if not second then return nil, 'no non-helix closer for '..element end
+	end
+	local ok, why = sc_allowed({second}, rules)
+	if not ok then return nil, why end
+	for _, x in ipairs(core.sc.burst[e.skillchain] or {}) do
+		if rules.avoid[x] then return nil, ('%s: no %s (%s)'):format(rules.boss or 'this target', x, e.skillchain) end
+	end
+	return {skillchain = e.skillchain, weaponskill = e.weaponskill, second_spell = second, burst_elements = e.burst_elements}
+end
+
+-- Closing an open skillchain: the element's helix, or its tier I spell in non-helix mode.
+function sc_end_spell(element, rules)
+	rules = rules or no_rules
+	local spell = data.elements.helix_of[element]..'helix'
+	if (state.SCCloser.value == 'Non-helix') or rules.no_helix then
+		spell = sc_tier1_of[spell]
+		if not spell then return nil, 'no non-helix closer for '..element end
+	end
+	local ok, why = sc_allowed({spell}, rules)
+	if not ok then return nil, why end
+	return spell
+end
+
+-- A Sortie boss used a TP move: follow its counter element when it's your target (gs c toggle SCBoss).
+function sc_boss_advice(mob_id, advice)
+	if not (state.SCBoss and state.SCBoss.value and advice and advice.use) then return end
+	if not (player.target and player.target.id == mob_id) then return end
+	if state.ElementalMode.value ~= advice.use then
+		state.ElementalMode:set(advice.use)
+		add_to_chat(122, '[SC] '..advice.why)
+	end
+end
+
+-------------------------------------------------------------------------------------------------------------------
+-- SCH Sortie panel (gs c toggle SCPanel): closer mode, element, the boss's rules and the chains you'd get now.
+-------------------------------------------------------------------------------------------------------------------
+sc_panel = sc_panel or {box = nil, text = ''}
+
+function sc_panel_destroy()
+	if sc_panel.box then sc_panel.box:destroy() end
+	sc_panel.box, sc_panel.text = nil, ''
+end
+
+local function chain_line(level, element, rules)
+	local c, why = sc_pick(level, element, rules)
+	if not c then return ('L%s  -- %s'):format(level, why) end
+	return ('L%s  %s > %s = %s  MB %s'):format(level, c.first_spell, c.second_spell, c.skillchain, c.burst_elements)
+end
+
+function sc_panel_lines()
+	local id = core.combat.target_id()
+	local rules = sc_rules(id)
+	local element = rules.use or state.ElementalMode.value
+	local lines = {
+		('SCH  closer %s | element %s | stratagems %d%s'):format(state.SCCloser.value, element,
+			get_current_stratagem_count(), sc_chain and ' | CHAIN RUNNING' or ''),
+	}
+	if rules.boss then
+		local avoid = {}
+		for e in pairs(rules.avoid) do avoid[#avoid + 1] = e end
+		table.sort(avoid)
+		lines[#lines + 1] = ('%s  use %s  avoid %s%s'):format(rules.boss, rules.use or '?',
+			#avoid > 0 and table.concat(avoid, ', ') or 'nothing', rules.no_helix and '  NO HELIX' or '')
+		lines[#lines + 1] = rules.why
+	elseif id then
+		local m = core.combat.mob(id)
+		lines[#lines + 1] = ('%s%s'):format(m.name, m.tp and ('  last TP: '..m.tp.name) or '')
+	end
+	lines[#lines + 1] = chain_line('1', element, rules)
+	lines[#lines + 1] = chain_line('2', element, rules)
+	return lines
+end
+
+function sc_panel_update()
+	if not (state.SCPanel and state.SCPanel.value) then
+		if sc_panel.box then sc_panel.box:hide() end
+		return
+	end
+	if not sc_panel.box then
+		sc_panel.box = texts.new('', {pos = {x = 400, y = 300}, text = {size = 10, font = 'Consolas'},
+			bg = {alpha = 170}, flags = {draggable = true}})
+	end
+	local text = table.concat(sc_panel_lines(), '\n')
+	if text ~= sc_panel.text then
+		sc_panel.text = text
+		sc_panel.box:text(text)
+	end
+	sc_panel.box:show()
+end
+
+function job_unload()
+	send_command('unbind ^!h')
+	sc_panel_destroy()
 end
