@@ -39,7 +39,9 @@ print(bad)
 EOF
 )
 n=$(ls "$REP" | wc -l)
-echo "$n loaded, $errs with errors"; [ "$errs" = 0 ] && [ "$n" = 66 ] || fail=1
+chars=$(ls -d src/chars/*/ | grep -vc "/User/")
+expected=$((chars * 22))   # 22 jobs per character
+echo "$n loaded (expected $expected for $chars characters), $errs with errors"; [ "$errs" = 0 ] && [ "$n" = "$expected" ] || fail=1
 
 step "gear / bind / mode snapshots"
 if [ "${1:-}" = "--update" ]; then

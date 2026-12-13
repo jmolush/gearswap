@@ -16,7 +16,7 @@ Spec: docs/claude-bridge.md in the gearswap repo.
 --]]
 
 _addon.name = 'ClaudeBridge'
-_addon.author = 'Claude for Eisenzahn'
+_addon.author = 'Alacrious'
 _addon.version = '1.0.1'
 _addon.commands = {'cb', 'claudebridge'}
 
