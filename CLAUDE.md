@@ -55,7 +55,7 @@ In game: `//gs reload` after deploying.
 - GSX-Core: event bus + filters, timers, settings saved per character/job, sequencer, `gs c why` / `gs c trace`,
   command registry (`gs c core` lists commands), gear-file contract (`gs c contract`), blank sets for alts. Review and layer status: `docs/review-2026-12-13.md`.
 - GSX-Modes: PrimaryMode (F9), enfeebling Acc overrides, PDL toggle (Ctrl+Alt+F9: Off/On/Auto; Auto = 2 of 4+ songs,
-  2+ rolls, Geomancer support, GEO detection not built yet).
+  2+ rolls, Geomancer support: Fury + Frailty from Indi holders or Geo-Frailty luopans), haste/DW tiers (`gs c haste`).
 - GSX-Ranged: ranged engine (COR/RNG): `sets.midcast.RA.Aftermath[gun].Lv1-3`, shot tracking (`gs c shots`),
   layer order base → PDL → aftermath → Triple/Double Shot, True Shot, Barrage. See `docs/cor-ranged.md`.
 - Ammo restock (COR/RNG): AmmoMode on Ctrl+F7 (COR: Auto/Chrono/Living/Both/Off; RNG: Auto/Off). Auto = gear.RAbullet
@@ -69,20 +69,19 @@ Done: port to Selindrile HEAD, Phases 0-2, F9 model, SCH crash fixes, COR/RNG ra
 GSX rename + multi-character tooling (alts load blank, contract, migrations, char.py, deploy.bat),
 Phase 3 SCH (`docs/sch-phase3.md`), ClaudeBridge 1.1 (registry, contract tests, AH loop), Phase 4 WAR/BRD
 (`docs/phase4.md`), Phase 5 Geomancer PDL + haste/DW tiers (`docs/phase5.md`), Phase 6 resolver trail +
-ranged lookup (`docs/phase6.md`). Not yet deployed anywhere: everything after `0405c72`.
+ranged lookup (`docs/phase6.md`).
 Live on creationist (main PC): deploy `deploy-20261212-170145` = commit `2a7b2dd` (has the COR display error fixed in `933c427`; redeploy needed).
-Live on alacrious (multibox/test machine): deploy `deploy-20261213-193949` = commit `5c7bc44` (everything above:
-core split, GSX rename, alt support, ClaudeBridge 1.0.1; old `Eis-Core.lua` removed). ClaudeBridge needs
-`//lua reload ClaudeBridge` to pick up 1.0.1. The user edits gear files in the live folder too (2026-12-13: Domitius
+Live on alacrious (multibox/test machine): deploy `deploy-20261213-233119` = commit `b3543b5` (everything above,
+Phases 3-6 and ClaudeBridge 1.1.0 included). In game after it: `//gs reload` on each character and
+`//lua reload ClaudeBridge`. The user edits gear files in the live folder too (2026-12-13: Domitius
 BRD idle neck/back, carried into the repo after a deploy overwrote it; then Eisenzahn COR idle back and Domitius BRD
-Linos augments, carried in as `0405c72`). Deploys now fingerprint what they put live (`gsx-deployed.json`, written
-on alacrious at `0405c72`, live = repo) and refuse to overwrite live edits; carry such edits into the repo first
+Linos augments, carried in as `0405c72`). Deploys fingerprint what they put live (`gsx-deployed.json`, on alacrious at
+`b3543b5`, live = repo) and refuse to overwrite live edits; carry such edits into the repo first
 (stage the live file, copy it over the repo file, check --update, commit).
 alacrious clone: `C:\Users\jmolu\OneDrive\Desktop\_CLAUDE\gearswap`; Windower: `C:\Program Files (x86)\Windower`.
 
 ## Next
-- **Deploy** Phases 3-6 + ClaudeBridge 1.1 to alacrious when the user says so (pull the clone first; dry run;
-  `//gs reload` and `//lua reload ClaudeBridge` after). Then test SCH Phase 3 in Sortie on Eisenzahn.
+- **Test** SCH Phase 3 in Sortie on Eisenzahn (deployed 2026-12-13 as `b3543b5`).
 - **Gear files to pure data (Phase 6, waiting for the user's go):** move the key binds (645 lines, identical on
   all three characters for every job) into the job files as migration `m003_binds_to_jobs.py`; gear files keep
   sets, macro book and lockstyle. Rewrites every gear file, so ask first and carry live edits in before.
