@@ -1,4 +1,25 @@
-# ClaudeBridge: spec and v1 (2026-12-12)
+# ClaudeBridge: spec, v1 (2026-12-12) and v1.1 (2026-12-13)
+
+**v1.1 built (registry, contracts, auction house orders):**
+- **Registry** `addons/ClaudeBridge/registry.json`: every command the bridge accepts for Bidder, craft, Dimmer,
+  findAll, pointwatch and checkparam, word by word, with typed arguments (item, int with range, enum, text,
+  pattern). The addon refuses any command for those addons that doesn't match an entry exactly; Claude builds
+  commands from the same file (`python3 tools/ingame.py registry`, `... cmd <who> <id> name=value`).
+- **Tiers:** A shows or reads (findall, cp, pw rates, craft status/find, bidder status). C acts (craft make/repeat,
+  dim) and needs `//cb automation on`. AH spends gil and needs `//cb ah on`.
+- **Contract tests** `tools/bridge/test_contracts.sh`: each addon's real code (copied from alacrious into
+  `tools/bridge/vendor/`) runs every registry command, split the way Windower splits it, and the test checks what it
+  did (Bidder: packet 0x4E with item id, price and single/stack; findAll: the query; pointwatch: the printed line).
+  Commands built by `ingame.py` must match the same entry in the addon. Part of `tools/check.sh`.
+- **Auction house orders** (`@ah buy "<item>" <0|1> <price> [max= step= count= every=]`): one Bidder bid per
+  interval (5 s minimum), then item count and gil decide whether it bought. A bid that doesn't buy raises the price by
+  `step` up to `max`; no sale at `max` stops the order. Also stops when gil can't cover the bid, inventory is full,
+  on zoning, when the bridge or purchases are turned off, on `//cb stop`, or `@ah stop`. Progress in chat and in
+  `mail/<Character>/ah.json`. Claude prints the order with `ingame.py ah ... ` and sends it only with `--confirm`
+  after the user says yes. Bidder's own `repeat` is not in the registry.
+- pointwatch shows EP/hr only in its on-screen box, so the registry has one fixed `pw eval` line that prints EP,
+  EP/hr, CP/hr and XP/hr to chat; no other `pw eval` is accepted.
+
 
 **v1 built:** `addons/ClaudeBridge/ClaudeBridge.lua` (install to `Windower/addons/ClaudeBridge/`), Claude's tool
 `tools/ingame.py`, tests `luajit tools/bridge/test_bridge.lua` (31 checks). Changes from the draft below:

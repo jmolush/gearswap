@@ -24,6 +24,10 @@ step "ClaudeBridge tests"
 luajit tools/bridge/test_bridge.lua | tail -1 | tee /tmp/check_bridge.txt
 grep -q ", 0 failed" /tmp/check_bridge.txt || fail=1
 
+step "ClaudeBridge registry contracts (each addon's real code)"
+bash tools/bridge/test_contracts.sh | tail -1 | tee /tmp/check_contracts.txt
+grep -q ", 0 failed" /tmp/check_contracts.txt || fail=1
+
 step "deploy script"
 python3 tools/test_deploy.py | tail -1 | tee /tmp/check_deploy.txt
 grep -q ", 0 failed" /tmp/check_deploy.txt || fail=1

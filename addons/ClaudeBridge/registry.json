@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "about": "Every addon command ClaudeBridge accepts, word by word. The addon checks each command against this file and refuses anything that does not match an entry exactly; Claude builds commands from the same file (tools/ingame.py cmd). Tiers: A shows or reads, C acts in game (needs //cb automation on), AH spends gil (needs //cb ah on). Placeholders: {name} takes one word or one quoted phrase; {rest...} takes the remaining words. Checked against each addon's real code in tools/bridge/test_contracts.lua.",
+  "heads": {"bidder": "Bidder", "craft": "craft", "dim": "Dimmer", "dimmer": "Dimmer", "findall": "findAll", "pw": "PointWatch", "cp": "checkparam", "checkparam": "checkparam"},
+  "commands": [
+    {"id": "bidder.buy", "tier": "AH", "words": ["bidder", "buy", "{item}", "{stack}", "{price}"],
+     "args": {"item": {"type": "item", "auction": true}, "stack": {"type": "enum", "values": ["0", "1"]}, "price": {"type": "int", "min": 1, "max": 999999999}},
+     "help": "One auction house bid: item, 0 single or 1 stack, price in gil. Orders go through @ah buy, which checks each bid."},
+    {"id": "bidder.status", "tier": "A", "words": ["bidder", "status"], "args": {}, "help": "Bidder's repeat status."},
+
+    {"id": "craft.make", "tier": "C", "words": ["craft", "make", "{recipe}", "{count}"],
+     "args": {"recipe": {"type": "text", "max": 40}, "count": {"type": "int", "min": 1, "max": 99}},
+     "help": "Queue count syntheses of a recipe (craft finds it by name)."},
+    {"id": "craft.repeat", "tier": "C", "words": ["craft", "repeat", "{count}"],
+     "args": {"count": {"type": "int", "min": 1, "max": 99}}, "help": "Repeat the last synthesis count times."},
+    {"id": "craft.pause", "tier": "C", "words": ["craft", "pause"], "args": {}, "help": "Pause the craft queue."},
+    {"id": "craft.resume", "tier": "C", "words": ["craft", "resume"], "args": {}, "help": "Resume the craft queue."},
+    {"id": "craft.clear", "tier": "C", "words": ["craft", "clear"], "args": {}, "help": "Empty the craft queue."},
+    {"id": "craft.status", "tier": "A", "words": ["craft", "status"], "args": {}, "help": "craft's queue and settings."},
+    {"id": "craft.find", "tier": "A", "words": ["craft", "find", "{query}"],
+     "args": {"query": {"type": "text", "max": 40}}, "help": "Find recipes whose name contains the text."},
+    {"id": "craft.find_details", "tier": "A", "words": ["craft", "find", "{query}", "details"],
+     "args": {"query": {"type": "text", "max": 40}}, "help": "Find recipes with their ingredients and crystal."},
+
+    {"id": "dimmer.use", "tier": "C", "words": ["dim"], "args": {},
+     "help": "Teleport this character with the first ready Dimensional Ring (Holla, then Dem, then Mea)."},
+    {"id": "dimmer.all", "tier": "C", "words": ["dim", "all"], "args": {}, "help": "Every character running Dimmer teleports."},
+    {"id": "dimmer.use_long", "tier": "C", "words": ["dimmer"], "args": {}, "help": "Same as dim."},
+    {"id": "dimmer.all_long", "tier": "C", "words": ["dimmer", "all"], "args": {}, "help": "Same as dim all."},
+
+    {"id": "findall.search", "tier": "A", "words": ["findall", "{terms...}"],
+     "args": {"terms": {"type": "text", "max": 60}}, "help": "Find an item across every character and storage."},
+    {"id": "findall.char", "tier": "A", "words": ["findall", "{char}", "{terms...}"],
+     "args": {"char": {"type": "pattern", "pattern": "^:%a+$", "example": ":Regelinda"}, "terms": {"type": "text", "max": 60}},
+     "help": "Find an item on one character (:Name)."},
+
+    {"id": "pointwatch.rates", "tier": "A",
+     "words": ["pw", "eval", "windower.add_to_chat(207,'[PW]_EP_'..tostring(ep.current)..'/'..tostring(ep.tnml)..'_ML'..tostring(ep.master_level)..'_EP/hr_'..tostring(ep.rate)..'_CP/hr_'..tostring(cp.rate)..'_XP/hr_'..tostring(xp.rate))"],
+     "args": {}, "help": "Print current EP, EP/hr, CP/hr and XP/hr to the chat log (pointwatch shows them only in its box)."},
+    {"id": "pointwatch.reset", "tier": "C", "words": ["pw", "reset"], "args": {}, "help": "Reset pointwatch's rates."},
+
+    {"id": "checkparam.me", "tier": "A", "words": ["cp"], "args": {}, "help": "Total stats of this character's equipped gear."},
+    {"id": "checkparam.me_long", "tier": "A", "words": ["checkparam"], "args": {}, "help": "Same as cp."}
+  ]
+}

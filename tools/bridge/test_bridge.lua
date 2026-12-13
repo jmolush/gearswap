@@ -121,6 +121,104 @@ windower.get_dir = real_get_dir
 -- Inbox files are deleted after reading.
 check(#windower.get_dir(base .. 'in/') == 0, 'inbox emptied')
 
+---------------------------------------------------------------------------------------------------
+-- Registry: addon commands must match registry.json word for word
+---------------------------------------------------------------------------------------------------
+local items = package.loaded.resources.items
+items[9539] = {id = 9539, en = "Beastmen's Medal", enl = "beastmen's medal", flags = {}}
+items[9540] = {id = 9540, en = "Beastmen's Seal", enl = "beastmen's seal", flags = {['No Auction'] = true, Exclusive = true}}
+bridge.registry = assert(bridge.load_registry('addons/ClaudeBridge/registry.json'))
+local function tier(c) local t, why = bridge.classify(c) return t, why end
+check(tier('bidder buy "Beastmen\'s Medal" 0 150000') == 'AH', 'one bid is tier AH')
+check(tier('bidder buy "beastmen\'s medal" 1 150000') == 'AH', 'item names are matched without case')
+local _, why = tier('bidder buy "Beastmen\'s Medal" 0 15k')
+check(why and why:find('whole number', 1, true), 'price must be a number: ' .. tostring(why))
+check(not tier('bidder buy "Beastmen\'s Medal" 2 150000'), 'stack must be 0 or 1')
+_, why = tier('bidder buy "Beastmen\'s Seal" 0 150000')
+check(why and why:find('cannot be sold', 1, true), 'an Exclusive item is refused: ' .. tostring(why))
+check(not tier('bidder buy "Not An Item" 0 5'), 'unknown items are refused')
+check(not tier('bidder repeat "Beastmen\'s Medal" 0 150000 30'), "Bidder's own repeat is not in the registry")
+check(not tier('bidder buy "Beastmen\'s Medal" 0 150000 extra'), 'extra words are refused')
+check(tier('findall beastmen\'s medal') == 'A', 'findall search is tier A')
+check(tier('findall :Regelinda medal') == 'A', 'findall on one character')
+check(not tier('findall medal -eexport'), 'findall export (writes a file) is refused')
+check(tier('cp') == 'A' and tier('checkparam') == 'A', 'checkparam is tier A')
+check(tier('dim') == 'C' and tier('dim all') == 'C', 'Dimmer acts: tier C')
+check(not tier('dim holla'), 'Dimmer takes no destination')
+check(tier('craft make "Sheep Leather" 5') == 'C', 'craft make is tier C')
+check(not tier('craft put "Sheep Leather" safe2'), 'craft put (moves items) is not in the registry')
+check(not tier('craft make "Sheep Leather" 500'), 'craft count is capped at 99')
+local pw = bridge.registry.commands[1]
+for _, e in ipairs(bridge.registry.commands) do if e.id == 'pointwatch.rates' then pw = e end end
+check(tier(table.concat(pw.words, ' ')) == 'A', 'the fixed pointwatch rates line is tier A')
+check(not tier('pw eval os.execute("del")'), 'any other pw eval is refused')
+check(not tier('bidder buy "Beastmen\'s Medal" 0 150000; lua u gearswap'), '; is refused before the registry')
+
+-- Tier AH needs //cb ah on; tier C needs //cb automation on
+events['addon command']('on')
+check(run(80, 'bidder buy "Beastmen\'s Medal" 0 150000'):find('auction house purchases are off', 1, true), 'AH off: one bid refused')
+local nsent = #sent
+check(run(81, 'dim'):find('automation commands are off', 1, true) and #sent == nsent, 'Dimmer blocked while automation is off')
+check(run(82, 'findall medal'):find('"status":"ran"', 1, true) and sent[#sent] == 'findall medal', 'findall runs')
+
+---------------------------------------------------------------------------------------------------
+-- @ah orders
+---------------------------------------------------------------------------------------------------
+local inv = {gil = 1000000, zone = 243, slots = {max = 80, {id = 9539, count = 0}}}
+windower.ffxi.get_items = function(bag) if bag then return nil end return {equipment = {}, gil = inv.gil, inventory = inv.slots} end
+windower.ffxi.get_info = function() return {zone = inv.zone} end
+local function medals() return inv.slots[1].count end
+local function bids() local n = 0 for _, c in ipairs(sent) do if c:find('^bidder buy') then n = n + 1 end end return n end
+local function last_bid() for i = #sent, 1, -1 do if sent[i]:find('^bidder buy') then return sent[i] end end end
+local function ahjson() local f = io.open(base .. 'ah.json') if not f then return '' end local t = f:read('*a') f:close() return t end
+
+check(run(90, '@ah buy "Beastmen\'s Medal" 0 150000'):find('auction house purchases are off', 1, true), '@ah refused while AH is off')
+events['addon command']('ah', 'on')
+local r = run(91, '@ah buy "Beastmen\'s Medal" 0 150000 max=160000 step=5000 count=2 every=5', 1)
+check(r:find('order started', 1, true), 'order starts: ' .. r)
+check(last_bid() == 'bidder buy "Beastmen\'s Medal" 0 150000', 'first bid at 150000: ' .. tostring(last_bid()))
+inv.slots[1].count, inv.gil = 1, inv.gil - 150000          -- that bid won
+tick(4.5)
+check(bridge.order and bridge.order.bought == 1, 'a won bid is counted')
+tick(2)
+check(bids() >= 2 and last_bid():find(' 150000$'), 'after a win it bids the same price again')
+tick(4.5)                                                     -- no sale
+check(bridge.order and bridge.order.price == 155000, 'no sale: raises by step to 155000')
+tick(5.5)                                                     -- 155000 bid, no sale
+check(bridge.order and bridge.order.price == 160000, 'then 160000')
+tick(5.5)                                                     -- 160000 bid, no sale at the top
+check(bridge.order == nil and ahjson():find('no sale at 160000, the top price', 1, true), 'no sale at the top price stops the order')
+check(bridge.last_order.bought == 1 and bridge.last_order.spent == 150000, 'report: 1 bought for 150000')
+
+events['addon command']('ah', 'on')
+run(92, '@ah buy "Beastmen\'s Medal" 0 150000 count=1', 1)
+inv.slots[1].count, inv.gil = 2, inv.gil - 150000
+tick(4.5); tick(5.5)
+check(bridge.order == nil and bridge.last_order.stopped == 'bought all 1', 'stops when the count is reached')
+
+inv.gil = 100000
+run(93, '@ah buy "Beastmen\'s Medal" 0 150000', 1)
+check(bridge.order == nil and bridge.last_order.stopped:find('not enough gil', 1, true), 'stops when gil cannot cover the bid')
+inv.gil = 1000000
+
+for i = 2, 80 do inv.slots[i] = {id = 1, count = 1} end
+run(94, '@ah buy "Beastmen\'s Medal" 0 150000', 1)
+check(bridge.order == nil and bridge.last_order.stopped == 'inventory is full', 'stops when inventory is full')
+for i = 2, 80 do inv.slots[i] = nil end
+
+run(95, '@ah buy "Beastmen\'s Medal" 0 150000', 1)
+inv.zone = 231
+tick(6)
+check(bridge.order == nil and bridge.last_order.stopped == 'zone changed', 'stops on zoning')
+inv.zone = 243
+
+run(96, '@ah buy "Beastmen\'s Medal" 0 150000', 1)
+events['addon command']('stop')
+check(bridge.order == nil and bridge.last_order.stopped == 'stopped by you', '//cb stop ends the order')
+check(run(97, '@ah buy "Beastmen\'s Seal" 0 150000'):find('cannot be sold', 1, true), 'orders use the same item checks')
+check(run(98, '@ah buy "Beastmen\'s Medal" 0 150000 max=170000'):find('needs step', 1, true), 'a max without a step is refused')
+events['addon command']('ah', 'off')
+
 os.execute('rm -rf "' .. root .. '"')
 print(('---- ClaudeBridge: %d passed, %d failed'):format(pass, fail))
 os.exit(fail == 0 and 0 or 1)
