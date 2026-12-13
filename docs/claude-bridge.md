@@ -1,4 +1,13 @@
-# ClaudeBridge: spec (draft, 2026-12-12)
+# ClaudeBridge: spec and v1 (2026-12-12)
+
+**v1 built:** `addons/ClaudeBridge/ClaudeBridge.lua` (install to `Windower/addons/ClaudeBridge/`), Claude's tool
+`tools/ingame.py`, tests `luajit tools/bridge/test_bridge.lua` (31 checks). Changes from the draft below:
+- Tier C is gated **in game**: blocked until the user runs `//cb automation on` (`//cb automation off` to close).
+- `gs c` commands are tier A only for mode/status verbs (cycle, cycleback, set, toggle, reset, unset, update, why,
+  trace, pdl, shots, settings, showset, display, and `gs c ammo` status). Any other `gs c` acts in game
+  (skillchains, Quick Draw, `ammo now`) and is tier C.
+- Command files may carry a second line of options: `capture=<seconds>` and `shot=1` (screenshot after capture).
+- GearSwap's red Lua errors print to the Windower console, which addons cannot read. Use `shot=1` to see them.
 
 A small Windower 4 addon that lets Claude send **allowlisted** console commands to a running FFXI
 instance on alacrious and read back what happened. Built for testing this GearSwap rebuild in game:

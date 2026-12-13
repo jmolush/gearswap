@@ -21,7 +21,7 @@ but less geared), **Domitius** (BRD and basic jobs). Upstream compatibility is n
 - SCH chains never send two chat inputs in the same frame (`sc_step` spacing).
 - **Never deploy to the live Windower folder without the user saying so.** Treat the user's PC as view-only unless asked.
 - The simulator's string.format is Windower-strict (nil in %s errors). Keep it that way.
-- Before every commit: `tools/sim/test.sh` (all pass), `tools/sim/run_all.sh src <dir>` (0 errors),
+- Before every commit: `tools/sim/test.sh` (all pass), `luajit tools/bridge/test_bridge.lua` (bridge changes), `tools/sim/run_all.sh src <dir>` (0 errors),
   `tools/sim/compare.py <old> <new>` (only intended changes), `tools/sim/check_items.py <dir> <res>` (0 problems).
 
 ## Setup on a new machine
@@ -58,8 +58,9 @@ alacrious clone: `C:\Users\jmolu\OneDrive\Desktop\_CLAUDE\gearswap`; Windower: `
 - **Phase 4:** WAR modes (Normal / DT / Subtle Blow / Dual Wield / Crit Aftermath), BRD Miracle Cheer
   (gear only; Domitius: Blurred Harp +1, no Marsyas/Daurdabla; Eisenzahn: Marsyas, no Daurdabla), dummy songs.
 - **Phase 5:** PDL Geomancer detection (Indi on players first, luopan second), haste/DW tiers (no GearInfo installed).
-- **ClaudeBridge (spec'd, not built):** allowlisted in-game command bridge on alacrious via a file mailbox.
-  Spec: `docs/claude-bridge.md`. Addon/plugin inventory and considerations: `docs/windower-addons.md`.
+- **ClaudeBridge v1 (built):** allowlisted in-game command bridge on alacrious via a file mailbox. Addon
+  `addons/ClaudeBridge/` (install to `Windower/addons/ClaudeBridge/`), Claude's side `tools/ingame.py` (run on alacrious:
+  `python3 tools/ingame.py status|send <who> "<cmd>"`), tests `luajit tools/bridge/test_bridge.lua`. Spec: `docs/claude-bridge.md`. Addon/plugin inventory and considerations: `docs/windower-addons.md`.
 - **Phase 7 (parked):** procedurally generated gear sets.
 
 ## Open questions for the user
@@ -70,4 +71,4 @@ alacrious clone: `C:\Users\jmolu\OneDrive\Desktop\_CLAUDE\gearswap`; Windower: `
 5. The user's full shortcut list: deferred by the user (easy add later).
 6. ~~Windower profile~~ answered: alacrious launches the **720** profile (1080 also used). `send` and `Silmaril`
    added to `scripts/init.txt` (run by the 720, 1080 and test profiles); backup `init.txt.bak-20261213-0356`.
-7. ClaudeBridge tier C (Silmaril and other automation commands): only on explicit request, or block entirely?
+7. ClaudeBridge tier C: v1 blocks it until the user runs `//cb automation on` in game; confirm that's what they want.
