@@ -75,4 +75,5 @@ alacrious clone: `C:\Users\jmolu\OneDrive\Desktop\_CLAUDE\gearswap`; Windower: `
 5. The user's full shortcut list: deferred by the user (easy add later).
 6. ~~Windower profile~~ answered: alacrious launches the **720** profile (1080 also used). `send` and `Silmaril`
    added to `scripts/init.txt` (run by the 720, 1080 and test profiles); backup `init.txt.bak-20261213-0356`.
+   `lua load Bidder` (the addon, not the old Bidder.dll plugin) added 2026-12-13; backup `init.txt.bak-20261213-1818`.
 7. ClaudeBridge tier C: v1 blocks it until the user runs `//cb automation on` in game; confirm that's what they want.

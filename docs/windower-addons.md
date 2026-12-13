@@ -8,6 +8,7 @@
 The user launches the **720** profile (sometimes 1080). Their `scripts/autoload/profile.*.txt` files were last
 generated in May 2026 and differ from `settings.xml`; both end with `exec init.txt`. On 2026-12-12 `lua load send`
 and `lua load Silmaril` were added to `scripts/init.txt` so those two load on 720 and 1080 (and test).
+`lua load Bidder` (the addon) was added the same way on 2026-12-13.
 
 ## Loaded at startup (settings.xml)
 | Addon | Source | What it does | Bridge / project notes |
