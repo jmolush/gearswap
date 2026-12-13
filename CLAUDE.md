@@ -41,7 +41,9 @@ In game: `//gs reload` after deploying.
 - Ranged engine (COR/RNG): `sets.midcast.RA.Aftermath[gun].Lv1-3`, shot tracking (`gs c shots`),
   layer order base → PDL → aftermath → Triple/Double Shot, True Shot, Barrage. See `docs/cor-ranged.md`.
 - Ammo restock (COR/RNG): AmmoMode on Ctrl+F7 (COR: Auto/Chrono/Living/Both/Off; RNG: Auto/Off). Auto = gear.RAbullet
-  + gear.MAbullet on Death Penalty/Armageddon, or `ammo_plan[<weapon set>]` in the gear file. Source: gun in hand,
+  + gear.MAbullet on Death Penalty/Armageddon, or `ammo_plan[<weapon set>]` in the gear file. RNG Auto = what the
+  equipped weapon shoots (`DefaultAmmo['<weapon>']` wins over `DefaultAmmo['<type>']`: Fail-Not → Chrono Arrow,
+  Gastraphetes → Quelling Bolt). Source: gun in hand,
   else its pouch (user owns every pouch); never swaps guns; out of combat; threshold 98. `gs c ammo [now]`.
 
 ## Status (2026-12-12)

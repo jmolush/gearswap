@@ -49,6 +49,16 @@ function character_user_job_setup()
 						['MagicUnlimited'] = "Hauksbok Bolt",
 						['MagicAccUnlimited'] ="Hauksbok Bolt"}
 	}
+
+	-- Per-weapon ammo (wins over the weapon type above): Fail-Not shoots its own Chrono Arrows.
+	DefaultAmmo['Fail-Not'] = {['Default'] = "Chrono Arrow",
+					['WS'] = "Chrono Arrow",
+					['Acc'] = "Chrono Arrow",
+					['Magic'] = "Chrono Arrow",
+					['MagicAcc'] = "Chrono Arrow",
+					['Unlimited'] = "Hauksbok Arrow",
+					['MagicUnlimited'] = "Hauksbok Arrow",
+					['MagicAccUnlimited'] = "Hauksbok Arrow"}
 	
 	gear.tp_ranger_jse_back = {name="Belenus's Cape",augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','"Store TP"+10',}}
 	gear.wsd_ranger_jse_back = {name="Belenus's Cape",augments={'AGI+20','Rng.Acc.+20 Rng.Atk.+20','Weapon skill damage +10%',}}

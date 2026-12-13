@@ -745,6 +745,11 @@ function core.ammo.wanted()
 	if type(plan) == 'table' then return plan end
 	local list, seen = {}, {}
 	local function add(a) if a and not seen[a] and makeable(a) then seen[a] = true; list[#list + 1] = a end end
+	-- A job can supply its own Auto list (RNG: what the equipped weapon shoots).
+	if type(core.ammo.auto) == 'function' then
+		for _, a in ipairs(core.ammo.auto() or {}) do add(a) end
+		return list
+	end
 	-- Stock what you shoot, plus the magic WS bullet when the gun has a magic WS (Leaden Salute, Wildfire).
 	local range = player and player.equipment and player.equipment.range
 	add(gear and gear.RAbullet)

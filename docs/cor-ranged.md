@@ -51,3 +51,8 @@ Source order: the gun in hand if it makes that bullet (Death Penalty: Living, Fo
 else the bullet's pouch. It never swaps guns (that costs TP). Out of combat only; `gs c ammo now` ignores combat.
 `gs c ammo` shows counts and the next source. Optional per-set override in a gear file:
 `ammo_plan = { Earp = {'Chrono Bullet'}, DeathPenalty = {'Living Bullet', 'Chrono Bullet'} }`
+
+### RNG
+AmmoMode on RNG is Auto / Off. Auto keeps stocked what the equipped weapon shoots: `DefaultAmmo['<weapon name>']`
+wins over `DefaultAmmo['<weapon type>']`. Fail-Not has its own entry (Chrono Arrow, restocked from Fail-Not or the
+Chrono Quiver); Gastraphetes uses the crossbow default (Quelling Bolt, from Gastraphetes or the Quelling B. Quiver).

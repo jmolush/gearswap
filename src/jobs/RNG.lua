@@ -73,6 +73,14 @@ function job_setup()
 
 	RangedWeaponType = ''
 	check_ranged_weapon_type()
+
+	-- AmmoMode Auto on RNG: keep stocked whatever the equipped weapon shoots (its Default ammo).
+	if core and core.ammo then
+		core.ammo.auto = function()
+			local t = ranged_ammo_table()
+			return t and t.Default and {t.Default} or {}
+		end
+	end
 	
 	DefaultAmmo = {
 		['Bow']  = {['Default'] = "Chrono Arrow",
@@ -321,35 +329,35 @@ function do_ammo_checks(spell, spellMap, eventArgs)
 	if state.Buff['Unlimited Shot'] and spell.type == 'WeaponSkill' then
 		if data.weaponskills.elemental:contains(spell.name) then
 			if check_ws_acc():contains('Acc') then
-				equip({ammo=DefaultAmmo[RangedWeaponType].MagicAccUnlimited})
+				equip({ammo=ranged_ammo_table().MagicAccUnlimited})
 			else
-				equip({ammo=DefaultAmmo[RangedWeaponType].MagicUnlimited})
+				equip({ammo=ranged_ammo_table().MagicUnlimited})
 			end
 		else
-			equip({ammo=DefaultAmmo[RangedWeaponType].Unlimited})
+			equip({ammo=ranged_ammo_table().Unlimited})
 		end
 		return
 	elseif not state.UseDefaultAmmo.value then
 	elseif spell.name == 'Shadowbind' then
-		equip({ammo=DefaultAmmo[RangedWeaponType].Default})
+		equip({ammo=ranged_ammo_table().Default})
 	elseif spell.action_type == 'Ranged Attack' then
 		if state.RangedMode.value:contains('Acc') then
-			equip({ammo=DefaultAmmo[RangedWeaponType].Acc})
+			equip({ammo=ranged_ammo_table().Acc})
 		else
-			equip({ammo=DefaultAmmo[RangedWeaponType].Default})
+			equip({ammo=ranged_ammo_table().Default})
 		end
 	elseif spell.type == 'WeaponSkill' then
 		if data.weaponskills.elemental:contains(spell.name) then
 			if check_ws_acc():contains('Acc') then
-				equip({ammo=DefaultAmmo[RangedWeaponType].MagicAcc})
+				equip({ammo=ranged_ammo_table().MagicAcc})
 			else
-				equip({ammo=DefaultAmmo[RangedWeaponType].Magic})
+				equip({ammo=ranged_ammo_table().Magic})
 			end
 		else
 			if check_ws_acc():contains('Acc') then
-				equip({ammo=DefaultAmmo[RangedWeaponType].Acc})
+				equip({ammo=ranged_ammo_table().Acc})
 			else
-				equip({ammo=DefaultAmmo[RangedWeaponType].WS})
+				equip({ammo=ranged_ammo_table().WS})
 			end			
 		end
 			
@@ -361,8 +369,8 @@ function do_ammo_checks(spell, spellMap, eventArgs)
 end
 
 function job_aftercast(spell, spellMap, eventArgs)
-	if state.UseDefaultAmmo.value and player.equipment.range and RangedWeaponType ~= 'None' and DefaultAmmo[RangedWeaponType].Default then
-		equip({ammo=DefaultAmmo[RangedWeaponType].Default})
+	if state.UseDefaultAmmo.value and player.equipment.range and RangedWeaponType ~= 'None' and ranged_ammo_table().Default then
+		equip({ammo=ranged_ammo_table().Default})
 	end
 end
 
@@ -442,4 +450,10 @@ end
 
 function job_unload()
 	send_command('unbind ^f7')
+end
+
+-- Ammo table for the equipped weapon: DefaultAmmo['<weapon name>'] (eg Fail-Not) wins over DefaultAmmo['<type>'].
+function ranged_ammo_table()
+	local by_weapon = player and player.equipment and player.equipment.range and DefaultAmmo[player.equipment.range]
+	return by_weapon or DefaultAmmo[RangedWeaponType] or {}
 end
