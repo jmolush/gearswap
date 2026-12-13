@@ -72,4 +72,16 @@ return function(sim)
     for _, m in ipairs(sim.report.messages) do if tostring(m):find('DS FN Acc AM', 1, true) then before = true end end
     sim.check(before, 'gs c why 2 shows the trail before')
     sim.check(core.use({}, 'empty') == false and core.use(nil, 'none') == false, 'core.use skips missing or empty sets')
+    -- Sel never clears its breadcrumbs between idle re-equips: each lookup appends 'sets', 'idle' again.
+    core.trace.begin('idle')
+    mote_vars.set_breadcrumbs:clear()
+    for i = 1, 3 do
+        mote_vars.set_breadcrumbs:append('sets'); mote_vars.set_breadcrumbs:append('idle')
+        equip({neck = 'Idle Neck'})
+    end
+    local all_plain = true
+    for i = 1, 3 do
+        if not core.trace.current[i]:find('^sets%.idle  neck=Idle Neck') then all_plain = false end
+    end
+    sim.check(all_plain, 'repeated idle equips: each labelled sets.idle, not sets.idle.sets.idle... (' .. tostring(core.trace.current[2]) .. ')')
 end

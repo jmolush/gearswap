@@ -68,7 +68,7 @@ Screenshots: `screenshot png` goes to `Windower/screenshots/`; Claude reads the 
 
 | Tier | Commands | Rule |
 |---|---|---|
-| A: testing | `gs reload` · `gs load <job>` · `gs c <anything>` · `gs equip <set>` · `gs showswaps` · `gs validate` · `gs debugmode` · `gs export` · `screenshot png/jpg` · `cb snapshot` | Runs when the bridge is on |
+| A: testing | `gs reload` · `gs load <job>` · `gs c <anything>` · `gs equip <set>` · `gs showswaps` · `gs validate` · `gs debugmode` · `gs export` · `screenshot png/jpg` (every reply carries a snapshot; there is no separate command) | Runs when the bridge is on |
 | B: addons and plugins | `lua load/unload/reload <addon>` · `load/unload <plugin>` | Runs, echoed. Never `unload LuaCore` (kills every addon, bridge included). Never load `GearSwap_2025` or the `Eisenzahn` folder (see §6) |
 | C: automation addons | `sm …` (Silmaril), `cor`, `amb`, `asc`, `sing`, `cpaddon` | Claude only sends these when the user asks in chat for that specific command |
 | Blocked | chat (`/p /t /l /l2 /s /sh /y /em` and `input` of any of them), `/ma /ja /ws /ra /item /pet`, trade, bazaar, delivery box, drop, sell, AH (`Bidder`, `SellNPC`, `Quicktrade`), crafting automation, `logout/shutdown/exit/quit`, `exec`, `alias`, `bind/unbind`, `lua invoke/exec`, `send @all …` | Always refused |

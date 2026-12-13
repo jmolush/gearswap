@@ -351,17 +351,22 @@ local function set_summary(set)
 end
 
 -- The set path Sel chose for the equip in progress, written the way you'd write it in a gear file.
+-- Sel appends to its breadcrumbs on every set lookup and clears them only on actions, status changes and
+-- updates, so repeated idle/engaged equips pile up ("sets.idle.sets.idle..."): read from the last 'sets'.
+-- Also returns the crumb count, which changes exactly when Sel has made a new lookup.
 function core.trace.path()
 	local crumbs = mote_vars and mote_vars.set_breadcrumbs
-	if not crumbs or #crumbs == 0 then return nil end
+	if not crumbs or #crumbs == 0 then return nil, 0 end
+	local start = 1
+	for i = #crumbs, 1, -1 do if tostring(crumbs[i]) == 'sets' then start = i break end end
 	local out
-	for _, name in ipairs(crumbs) do
-		name = tostring(name)
+	for i = start, #crumbs do
+		local name = tostring(crumbs[i])
 		if not out then out = name
 		elseif name:find("[ ']") or name:find('^%d') then out = out..'["'..name..'"]'
 		else out = out..'.'..name end
 	end
-	return out
+	return out, #crumbs
 end
 
 local function record(line)
@@ -376,7 +381,7 @@ function core.trace.begin(label)
 	end
 	core.trace.current = {}
 	core.trace.label = label
-	core.trace.path_seen = nil
+	core.trace.crumbs_seen = nil
 end
 
 -- A decision: a layer went on, stayed off, or a mode picked something. Shown by gs c why.
@@ -425,10 +430,10 @@ function core.trace.wrap_equip()
 	equip = function(...)
 		local tag = core.trace.reason
 		if not tag then
-			local path = core.trace.path()
-			if path and path ~= core.trace.path_seen then
+			local path, n = core.trace.path()
+			if path and n ~= core.trace.crumbs_seen then
 				tag = path
-				core.trace.path_seen = path
+				core.trace.crumbs_seen = n
 			else
 				local info = debug.getinfo(2, 'nSl')
 				tag = (info and (info.name or '?')..':'..(info.currentline or 0)) or '?'
