@@ -215,6 +215,9 @@ function update_job_states()
 	if display.labels then
 		labels = set_combine(labels, display.labels)
 	end
+	labels.QuickDrawMode = labels.QuickDrawMode or "Quick Draw"
+	-- A mode with no label shows its own name instead of erroring (eg a mode added after this table was written).
+	setmetatable(labels, {__index = function(t, k) return k end})
 
 	stateBox:clear()
 	stateBox:append('   ')

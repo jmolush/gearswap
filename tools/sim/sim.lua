@@ -21,6 +21,28 @@ local report = { char = CHAR, job = JOB, errors = {}, messages = {}, binds = {},
 
 -- Virtual runtime: clock, scheduled callbacks, event handlers, captured game input.
 SIM = { now = 0, queue = {}, handlers = {}, inputs = {}, next_id = 0 }
+
+-- Windower's Lua (Lua 5.1 rules) errors on string.format("%s", x) unless x is a string or number;
+-- LuaJIT 2.1 silently calls tostring(). Make the sim as strict as the game so these errors show up.
+do
+    local raw_format = string.format
+    local function strict_format(fmt, ...)
+        local args, n, i = {...}, select('#', ...), 0
+        for spec in tostring(fmt):gmatch('%%[-+ #0]*%d*%.?%d*([%a%%])') do
+            if spec ~= '%' then
+                i = i + 1
+                if spec == 's' then
+                    local v = args[i]
+                    if i > n or (type(v) ~= 'string' and type(v) ~= 'number') then
+                        error(("bad argument #%d to 'format' (string expected, got %s)"):format(i + 1, i > n and 'no value' or type(v)), 2)
+                    end
+                end
+            end
+        end
+        return raw_format(fmt, ...)
+    end
+    string.format = strict_format
+end
 local function sim_input(s) SIM.inputs[#SIM.inputs + 1] = { t = SIM.now, cmd = tostring(s) } end
 local function sim_register(name, fn)
     SIM.handlers[name] = SIM.handlers[name] or {}
