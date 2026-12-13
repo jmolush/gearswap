@@ -221,3 +221,185 @@ core.command('boss', function(args)
 	msg(a.why)
 	if a.no_helix then msg('  no helix on this boss') end
 end, 'boss [hand thunder|wind]: Sortie boss advice for your target')
+
+---------------------------------------------------------------------------------------------------
+-- Haste on you (BG Wiki, Attack Speed): the buff alone can't tell Haste from Haste II or which marches you
+-- have, so the spells that land on you are remembered. Values are x/1024; change them in your globals.
+---------------------------------------------------------------------------------------------------
+core.haste = core.haste or {}
+core.haste.values = {
+	['Haste'] = 150, ['Haste II'] = 307, ['Hastega'] = 153, ['Hastega II'] = 307, ['Erratic Flutter'] = 307,
+	['Refueling'] = 102, ['Animating Wail'] = 153, ['Mighty Guard'] = 153,
+	['Honor March'] = 126, ['Victory March'] = 163, ['Advancing March'] = 108,   -- no instrument bonus: safe side
+	['Indi-Haste'] = 295, ['Geo-Haste'] = 295,
+}
+core.haste.gear = 256          -- equipment haste, assumed capped (25%)
+core.haste.default_haste = 307 -- the Haste buff when no spell was seen (most often Haste II)
+core.haste.last = {}           -- spell name -> os.clock() it landed on you
+core.haste.marches = {}        -- the last march songs on you, newest first
+
+core.on('spell_landed', function(actor_id, spell_id, targets)
+	local sp = res.spells[spell_id]
+	if not (sp and player) then return end
+	for _, t in ipairs(targets or {}) do
+		if t.id == player.id then
+			if core.haste.values[sp.en] and not sp.en:find('March') then core.haste.last.haste = sp.en end
+			if sp.en:find('March') then
+				for i = #core.haste.marches, 1, -1 do if core.haste.marches[i] == sp.en then table.remove(core.haste.marches, i) end end
+				table.insert(core.haste.marches, 1, sp.en)
+			end
+		end
+	end
+	core.geo.on_cast(actor_id, sp, targets)
+end)
+
+-- Magic haste from your buffs, capped at 448/1024, and what it's made of.
+function core.haste.magic()
+	local v, parts = 0, {}
+	local function add(name, value) v = v + value; parts[#parts + 1] = name end
+	local ids = S(player.buffs or {})
+	if ids:contains(33) then
+		local name = core.haste.last.haste or 'Haste II?'
+		add(name, core.haste.values[core.haste.last.haste] or core.haste.default_haste)
+	end
+	if ids:contains(580) then add('Geo-Haste', core.haste.values['Geo-Haste']) end
+	if buffactive['Mighty Guard'] then add('Mighty Guard', core.haste.values['Mighty Guard']) end
+	local marches = buffactive['March'] or 0
+	for i = 1, marches do
+		local name = core.haste.marches[i] or 'Honor March'
+		add(name, core.haste.values[name] or 126)
+	end
+	return math.min(v, 448), parts
+end
+
+-- Job ability haste you can see (Haste Samba 5%, Hasso 10%), capped at 256/1024.
+function core.haste.ability()
+	local v = 0
+	if buffactive['Haste Samba'] then v = v + 51 end
+	if buffactive['Hasso'] then v = v + 102 end
+	return math.min(v, 256)
+end
+
+-- Dual Wield from traits for your jobs (BG Wiki, Dual Wield): main job tiers by level, subjob at its level.
+core.haste.trait_tiers = {
+	NIN = {{85, 35}, {65, 30}, {45, 25}, {25, 15}, {10, 10}},
+	DNC = {{80, 30}, {60, 25}, {40, 15}, {20, 10}},
+	THF = {{98, 25}, {90, 15}, {83, 10}},
+}
+local function trait_for(job, level)
+	for _, tier in ipairs(core.haste.trait_tiers[job] or {}) do if level >= tier[1] then return tier[2] end end
+	return 0
+end
+function core.haste.trait()
+	local main = trait_for(player.main_job, player.main_job_level or 99)
+	local jp = player.job_points and player.job_points[(player.main_job or ''):lower()]
+	if jp and (jp.jp_spent or 0) >= 550 and (player.main_job == 'DNC' or player.main_job == 'THF') and (player.main_job_level or 0) >= 99 then
+		main = main + 5   -- DNC V, THF IV at 550 job points
+	end
+	local sub = trait_for(player.sub_job, player.sub_job_level or 0)
+	return math.max(main, sub)
+end
+
+-- Dual Wield needed from gear to reach the 80% delay cap: (1 - DW) x (1 - haste) >= 0.2
+function core.haste.dw_needed()
+	local magic = core.haste.magic()
+	local total = (magic + core.haste.ability() + core.haste.gear) / 1024
+	if total >= 0.8 then return 0 end
+	local need = math.ceil((1 - 0.2 / (1 - total)) * 100)
+	return math.max(0, need - core.haste.trait())
+end
+
+-- The tier name for sets.engaged.DW.<tier>: the smallest DW<n> that covers what gear must supply.
+core.haste.tiers = {0, 11, 21, 31, 41, 51, 61}
+function core.haste.tier()
+	local need = core.haste.dw_needed()
+	for _, n in ipairs(core.haste.tiers) do if need <= n then return 'DW'..n, need end end
+	return 'DW'..core.haste.tiers[#core.haste.tiers], need
+end
+
+---------------------------------------------------------------------------------------------------
+-- Geomancer support for PDL Auto: Fury on you (Attack Boost) and Frailty on your target.
+-- Frailty: an Indi-Frailty holder (Colure Active in the party buff packet, 0x076) or a Geo-Frailty luopan
+-- within 6 yalms of your target (BG Wiki, Geomancy: base radius 6 yalms).
+---------------------------------------------------------------------------------------------------
+core.geo = core.geo or {}
+core.geo.range = 6
+core.geo.indi = {}      -- holder id -> {spell, caster, at}
+core.geo.bubble = {}    -- caster id -> {spell, at}
+core.geo.colure = {}    -- party member id -> true while Colure Active (0x076)
+
+function core.geo.on_cast(actor_id, sp, targets)
+	if not (sp and sp.type == 'Geomancy') then return end
+	if sp.en:sub(1, 5) == 'Indi-' then
+		local holder = targets and targets[1] and targets[1].id or actor_id
+		core.geo.indi[holder] = {spell = sp.en, caster = actor_id, at = os.clock()}
+	elseif sp.en:sub(1, 4) == 'Geo-' then
+		core.geo.bubble[actor_id] = {spell = sp.en, at = os.clock()}
+	end
+end
+
+-- The party buff packet: who has Colure Active (an Indi is up on them).
+function core.geo.parse_party_buffs(data)
+	for k = 0, 4 do
+		local base = 5 + k * 0x30
+		local id = data:byte(base) + data:byte(base + 1) * 256 + data:byte(base + 2) * 65536 + data:byte(base + 3) * 16777216
+		if id ~= 0 then
+			local colure = false
+			for i = 0, 31 do
+				local low = data:byte(base + 0x10 + i)
+				local mask = data:byte(base + 8 + math.floor(i / 4))
+				local high = math.floor(mask / (4 ^ (i % 4))) % 4
+				if low + high * 256 == 612 then colure = true break end
+			end
+			core.geo.colure[id] = colure
+		end
+	end
+end
+
+if not core.geo.registered then
+	core.geo.registered = true
+	windower.raw_register_event('incoming chunk', function(id, data)
+		if id == 0x076 then
+			local ok, err = pcall(core.geo.parse_party_buffs, data)
+			if not ok then core.report('party buffs', err) end
+		end
+	end)
+end
+
+local function dist(a, b)
+	if not (a and b and a.x and b.x) then return math.huge end
+	return math.sqrt((a.x - b.x) ^ 2 + (a.y - b.y) ^ 2)
+end
+
+-- Is Frailty on this mob? true and where it comes from, or false.
+function core.geo.frailty(mob_id)
+	local mob = mob_id and windower.ffxi.get_mob_by_id(mob_id)
+	if not mob then return false end
+	for holder, indi in pairs(core.geo.indi) do
+		if indi.spell == 'Indi-Frailty' then
+			local active = (player and holder == player.id) and buffactive['Colure Active'] or core.geo.colure[holder]
+			local h = windower.ffxi.get_mob_by_id(holder)
+			if active and dist(h, mob) <= core.geo.range then return true, 'Indi-Frailty on '..(h and h.name or '?') end
+		end
+	end
+	for caster, geo in pairs(core.geo.bubble) do
+		if geo.spell == 'Geo-Frailty' then
+			local c = windower.ffxi.get_mob_by_id(caster)
+			local luopan = c and c.pet_index and windower.ffxi.get_mob_by_index(c.pet_index)
+			if luopan and (luopan.hpp or 0) > 0 and dist(luopan, mob) <= core.geo.range then return true, 'Geo-Frailty luopan' end
+		end
+	end
+	return false
+end
+
+function core.geo.fury() return buffactive['Attack Boost'] and true or false end
+
+core.on('zone', function() core.geo.indi, core.geo.bubble, core.geo.colure = {}, {}, {} end)
+
+core.command('haste', function()
+	local magic, parts = core.haste.magic()
+	local tier, need = core.haste.tier()
+	msg(('magic haste %d/1024 (%s), ability %d, gear %d assumed; trait DW %d%%; DW from gear needed %d%% -> sets.engaged.DW.%s')
+		:format(magic, #parts > 0 and table.concat(parts, ', ') or 'none', core.haste.ability(), core.haste.gear,
+			core.haste.trait(), need, tier))
+end, 'haste: magic haste on you, Dual Wield needed from gear and the DW tier set in use')

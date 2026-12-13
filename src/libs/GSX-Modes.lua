@@ -88,7 +88,13 @@ function core.pdl.counts()
 	return songs, rolls
 end
 
-function core.pdl.geo_support() return false end
+-- Geomancer support: Fury on you and Frailty on your target (GSX-Combat core.geo).
+function core.pdl.geo_support()
+	if not core.geo then return false end
+	local target = player and player.target and player.target.type == 'MONSTER' and player.target.id
+	local frailty = target and core.geo.frailty(target)
+	return core.geo.fury() and frailty and true or false
+end
 
 function core.pdl.qualifies()
 	local songs, rolls = core.pdl.counts()
@@ -227,6 +233,24 @@ end)
 
 core.filter('melee_set', core.pdl.melee)
 
+-- Dual Wield tiers: while you dual wield, layer sets.engaged.DW.DW<n> (the smallest that covers the Dual Wield
+-- your gear must supply at your current haste; gs c haste). Not over DT, defense modes or PDL.
+core.dw = {last = nil}
+function core.dw.melee(meleeSet)
+	if not (core.haste and state.CombatForm and state.CombatForm.value == 'DW') then return meleeSet end
+	if state.DefenseMode and state.DefenseMode.value ~= 'None' then return meleeSet end
+	if state.PrimaryMode and state.PrimaryMode.value == 'DT' then return meleeSet end
+	if core.pdl.active then return meleeSet end
+	local tier = core.haste.tier()
+	local layer = sets.engaged and sets.engaged.DW and rawget(sets.engaged.DW, tier)
+	if layer then meleeSet = set_combine(meleeSet, layer) end
+	return meleeSet
+end
+core.filter('melee_set', core.dw.melee)
+core.gear_input{jobs = 'NIN DNC THF BLU WAR', path = 'sets.engaged.DW.DW11',
+	use = 'Dual Wield tier sets (sets.engaged.DW.DW0 / DW11 / DW21 / DW31 / DW41 ...): gs c haste shows the one in use',
+	missing = 'one dual wield set for every haste level'}
+
 core.on('post_precast', function(spell)
 	if spell.type == 'WeaponSkill' then core.pdl.weaponskill(spell) end
 end)
@@ -236,7 +260,12 @@ core.on('post_midcast', function(spell, spellMap)
 end)
 
 core.on('tick', function()
-	if core.pdl.update() and not midaction() and player.status == 'Engaged' then
+	local changed = core.pdl.update()
+	if core.haste and state.CombatForm and state.CombatForm.value == 'DW' then
+		local tier = core.haste.tier()
+		if tier ~= core.dw.last then core.dw.last = tier; changed = true end
+	end
+	if changed and not midaction() and player.status == 'Engaged' then
 		send_command('gs c update')
 	end
 end)

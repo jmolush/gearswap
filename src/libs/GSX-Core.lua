@@ -119,6 +119,7 @@ function core.handle_action(act)
 	elseif act.category == 11 then
 		core.emit('tp_move', act.actor_id, act.param, target_id)
 	end
+	if act.category == 4 then core.emit('spell_landed', act.actor_id, act.param, act.targets) end   -- anyone's spell
 
 	for _, t in ipairs(act.targets) do
 		for _, a in ipairs(t.actions or {}) do
