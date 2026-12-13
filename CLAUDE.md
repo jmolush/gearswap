@@ -12,7 +12,9 @@ but less geared), **Domitius** (BRD and basic jobs). Upstream compatibility is n
 - `archive/` old exports, never deployed. `docs/` write-ups. `tests/` simulator scenarios.
 
 ## Rules
-- **Silmaril owns all automation** (singing, rolling, bursting). Do not build new automation.
+- **Silmaril owns combat and movement automation** (singing, rolling, bursting, following, pathing). Don't rebuild
+  those. Everything else (auction house via Bidder, other addons) is fair game through ClaudeBridge, with guardrails
+  and exactly formatted commands per extension.
 - **BG Wiki (bg-wiki.com) is the primary reference** for formulas and mechanics.
 - **F9 = Normal / DT / Acc** on every job except PLD and RUN (they keep OffenseMode on F9).
   Normal = low-DT full send; DT = engaged DT override; Acc = high-acc engaged + enfeebling `.Acc` (never nukes).
