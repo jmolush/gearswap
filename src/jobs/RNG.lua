@@ -54,6 +54,9 @@ end
 function job_setup()
 
 	state.AutoAmmoMode = M(true,'Auto Ammo Mode')
+	-- What to keep stocked (Ctrl+F7): see core.ammo in Eis-Core. Auto follows the weapon set.
+	state.AmmoMode = M{['description'] = 'Ammo Mode', 'Auto','Off'}
+	send_command('bind ^f7 gs c cycle AmmoMode')
 	state.UseDefaultAmmo = M(true,'Use Default Ammo')
 	state.TrueShotMode = M(true,'True Shot Mode')
 	state.Buff.Barrage = buffactive.Barrage or false
@@ -364,7 +367,9 @@ function job_aftercast(spell, spellMap, eventArgs)
 end
 
 function job_tick()
-	if check_ammo() then return true end
+	if core and core.ammo then
+		if core.ammo.check() then return true end
+	elseif check_ammo() then return true end
 	return false
 end
 
@@ -433,4 +438,8 @@ do
 			return false
 		end
 	end
+end
+
+function job_unload()
+	send_command('unbind ^f7')
 end

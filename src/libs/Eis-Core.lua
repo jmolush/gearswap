@@ -715,11 +715,108 @@ function core.ranged.report()
 	end
 end
 
+---------------------------------------------------------------------------------------------------
+-- Ammo restock (COR and RNG): what to keep stocked is chosen by AmmoMode (Ctrl+F7), not only by the gun.
+--   Auto   = ammo_plan[<Weapons value>] from the gear file if given, else gear.RAbullet, plus gear.MAbullet
+--            when the gun has a magic WS (Death Penalty: Leaden Salute, Armageddon: Wildfire);
+--            only bullets a pouch or gun can make
+--   Chrono / Living / Both = those bullets whatever gun is equipped        Off = nothing
+-- Sources, in order: the gun in hand if it makes that ammo (never swaps guns: that costs TP), then its pouch.
+-- Out of combat only (same as Sel). `gs c ammo` = status, `gs c ammo now` = restock now (ignores combat).
+---------------------------------------------------------------------------------------------------
+core.ammo = core.ammo or {}
+core.ammo.magic_ws_guns = {['Death Penalty'] = true, ['Armageddon'] = true}
+core.ammo.fixed = {
+	Chrono = {'Chrono Bullet'},
+	Living = {'Living Bullet'},
+	Both   = {'Chrono Bullet', 'Living Bullet'},
+}
+
+local function makeable(ammo)
+	local eq = data and data.equipment
+	return eq and ammo and ((eq.rema_ammo_pouch_of and eq.rema_ammo_pouch_of[ammo]) or (eq.rema_ammo_weapon_of and eq.rema_ammo_weapon_of[ammo])) and true or false
+end
+
+function core.ammo.wanted()
+	local mode = state.AmmoMode and state.AmmoMode.value or 'Auto'
+	if mode == 'Off' then return {} end
+	if core.ammo.fixed[mode] then return core.ammo.fixed[mode] end
+	local plan = type(ammo_plan) == 'table' and state.Weapons and ammo_plan[state.Weapons.value]
+	if type(plan) == 'table' then return plan end
+	local list, seen = {}, {}
+	local function add(a) if a and not seen[a] and makeable(a) then seen[a] = true; list[#list + 1] = a end end
+	-- Stock what you shoot, plus the magic WS bullet when the gun has a magic WS (Leaden Salute, Wildfire).
+	local range = player and player.equipment and player.equipment.range
+	add(gear and gear.RAbullet)
+	if core.ammo.magic_ws_guns[range] then add(gear and gear.MAbullet) end
+	return list
+end
+
+local function threshold(ammo)
+	if type(ammostock) == 'table' then return ammostock[ammo] or 98 end
+	return tonumber(ammostock) or 98
+end
+
+-- The source that would restock `ammo` right now: 'gun', 'pouch', or nil plus a reason.
+function core.ammo.source(ammo)
+	local eq = data.equipment
+	local range = player.equipment.range
+	if eq.rema_ammo_weapon_of[ammo] == range then
+		local u = get_usable_item(range)
+		if u and u.usable then return 'gun', range end
+	end
+	local pouch = eq.rema_ammo_pouch_of[ammo]
+	if pouch and item_available(pouch) then
+		local u = get_usable_item(pouch)
+		if u and u.next_use_time and (u.next_use_time + 18000 - os.time()) < 10 then return 'pouch', pouch end
+		return nil, pouch..' not ready'
+	end
+	return nil, pouch and ('no '..pouch) or 'nothing makes it'
+end
+
+-- Returns true when it started a restock (so the tick waits), like Sel's check_ammo.
+function core.ammo.check(force)
+	if not (state.AutoAmmoMode and state.AutoAmmoMode.value) then return false end
+	if useItem or not player.equipment.range or world.in_mog_house then return false end
+	if in_combat and not force then return false end
+	for _, ammo in ipairs(core.ammo.wanted()) do
+		if count_total_ammo(ammo) < threshold(ammo) then
+			local kind, name = core.ammo.source(ammo)
+			if kind == 'gun' then
+				windower.chat.input("/item '"..name.."' <me>")
+				add_to_chat(217, "You're low on "..ammo..", using "..name..".")
+				add_tick_delay(2)
+				return true
+			elseif kind == 'pouch' then
+				add_to_chat(217, "You're low on "..ammo..", using "..name..".")
+				useItem = true
+				useItemName = name
+				useItemSlot = 'waist'
+				return true
+			end
+		end
+	end
+	return false
+end
+
+function core.ammo.status()
+	local list = core.ammo.wanted()
+	msg('Ammo mode: '..tostring(state.AmmoMode and state.AmmoMode.value)..(#list == 0 and ' (nothing to restock)' or ''))
+	for _, ammo in ipairs(list) do
+		local kind, why = core.ammo.source(ammo)
+		msg(('  %s: %d / %d, next source: %s'):format(ammo, count_total_ammo(ammo), threshold(ammo), kind and (kind..' ('..why..')') or tostring(why)))
+	end
+end
+
 function user_self_command(commandArgs, eventArgs)
 	local cmd = commandArgs[1] and commandArgs[1]:lower()
 	if cmd == 'why' then core.trace.why()
 	elseif cmd == 'trace' then core.trace.enabled = not core.trace.enabled; msg('trace '..(core.trace.enabled and 'on' or 'off'))
 	elseif cmd == 'pdl' then core.pdl.status()
+	elseif cmd == 'ammo' then
+		if commandArgs[2] and commandArgs[2]:lower() == 'now' then
+			if not core.ammo.check(true) then msg('ammo: nothing to restock right now') end
+		else core.ammo.status() end
 	elseif cmd == 'shots' then
 		local sub = commandArgs[2] and commandArgs[2]:lower()
 		if sub == 'reset' then core.ranged.reset(); msg('shot counts cleared')

@@ -66,6 +66,9 @@ function job_setup()
 	state.RollMode = M{['description'] = 'RollMode','None','Recast','Weak','RecastLock','WeakLock'}
 	-- Whether to automatically generate bullets.
 	state.AutoAmmoMode = M(true,'Auto Ammo Mode')
+	-- What to keep stocked (Ctrl+F7): see core.ammo in Eis-Core. Auto follows the weapon set.
+	state.AmmoMode = M{['description'] = 'Ammo Mode', 'Auto','Chrono','Living','Both','Off'}
+	send_command('bind ^f7 gs c cycle AmmoMode')
 	state.UseDefaultAmmo = M(true,'Use Default Ammo')
 	state.TrueShotMode = M(true,'True Shot Mode')
 	-- Quick Draw gear: Normal = sets.precast.CorsairShot, Damage = .Damage (+ Obi/Orpheus), Proc = .Proc
@@ -83,7 +86,7 @@ function job_setup()
 	displayroll = true
 
 	define_roll_values()
-	init_job_states({"Capacity","AutoFoodMode","AutoTrustMode","LuzafRing","AutoWSMode","RngHelper","AutoShadowMode","AutoStunMode","AutoDefenseMode"},{"AutoBuffMode","AutoSambaMode","AutoRuneMode","Weapons","OffenseMode","RangedMode","WeaponskillMode","ElementalMode","IdleMode","Passive","RuneElement","CompensatorMode","RollMode","QuickDrawMode","TreasureMode",})
+	init_job_states({"Capacity","AutoFoodMode","AutoTrustMode","LuzafRing","AutoWSMode","RngHelper","AutoShadowMode","AutoStunMode","AutoDefenseMode"},{"AutoBuffMode","AutoSambaMode","AutoRuneMode","Weapons","OffenseMode","RangedMode","WeaponskillMode","ElementalMode","IdleMode","Passive","RuneElement","CompensatorMode","RollMode","QuickDrawMode","AmmoMode","TreasureMode",})
 end
 
 
@@ -391,7 +394,9 @@ function do_ammo_checks(spell, spellMap, eventArgs)
 end
 
 function job_tick()
-	if check_ammo() then return true end
+	if core and core.ammo then
+		if core.ammo.check() then return true end
+	elseif check_ammo() then return true end
 	return false
 end
 
@@ -413,4 +418,8 @@ function check_sweetspot(spell)
 	else
 		return false
 	end
+end
+
+function job_unload()
+	send_command('unbind ^f7')
 end

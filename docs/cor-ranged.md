@@ -39,3 +39,15 @@ Plat. Mog. Belt (SCH). The check now finds 0 problems.
 
 RNG's old aftermath group only switched to `.AM` Double Shot sets, which no gear file defined, so it never changed gear.
 RNG now uses the same `sets.midcast.RA.Aftermath[gun]` tables; `.AM` Double Shot variants still work.
+
+## Ammo restock (AmmoMode, Ctrl+F7)
+| Mode | Keeps stocked (threshold 98) |
+|---|---|
+| Auto | `gear.RAbullet`, plus `gear.MAbullet` on Death Penalty / Armageddon (Leaden Salute, Wildfire); or `ammo_plan[<weapon set>]` |
+| Chrono / Living / Both | those bullets, whatever gun is equipped |
+| Off | nothing |
+
+Source order: the gun in hand if it makes that bullet (Death Penalty: Living, Fomalhaut: Chrono, Armageddon: Devastating),
+else the bullet's pouch. It never swaps guns (that costs TP). Out of combat only; `gs c ammo now` ignores combat.
+`gs c ammo` shows counts and the next source. Optional per-set override in a gear file:
+`ammo_plan = { Earp = {'Chrono Bullet'}, DeathPenalty = {'Living Bullet', 'Chrono Bullet'} }`
