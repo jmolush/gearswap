@@ -1,0 +1,324 @@
+# Regelinda RUN
+
+[binds]  (in order: the last bind of a key wins)
+bind !@^f7 gs c toggle AutoWSMode
+bind !^f7 gs c toggle AutoFoodMode
+bind f7 gs c cycle Weapons
+bind ~f7 gs c cycleback Weapons
+bind @f8 gs c toggle AutoNukeMode
+bind ^f8 gs c toggle AutoStunMode
+bind !f8 gs c toggle AutoDefenseMode
+bind ^@!f8 gs c toggle AutoTrustMode
+bind @pause gs c cycle AutoBuffMode
+bind @scrolllock gs c cycle Passive
+bind f9 gs c cycle OffenseMode
+bind ^f9 gs c cycle HybridMode
+unbind @f9
+unbind @f9
+bind ~f9 gs c cycle RangedMode
+bind !f9 gs c cycle WeaponskillMode
+bind f10 gs c set DefenseMode Physical
+bind ^f10 gs c cycle PhysicalDefenseMode
+bind !f10 gs c toggle Kiting
+bind f11 gs c set DefenseMode Magical
+bind ^f11 gs c cycle MagicalDefenseMode
+bind @f11 gs c cycle CastingMode
+bind !f11 gs c cycle ExtraMeleeMode
+bind ^f12 gs c cycle ResistDefenseMode
+bind f12 gs c set DefenseMode Resist
+bind @f12 gs c cycle IdleMode
+bind !f12 gs c reset DefenseMode
+bind ^@!f12 gs reload
+bind pause gs c update user
+bind ^@!pause gs org
+bind ^@!backspace gs c buffup
+bind ^z gs c toggle Capacity
+bind ^y gs c toggle AutoCleanupMode
+bind ^t gs c cycle treasuremode
+bind !t input /target <bt>
+bind ^o fillmode
+bind @m gs c mount Ixion
+bind !@^f7 gs c toggle AutoWSMode
+bind !^f7 gs c toggle AutoFoodMode
+bind f7 gs c cycle Weapons
+bind ~f7 gs c cycleback Weapons
+bind @f8 gs c toggle AutoNukeMode
+bind ^f8 gs c toggle AutoStunMode
+bind !f8 gs c toggle AutoDefenseMode
+bind ^@!f8 gs c toggle AutoTrustMode
+bind @pause gs c cycle AutoBuffMode
+bind @scrolllock gs c cycle Passive
+bind f9 gs c cycle OffenseMode
+bind ^f9 gs c cycle HybridMode
+unbind @f9
+bind ~f9 gs c cycle RangedMode
+bind !f9 gs c cycle WeaponskillMode
+bind f10 gs c set DefenseMode Physical
+bind ^f10 gs c cycle PhysicalDefenseMode
+bind !f10 gs c toggle Kiting
+bind f11 gs c set DefenseMode Magical
+bind ^f11 gs c cycle MagicalDefenseMode
+bind @f11 gs c cycle CastingMode
+bind !f11 gs c cycle ExtraMeleeMode
+bind ^f12 gs c cycle ResistDefenseMode
+bind f12 gs c set DefenseMode Resist
+bind @f12 gs c cycle IdleMode
+bind !f12 gs c reset DefenseMode
+bind ^@!f12 gs reload
+bind pause gs c update user
+bind ^@!pause gs org
+bind ^@!backspace gs c buffup
+bind ^r gs c weapons Default
+bind ^z gs c toggle Capacity
+bind ^y gs c toggle AutoCleanupMode
+bind ^t gs c cycle treasuremode
+bind !t input /target <bt>
+bind ^o fillmode
+bind @m gs c mount Omega
+bind !` gs c SubJobEnmity
+bind @` gs c cycle RuneElement
+bind ^` gs c RuneElement
+bind @pause gs c cycle AutoRuneMode
+bind ^delete input /ja "Provoke" <stnpc>
+bind !delete input /ma "Cure IV" <stal>
+bind @delete input /ma "Flash" <stnpc>
+bind ^\\ input /ma "Protect IV" <t>
+bind @\\ input /ma "Shell V" <t>
+bind !\\ input /ma "Crusade" <me>
+bind ^backspace input /ja "Lunge" <t>
+bind @backspace input /ja "Gambit" <t>
+bind !backspace input /ja "Rayke" <t>
+bind @f8 gs c toggle AutoTankMode
+bind @f10 gs c toggle TankAutoDefense
+bind ^@!` gs c cycle SkillchainMode
+bind !r gs c weapons Lionheart;gs c update
+@input /macro book 13;wait 2;input /macro set 1
+bind f9 gs c cycle OffenseMode
+bind ^!f9 gs c cycle PDLMode
+
+[modes]
+AdjustTargets = true
+AspisMode = 250   [250, 500, 1000, Always, Never]
+AutoAcceptRaiseMode = false
+AutoArts = true
+AutoBuffMode = Off   [Off, Auto]
+AutoCleanupMode = false
+AutoContradanceMode = true
+AutoDefenseMode = false
+AutoEngageMode = false
+AutoFoodMode = false
+AutoHolyWaterMode = true
+AutoJumpMode = false
+AutoLockstyle = true
+AutoNukeMode = false
+AutoRemoveDoomMode = true
+AutoRuneMode = Off   [Off, Runes, Full]
+AutoSambaMode = Off   [Off, Haste Samba, Aspir Samba, Drain Samba II]
+AutoShadowMode = false
+AutoStunMode = false
+AutoSubMode = false
+AutoSuperJumpMode = false
+AutoTankMode = false
+AutoTrustMode = false
+AutoWSMode = false
+AutoWSRestore = true
+BlockWarp = false
+CancelStoneskin = true
+Capacity = false
+CastingMode = SIRD   [SIRD, Normal]
+CombatForm = 
+CombatWeapon = 
+CraftQuality = Normal   [Normal, HQ, NQ]
+CraftingMode = None   [None, Alchemy, Bonecraft, Clothcraft, Cooking, Fishing, Gathering, Goldsmithing, Leathercraft, Smithing, Synergy, Woodworking]
+DefenseMode = None   [None, Physical, Magical, Resist]
+DisplayMode = true
+ElementalMode = Fire   [Fire, Ice, Wind, Earth, Lightning, Water, Light, Dark]
+ElementalWheel = false
+EquipStop = off   [off, precast, midcast, pet_midcast]
+ExtraDefenseMode = None   [None, MP]
+HoverShot = true
+HybridMode = Tank   [Tank, Tank_HP, Normal, DTLite]
+IdleMode = Tank   [Tank, KiteTank]
+IdleStep = true
+Kiting = false
+MagicBurstMode = Off   [Off, Single, Lock]
+MagicalDefenseMode = MDT_HP   [MDT_HP, MDT]
+MaintainAftermath = true
+MiniQueue = true
+NotifyBuffs = false
+OffenseMode = Normal   [Normal, Acc, FullAcc]
+PCTargetMode = default   [default, stpt, stal, stpc]
+PDLMode = Off   [Off, On, Auto]
+Passive = None   [None]
+PhysicalDefenseMode = PDT_HP   [PDT_HP, PDT]
+RangedMode = Normal   [Normal]
+ReEquip = true
+RecoverMode = 35%   [35%, 60%, Always, Never]
+RefineWaltz = true
+RegenMode = None   [None, Duration, Potency]
+ResistDefenseMode = MEVA   [MEVA, MEVA_HP]
+RestingMode = Normal   [Normal]
+RngHelper = false
+RngHelperQuickDraw = false
+RuneElement = Ignis   [Ignis, Gelus, Flabra, Tellus, Sulpor, Unda, Lux, Tenebrae]
+SelectNPCTargets = false
+SelfWarp2Block = true
+SkillchainMode = Off   [Off, Single, Lock]
+SkipProcWeapons = true
+Stance = Hasso   [Hasso, Seigan, None]
+Steps = Quickstep   [Quickstep, Box Step, Stutter Step]
+SubCraft = None   [None, Alchemy, Bonecraft, Clothcraft, Cooking, Goldsmithing, Leathercraft, Smithing, Woodworking]
+TankAutoDefense = false
+TreasureMode = None   [None, Tag]
+Uninterruptible = Delay   [Delay, Off, Full]
+UnlockWeapons = false
+UseCustomTimers = true
+WakeUpWeapons = false
+WeaponSets = None   [None]
+Weapons = None   [None, Aettir, Lionheart, DualWeapons]
+WeaponskillMode = Match   [Match, Normal, Acc, FullAcc]
+
+[sets]
+sets.AccMaxTP: left_ear=Telos Earring
+sets.BehemothSuit: body=Behemoth Suit +1
+sets.Capacity: back=Mecisto. Mantle
+sets.Cure_Received: hands=Buremte Gloves, right_ring=Kunaji Ring, waist=Gishdubar Sash
+sets.Enmity: ammo=Staunch tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.Enmity.DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.Enmity.SIRD: ammo=Staunch tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Erilaz Galea +2, left_ear=Cryptic Earring, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Magnetic earring, right_ring=Moonbeam Ring, waist=Audumbla Sash
+sets.Kiting: legs=Carmine Cuisses +1
+sets.MP: body=Erilaz Surcoat +2, right_ear=Ethereal Earring, waist=Flume Belt +1
+sets.MaxTP: left_ear=Brutal Earring
+sets.Phalanx_Received: feet=Herculean Boots, hands=Regal gauntlets, head=Futhark Bandeau +3, main=Deacon Sword
+sets.Self_Healing: hands=Buremte Gloves, right_ring=Kunaji Ring, waist=Gishdubar Sash
+sets.Self_Refresh: waist=Gishdubar Sash
+sets.Sheltered: right_ring=Sheltered Ring
+sets.TreasureHunter: head=Wh. Rarab Cap +1, waist=Chaac Belt
+sets.buff.Battuta: hands=Turms Mittens +1
+sets.buff.Doom: left_ring=Eshmun's Ring, neck=Nicander's Necklace, right_ring=Eshmun's Ring, waist=Gishdubar Sash
+sets.buff.Embolden: back=Evasionist's Cape
+sets.defense.MDT: ammo=Yamarang, back=Ogma's Cape, body=Nyame Mail, feet=Erilaz Greaves +2, hands=Nyame Gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Shadow Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Erilaz Earring +1, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.defense.MDT_HP: ammo=Yamarang, back=Moonbeam cape, body=Nyame Mail, feet=Erilaz Greaves +2, hands=Nyame Gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Moonbeam Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Erilaz Earring +1, right_ring=Gelatinous ring +1, waist=Plat. Mog. Belt
+sets.defense.MEVA: ammo=Yamarang, back=Ogma's Cape, body=Nyame Mail, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Odnowa Earring +1, left_ring=Shadow Ring, legs=Nyame Flanchard, neck=Loricate Torque +1, right_ear=Erilaz Earring +1, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.defense.MEVA_HP: ammo=Yamarang, back=Moonbeam cape, body=Nyame Mail, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Odnowa Earring +1, left_ring=Shadow Ring, legs=Nyame Flanchard, neck=Loricate Torque +1, right_ear=Erilaz Earring +1, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.defense.PDT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Niqmaddu Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Erilaz Earring +1, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.defense.PDT_HP: ammo=Staunch Tathlum, back=Moonbeam cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Niqmaddu Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Erilaz Earring +1, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.element.Dark: head=Pixie Hairpin +1, left_ring=Archon Ring
+sets.engaged: ammo=Coiste Bodhar, back=Ogma's Cape, body=Adhemar Jacket +1, feet=Nyame Sollerets, hands=Adhemar Wrist. +1, head=Aya. Zucchetto +2, left_ear=Sherida Earring, left_ring=Chirich Ring +1, legs=Samnuha Tights, neck=Loricate Torque +1, right_ear=Telos Earring, right_ring=Niqmaddu ring, waist=Ioskeha Belt +1
+sets.engaged.Acc: ammo=Staunch Tathlum, back=Ogma's Cape, body=Adhemar Jacket +1, feet=Nyame Sollerets, hands=Adhemar Wrist. +1, head=Aya. Zucchetto +2, left_ear=Sherida Earring, left_ring=Chirich Ring +1, legs=Samnuha Tights, neck=Loricate Torque +1, right_ear=Telos Earring, right_ring=Niqmaddu ring, waist=Ioskeha Belt +1
+sets.engaged.Acc.DTLite: ammo=Staunch Tathlum, back=Ogma's Cape, body=Adhemar Jacket +1, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Aya. Zucchetto +2, left_ear=Sherida Earring, left_ring=Chirich Ring +1, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Erilaz Earring +1, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.engaged.Acc.Tank: ammo=Staunch Tathlum, back=Moonbeam Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Shadow Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Erilaz Earring +1, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.engaged.Acc.Tank_HP: ammo=Staunch Tathlum, back=Moonbeam Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Gelatinous Ring +1, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Erilaz Earring +1, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.engaged.DTLite: ammo=Staunch Tathlum, back=Ogma's Cape, body=Adhemar Jacket +1, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Aya. Zucchetto +2, left_ear=Sherida Earring, left_ring=Chirich Ring +1, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Erilaz Earring +1, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.engaged.FullAcc: ammo=Staunch Tathlum, back=Ogma's Cape, body=Adhemar Jacket +1, feet=Nyame Sollerets, hands=Adhemar Wrist. +1, head=Aya. Zucchetto +2, left_ear=Sherida Earring, left_ring=Chirich Ring +1, legs=Samnuha Tights, neck=Loricate Torque +1, right_ear=Telos Earring, right_ring=Niqmaddu ring, waist=Ioskeha Belt +1
+sets.engaged.FullAcc.DTLite: ammo=Staunch Tathlum, back=Ogma's Cape, body=Adhemar Jacket +1, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Aya. Zucchetto +2, left_ear=Sherida Earring, left_ring=Chirich Ring +1, legs=Samnuha Tights, neck=Loricate Torque +1, right_ear=Erilaz Earring +1, right_ring=Moonbeam Ring, waist=Ioskeha Belt +1
+sets.engaged.FullAcc.Tank: ammo=Staunch Tathlum, back=Moonbeam Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Shadow Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Erilaz Earring +1, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.engaged.FullAcc.Tank_HP: ammo=Staunch Tathlum, back=Moonbeam Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Gelatinous Ring +1, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Erilaz Earring +1, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.engaged.Tank: ammo=Staunch Tathlum, back=Moonbeam Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Shadow Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Erilaz Earring +1, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.engaged.Tank_HP: ammo=Staunch Tathlum, back=Moonbeam Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Gelatinous Ring +1, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Erilaz Earring +1, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.idle: ammo=Staunch Tathlum, back=Moonbeam Cape, body=Runeist coat +2, feet=Erilaz Greaves +2, hands=Regal Gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Moonbeam ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Erilaz Earring +1, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.idle.KiteTank: ammo=Staunch Tathlum +1, back=Moonbeam Cape, body=Nyame Mail, feet=Hippo. Socks +1, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Carmine Cuisses +1, main=Aettir, neck=Loricate Torque +1, right_ear=Tuisto Earring, right_ring=Moonbeam Ring, sub=Utu Grip, waist=Flume Belt +1
+sets.idle.Sphere: ammo=Staunch Tathlum, back=Moonbeam Cape, body=Mekosu. Harness, feet=Erilaz Greaves +2, hands=Regal Gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Moonbeam ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Erilaz Earring +1, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.idle.Tank: ammo=Staunch Tathlum, back=Moonbeam Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Gelatinous Ring +1, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Erilaz Earring +1, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.latent_refresh: waist=Fucho-no-obi
+sets.latent_refresh_grip: sub=Oneiros Grip
+sets.midcast.Cure: ammo=Staunch Tathlum +1, back=Tempered Cape +1, body=Vrikodara Jupon, feet=Skaoi Boots, hands=Buremte Gloves, head=Carmine Mask +1, left_ear=Mendi. Earring, left_ring=Lebeche Ring, legs=Carmine Cuisses +1, neck=Sacro Gorget, right_ear=Roundel Earring, right_ring=Janniston Ring, waist=Luminary Sash
+sets.midcast.FastRecast: left_ring=Weatherspoon ring, legs=Aya. Cosciales +2, neck=Voltsurge Torque, waist=Flume Belt +1
+sets.midcast.FastRecast.DT: ammo=Staunch Tathlum +1, back=Moonbeam Cape, body=Nyame Mail, feet=Erilaz Greaves +2, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Odnowa Earring +1, left_ring=Gelatinous Ring +1, legs=Nyame Flanchard, main=Aettir, neck=Loricate Torque +1, right_ear=Tuisto Earring, right_ring=Moonbeam Ring, sub=Utu Grip, waist=Flume Belt +1
+sets.midcast.FastRecast.SIRD: ammo=Staunch Tathlum, back=Ogma's Cape, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Erilaz Galea +2, left_ring=Gelatinous ring +1, legs=Carmine Cuisses +1, main=Aettir, neck=Moonbeam Necklace, right_ear=Magnetic earring, right_ring=Defending ring, sub=Utu Grip, waist=Audumbla Sash
+sets.midcast.Flash: ammo=Staunch tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.midcast.Flash.DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.midcast.Foil: ammo=Staunch tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.midcast.Foil.DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.midcast.Jettatura: ammo=Staunch tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.midcast.Jettatura.DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.midcast.Phalanx: back=Merciful Cape, body=Taeon Tabard, feet=Herculean Boots, hands=Regal gauntlets, head=Futhark Bandeau +3, left_ear=Andoaa Earring, left_ring=Stikini Ring +1, legs=Futhark Trousers +3, neck=Incanter's Torque, right_ear=Mimir Earring, waist=Flume Belt +1
+sets.midcast.Phalanx.SIRD: ammo=Staunch Tathlum, back=Ogma's Cape, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Futhark Bandeau +3, left_ring=Stikini Ring +1, legs=Carmine cuisses +1, main=Deacon Sword, neck=Moonbeam Necklace, right_ear=Magnetic earring, right_ring=Defending ring, sub=Chanter's Shield, waist=Audumbla Sash
+sets.midcast.Protect: back=Merciful Cape, hands=Regal Gauntlets, head=Erilaz Galea +2, left_ear=Andoaa Earring, left_ring=Stikini Ring +1, legs=Futhark Trousers +3, neck=Incanter's Torque, right_ear=Mimir Earring, right_ring=Sheltered Ring, waist=Flume Belt +1
+sets.midcast.Refresh: back=Merciful Cape, hands=Regal Gauntlets, head=Erilaz Galea +2, left_ear=Andoaa Earring, left_ring=Stikini Ring +1, legs=Futhark Trousers +3, neck=Incanter's Torque, right_ear=Mimir Earring, waist=Flume Belt +1
+sets.midcast.Regen: back=Merciful Cape, hands=Regal Gauntlets, head=Rune. Bandeau +2, left_ear=Andoaa Earring, left_ring=Stikini Ring +1, legs=Futhark Trousers +3, neck=Sacro Gorget, right_ear=Mimir Earring, waist=Flume Belt +1
+sets.midcast.Shell: back=Merciful Cape, hands=Regal Gauntlets, head=Erilaz Galea +2, left_ear=Andoaa Earring, left_ring=Stikini Ring +1, legs=Futhark Trousers +3, neck=Incanter's Torque, right_ear=Mimir Earring, right_ring=Sheltered Ring, waist=Flume Belt +1
+sets.midcast.Stoneskin: back=Merciful Cape, hands=Regal Gauntlets, head=Erilaz Galea +2, left_ear=Andoaa Earring, left_ring=Stikini Ring +1, legs=Futhark Trousers +3, neck=Incanter's Torque, right_ear=Earthcry Earring, waist=Siegel Sash
+sets.midcast.Stun: ammo=Staunch tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.midcast.Stun.DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.midcast["Blue Magic"]: ammo=Staunch tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.midcast["Blue Magic"].DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.midcast["Blue Magic"].SIRD: ammo=Staunch tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Erilaz Galea +2, left_ear=Cryptic Earring, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Magnetic earring, right_ring=Moonbeam Ring, waist=Audumbla Sash
+sets.midcast["Enhancing Magic"]: back=Merciful Cape, hands=Regal Gauntlets, head=Erilaz Galea +2, left_ear=Andoaa Earring, left_ring=Stikini Ring +1, legs=Futhark Trousers +3, neck=Incanter's Torque, right_ear=Mimir Earring, waist=Flume Belt +1
+sets.midcast["Enhancing Magic"].SIRD: ammo=Staunch Tathlum, back=Ogma's Cape, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Erilaz Galea +2, left_ring=Gelatinous ring +1, legs=Carmine Cuisses +1, main=Aettir, neck=Moonbeam Necklace, right_ear=Magnetic earring, right_ring=Defending ring, sub=Utu Grip, waist=Audumbla Sash
+sets.midcast["Wild Carrot"]: ammo=Staunch Tathlum +1, back=Tempered Cape +1, body=Vrikodara Jupon, feet=Skaoi Boots, hands=Buremte Gloves, head=Carmine Mask +1, left_ear=Mendi. Earring, left_ring=Lebeche Ring, legs=Carmine Cuisses +1, neck=Sacro Gorget, right_ear=Roundel Earring, right_ring=Janniston Ring, waist=Luminary Sash
+sets.precast.FC: back=Moonbeam Cape, body=Dread Jupon, feet=Carmine Greaves +1, hands=Leyline Gloves, head=Rune. Bandeau +2, left_ear=Etiolation Earring, left_ring=Weatherspoon ring, legs=Agwu's Slops, neck=Voltsurge Torque, right_ear=Loquac. Earring, waist=Carrier's Sash
+sets.precast.FC.Cure: back=Moonbeam Cape, body=Dread Jupon, feet=Carmine Greaves +1, hands=Leyline Gloves, head=Rune. Bandeau +2, left_ear=Etiolation Earring, left_ring=Weatherspoon ring, legs=Agwu's Slops, neck=Voltsurge Torque, right_ear=Loquac. Earring, waist=Carrier's Sash
+sets.precast.FC.DT: back=Moonbeam Cape, body=Runeist Coat +2, feet=Carmine Greaves +1, hands=Leyline Gloves, head=Rune. Bandeau +2, left_ear=Odnowa Earring +1, left_ring=Gelatinous Ring +1, legs=Nyame Flanchard, neck=Unmoving Collar +1, right_ear=Tuisto Earring, right_ring=Moonbeam Ring, waist=Carrier's Sash
+sets.precast.FC.Utsusemi: back=Moonbeam Cape, body=Dread Jupon, feet=Carmine Greaves +1, hands=Leyline Gloves, head=Rune. Bandeau +2, left_ear=Etiolation Earring, left_ring=Weatherspoon ring, legs=Agwu's Slops, neck=Magoraga Beads, right_ear=Loquac. Earring, waist=Carrier's Sash
+sets.precast.FC["Enhancing Magic"]: back=Moonbeam Cape, body=Dread Jupon, feet=Carmine Greaves +1, hands=Leyline Gloves, head=Rune. Bandeau +2, left_ear=Etiolation Earring, left_ring=Weatherspoon ring, legs=Futhark Trousers +3, neck=Voltsurge Torque, right_ear=Loquac. Earring, waist=Siegel Sash
+sets.precast.JA.Aggressor: ammo=Staunch tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Aggressor.DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Battuta: ammo=Staunch tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Futhark Bandeau +3, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Battuta.DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Futhark Bandeau +3, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Berserk: ammo=Staunch tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Berserk.DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Defender: ammo=Staunch tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Defender.DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Embolden: ammo=Staunch tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Embolden.DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Gambit: ammo=Staunch tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Runeist Mitons +1, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Gambit.DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Runeist Mitons +1, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Liement: ammo=Staunch tathlum, back=Ogma's Cape, body=Futhark Coat +1, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Liement.DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Futhark Coat +1, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Lunge: body=Agwu's Robe, feet=Agwu's Pigaches, hands=Agwu's Gages, head=Agwu's Cap, left_ear=Crematio Earring, left_ring=Mujin Band, legs=Agwu's Slops, right_ear=Friomisi Earring, right_ring=Locus Ring
+sets.precast.JA.Pflug: ammo=Staunch tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Runeist Bottes +1, hands=Regal gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Pflug.DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Runeist Bottes +1, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Provoke: ammo=Staunch tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Provoke.DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Rayke: ammo=Staunch tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Futhark Boots +1, hands=Regal gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Rayke.DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Futhark Boots +1, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Swipe: body=Agwu's Robe, feet=Agwu's Pigaches, hands=Agwu's Gages, head=Agwu's Cap, left_ear=Crematio Earring, left_ring=Mujin Band, legs=Agwu's Slops, right_ear=Friomisi Earring, right_ring=Locus Ring
+sets.precast.JA.Swordplay: ammo=Staunch tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Futhark Mitons +1, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Swordplay.DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Futhark Mitons +1, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Valiance: ammo=Staunch tathlum, back=Ogma's Cape, body=Runeist Coat +2, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Futhark Trousers +3, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Valiance.DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Runeist Coat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Futhark Trousers +3, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Vallation: ammo=Staunch tathlum, back=Ogma's Cape, body=Runeist Coat +2, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Futhark Trousers +3, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Vallation.DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Runeist Coat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Futhark Trousers +3, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Warcry: ammo=Staunch tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA.Warcry.DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA["Animated Flourish"]: ammo=Staunch tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA["Animated Flourish"].DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA["Elemental Sforzo"]: ammo=Staunch tathlum, back=Ogma's Cape, body=Futhark Coat +1, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA["Elemental Sforzo"].DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Futhark Coat +1, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA["Last Resort"]: ammo=Staunch tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA["Last Resort"].DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA["One For All"]: ammo=Staunch tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Regal gauntlets, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA["One For All"].DT: ammo=Staunch Tathlum, back=Ogma's Cape, body=Erilaz Surcoat +2, feet=Erilaz Greaves +2, hands=Erilaz Gauntlets +2, head=Erilaz Galea +2, left_ear=Odnowa Earring +1, left_ring=Defending Ring, legs=Eri. Leg Guards +2, neck=Loricate Torque +1, right_ear=Cryptic Earring, right_ring=Moonbeam Ring, waist=Plat. Mog. Belt
+sets.precast.JA["Vivacious Pulse"]: head=Erilaz Galea +2, left_ring=Stikini Ring +1, legs=Rune. Trousers +1, neck=Incanter's Torque, right_ring=Stikini Ring +1
+sets.precast.JA["Vivacious Pulse"].Flabra: head=Erilaz Galea +2, left_ring=Stikini Ring +1, legs=Rune. Trousers +1, neck=Incanter's Torque, right_ring=Stikini Ring +1
+sets.precast.JA["Vivacious Pulse"].Gelus: head=Erilaz Galea +2, left_ring=Stikini Ring +1, legs=Rune. Trousers +1, neck=Incanter's Torque, right_ring=Stikini Ring +1
+sets.precast.JA["Vivacious Pulse"].Ignis: head=Erilaz Galea +2, left_ring=Stikini Ring +1, legs=Rune. Trousers +1, neck=Incanter's Torque, right_ring=Stikini Ring +1
+sets.precast.JA["Vivacious Pulse"].Lux: head=Erilaz Galea +2, left_ring=Stikini Ring +1, legs=Rune. Trousers +1, neck=Incanter's Torque, right_ring=Stikini Ring +1
+sets.precast.JA["Vivacious Pulse"].Sulpor: head=Erilaz Galea +2, left_ring=Stikini Ring +1, legs=Rune. Trousers +1, neck=Incanter's Torque, right_ring=Stikini Ring +1
+sets.precast.JA["Vivacious Pulse"].Tellus: head=Erilaz Galea +2, left_ring=Stikini Ring +1, legs=Rune. Trousers +1, neck=Incanter's Torque, right_ring=Stikini Ring +1
+sets.precast.JA["Vivacious Pulse"].Tenebrae: head=Erilaz Galea +2, left_ring=Stikini Ring +1, legs=Rune. Trousers +1, neck=Incanter's Torque, right_ring=Stikini Ring +1
+sets.precast.JA["Vivacious Pulse"].Unda: head=Erilaz Galea +2, left_ring=Stikini Ring +1, legs=Rune. Trousers +1, neck=Incanter's Torque, right_ring=Stikini Ring +1
+sets.precast.WS: ammo=Knobkierrie, back=Ogma's Cape, body=Nyame Mail, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Sherida Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Republican Platinum Medal, right_ear=Moonshade Earring, right_ring=Niqmaddu Ring, waist=Sailfi Belt +1
+sets.precast.WS.Acc: ammo=Knobkierrie, back=Ogma's Cape, body=Nyame Mail, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Sherida Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Sanctity Necklace, right_ear=Moonshade Earring, right_ring=Niqmaddu Ring, waist=Sailfi Belt +1
+sets.precast.WS.Dimidiation: ammo=Knobkierrie, back=Ogma's Cape, body=Nyame Mail, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Sherida Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Republican Platinum Medal, right_ear=Moonshade Earring, right_ring=Niqmaddu Ring, waist=Sailfi Belt +1
+sets.precast.WS.Dimidiation.Acc: ammo=Knobkierrie, back=Ogma's Cape, body=Nyame Mail, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Sherida Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Sanctity Necklace, right_ear=Moonshade Earring, right_ring=Niqmaddu Ring, waist=Sailfi Belt +1
+sets.precast.WS.Dimidiation.FullAcc: ammo=C. Palug Stone, body=Meg. Cuirie +2, feet=Herculean Boots, hands=Meg. Gloves +2, head=Carmine Mask +1, left_ear=Telos Earring, left_ring=Ramuh Ring +1, legs=Meg. Chausses +2, neck=Combatant's Torque, right_ear=Mache Earring +1, right_ring=Ramuh Ring +1, waist=Fotia Belt
+sets.precast.WS.Dimidiation.HighAcc: ammo=C. Palug Stone, body=Ayanmo Corazza +2, feet=Herculean Boots, hands=Meg. Gloves +2, head=Meghanada Visor +2, left_ear=Telos Earring, left_ring=Niqmaddu Ring, legs=Meg. Chausses +2, neck=Fotia Gorget, right_ear=Sherida Earring, right_ring=Regal Ring, waist=Fotia Belt
+sets.precast.WS.FullAcc: ammo=C. Palug Stone, body=Meg. Cuirie +2, feet=Herculean Boots, hands=Meg. Gloves +2, head=Carmine Mask +1, left_ear=Telos Earring, left_ring=Ramuh Ring +1, legs=Meg. Chausses +2, neck=Combatant's Torque, right_ear=Mache Earring +1, right_ring=Ramuh Ring +1, waist=Fotia Belt
+sets.precast.WS.HighAcc: ammo=C. Palug Stone, body=Ayanmo Corazza +2, feet=Herculean Boots, hands=Meg. Gloves +2, head=Meghanada Visor +2, left_ear=Telos Earring, left_ring=Niqmaddu Ring, legs=Meg. Chausses +2, neck=Fotia Gorget, right_ear=Sherida Earring, right_ring=Regal Ring, waist=Fotia Belt
+sets.precast.WS.Resolution: ammo=Knobkierrie, back=Ogma's Cape, body=Nyame Mail, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Sherida Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Republican Platinum Medal, right_ear=Moonshade Earring, right_ring=Niqmaddu Ring, waist=Sailfi Belt +1
+sets.precast.WS.Resolution.Acc: ammo=Knobkierrie, back=Ogma's Cape, body=Nyame Mail, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Sherida Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Sanctity Necklace, right_ear=Moonshade Earring, right_ring=Niqmaddu Ring, waist=Sailfi Belt +1
+sets.precast.WS.Resolution.FullAcc: ammo=C. Palug Stone, body=Meg. Cuirie +2, feet=Herculean Boots, hands=Meg. Gloves +2, head=Carmine Mask +1, left_ear=Telos Earring, left_ring=Ramuh Ring +1, legs=Meg. Chausses +2, neck=Combatant's Torque, right_ear=Mache Earring +1, right_ring=Ramuh Ring +1, waist=Fotia Belt
+sets.precast.WS.Resolution.HighAcc: ammo=C. Palug Stone, body=Ayanmo Corazza +2, feet=Herculean Boots, hands=Meg. Gloves +2, head=Meghanada Visor +2, left_ear=Telos Earring, left_ring=Niqmaddu Ring, legs=Meg. Chausses +2, neck=Fotia Gorget, right_ear=Sherida Earring, right_ring=Regal Ring, waist=Fotia Belt
+sets.precast.WS.SomeAcc: ammo=Knobkierrie, back=Ogma's Cape, body=Nyame Mail, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Sherida Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Sanctity Necklace, right_ear=Moonshade Earring, right_ring=Niqmaddu Ring, waist=Sailfi Belt +1
+sets.precast.WS["Ground Strike"]: ammo=Knobkierrie, back=Ogma's Cape, body=Nyame Mail, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Sherida Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Republican Platinum Medal, right_ear=Moonshade Earring, right_ring=Niqmaddu Ring, waist=Sailfi Belt +1
+sets.precast.WS["Ground Strike"].Acc: ammo=Knobkierrie, back=Ogma's Cape, body=Nyame Mail, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Sherida Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Sanctity Necklace, right_ear=Moonshade Earring, right_ring=Niqmaddu Ring, waist=Sailfi Belt +1
+sets.precast.WS["Ground Strike"].FullAcc: ammo=C. Palug Stone, body=Meg. Cuirie +2, feet=Herculean Boots, hands=Meg. Gloves +2, head=Carmine Mask +1, left_ear=Telos Earring, left_ring=Ramuh Ring +1, legs=Meg. Chausses +2, neck=Combatant's Torque, right_ear=Mache Earring +1, right_ring=Ramuh Ring +1, waist=Fotia Belt
+sets.precast.WS["Ground Strike"].HighAcc: ammo=C. Palug Stone, body=Ayanmo Corazza +2, feet=Herculean Boots, hands=Meg. Gloves +2, head=Meghanada Visor +2, left_ear=Telos Earring, left_ring=Niqmaddu Ring, legs=Meg. Chausses +2, neck=Fotia Gorget, right_ear=Sherida Earring, right_ring=Regal Ring, waist=Fotia Belt
+sets.precast.WS["Herculean Slash"]: body=Agwu's Robe, feet=Agwu's Pigaches, hands=Agwu's Gages, head=Agwu's Cap, left_ear=Crematio Earring, left_ring=Mujin Band, legs=Agwu's Slops, right_ear=Friomisi Earring, right_ring=Locus Ring
+sets.precast.WS["Sanguine Blade"]: body=Agwu's Robe, feet=Agwu's Pigaches, hands=Agwu's Gages, head=Agwu's Cap, left_ear=Crematio Earring, left_ring=Mujin Band, legs=Agwu's Slops, right_ear=Friomisi Earring, right_ring=Locus Ring
+sets.precast.Waltz: ammo=Yamarang, back=Moonbeam Cape, body=Herculean Vest, feet=Herculean Boots, hands=Herculean Gloves, head=Carmine Mask +1, left_ear=Enchntr. Earring +1, left_ring=Defending Ring, legs=Dashing Subligar, neck=Unmoving Collar +1, right_ear=Handler's Earring +1, right_ring=Valseur's Ring, waist=Chaac Belt
+sets.weapons.Aettir: main=Aettir, sub=Utu Grip
+sets.weapons.DualWeapons: main=Firangi, sub=Reikiko
+sets.weapons.Lionheart: main=Lionheart, sub=Utu Grip

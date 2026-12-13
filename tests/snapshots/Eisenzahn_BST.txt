@@ -1,0 +1,418 @@
+# Eisenzahn BST
+
+[binds]  (in order: the last bind of a key wins)
+bind !@^f7 gs c toggle AutoWSMode
+bind !^f7 gs c toggle AutoFoodMode
+bind f7 gs c cycle Weapons
+bind ~f7 gs c cycleback Weapons
+bind @f8 gs c toggle AutoNukeMode
+bind ^f8 gs c toggle AutoStunMode
+bind !f8 gs c toggle AutoDefenseMode
+bind ^@!f8 gs c toggle AutoTrustMode
+bind @pause gs c cycle AutoBuffMode
+bind @scrolllock gs c cycle Passive
+bind f9 gs c cycle OffenseMode
+bind ^f9 gs c cycle HybridMode
+unbind @f9
+unbind @f9
+bind ~f9 gs c cycle RangedMode
+bind !f9 gs c cycle WeaponskillMode
+bind f10 gs c set DefenseMode Physical
+bind ^f10 gs c cycle PhysicalDefenseMode
+bind !f10 gs c toggle Kiting
+bind f11 gs c set DefenseMode Magical
+bind ^f11 gs c cycle MagicalDefenseMode
+bind @f11 gs c cycle CastingMode
+bind !f11 gs c cycle ExtraMeleeMode
+bind ^f12 gs c cycle ResistDefenseMode
+bind f12 gs c set DefenseMode Resist
+bind @f12 gs c cycle IdleMode
+bind !f12 gs c reset DefenseMode
+bind ^@!f12 gs reload
+bind pause gs c update user
+bind ^@!pause gs org
+bind ^@!backspace gs c buffup
+bind ^z gs c toggle Capacity
+bind ^y gs c toggle AutoCleanupMode
+bind ^t gs c cycle treasuremode
+bind !t input /target <bt>
+bind ^o fillmode
+bind @m gs c mount Ixion
+bind !@^f7 gs c toggle AutoWSMode
+bind !^f7 gs c toggle AutoFoodMode
+bind f7 gs c cycle Weapons
+bind ~f7 gs c cycleback Weapons
+bind @f8 gs c toggle AutoNukeMode
+bind ^f8 gs c toggle AutoStunMode
+bind !f8 gs c toggle AutoDefenseMode
+bind ^@!f8 gs c toggle AutoTrustMode
+bind @pause gs c cycle AutoBuffMode
+bind @scrolllock gs c cycle Passive
+bind f9 gs c cycle OffenseMode
+bind ^f9 gs c cycle HybridMode
+unbind @f9
+bind ~f9 gs c cycle RangedMode
+bind !f9 gs c cycle WeaponskillMode
+bind f10 gs c set DefenseMode Physical
+bind ^f10 gs c cycle PhysicalDefenseMode
+bind !f10 gs c toggle Kiting
+bind f11 gs c set DefenseMode Magical
+bind ^f11 gs c cycle MagicalDefenseMode
+bind @f11 gs c cycle CastingMode
+bind !f11 gs c cycle ExtraMeleeMode
+bind ^f12 gs c cycle ResistDefenseMode
+bind f12 gs c set DefenseMode Resist
+bind @f12 gs c cycle IdleMode
+bind !f12 gs c reset DefenseMode
+bind ^@!f12 gs reload
+bind pause gs c update user
+bind ^@!pause gs org
+bind ^@!backspace gs c buffup
+bind ^r gs c weapons Default
+bind ^z gs c toggle Capacity
+bind ^y gs c toggle AutoCleanupMode
+bind ^t gs c cycle treasuremode
+bind !t input /target <bt>
+bind ^o fillmode
+bind @m gs c mount Omega
+bind ^f7 gs c cycle JugMode
+bind !f7 gs c cycle CorrelationMode
+bind @f7 gs c cycle PetMode
+bind ^backspace gs c cycle RewardMode
+bind @f8 gs c toggle AutoReadyMode
+bind !` gs c ready default
+@input /macro book 16;wait 2;input /macro set 6
+bind f9 gs c cycle PrimaryMode
+bind ^!f9 gs c cycle PDLMode
+
+[modes]
+AdjustTargets = true
+AspisMode = 250   [250, 500, 1000, Always, Never]
+AutoAcceptRaiseMode = false
+AutoArts = true
+AutoBuffMode = Off   [Off, Auto]
+AutoCallPet = false
+AutoCleanupMode = false
+AutoContradanceMode = true
+AutoDefenseMode = false
+AutoEngageMode = false
+AutoFightMode = true
+AutoFoodMode = false
+AutoHolyWaterMode = true
+AutoJumpMode = false
+AutoLockstyle = true
+AutoNukeMode = false
+AutoReadyMode = false
+AutoRemoveDoomMode = true
+AutoRewardMode = true
+AutoRuneMode = Off   [Off, Runes, Full]
+AutoSambaMode = Off   [Off, Haste Samba, Aspir Samba, Drain Samba II]
+AutoShadowMode = false
+AutoStunMode = false
+AutoSubMode = false
+AutoSuperJumpMode = false
+AutoTankMode = false
+AutoTrustMode = false
+AutoWSMode = false
+AutoWSRestore = true
+BlockWarp = false
+CancelStoneskin = true
+Capacity = false
+CastingMode = Normal   [Normal]
+CombatForm = 
+CombatWeapon = 
+CorrelationMode = Neutral   [Neutral, Favorable]
+CraftQuality = Normal   [Normal, HQ, NQ]
+CraftingMode = None   [None, Alchemy, Bonecraft, Clothcraft, Cooking, Fishing, Gathering, Goldsmithing, Leathercraft, Smithing, Synergy, Woodworking]
+DefenseMode = None   [None, Physical, Magical, Resist]
+DisplayMode = true
+ElementalMode = Fire   [Fire, Ice, Wind, Earth, Lightning, Water, Light, Dark]
+ElementalWheel = false
+EquipStop = off   [off, precast, midcast, pet_midcast]
+ExtraDefenseMode = None   [None]
+ExtraMeleeMode = None   [None, Knockback, Suppa, DWEarrings]
+HoverShot = true
+HybridMode = Normal   [Normal, DT, PetTank, BothDD]
+IdleMode = Normal   [Normal, Refresh, Reraise, SingleWield]
+IdleStep = true
+JugMode = FatsoFargann   [FatsoFargann, ScissorlegXerin, BlackbeardRandy, AttentiveIbuki, DroopyDortwin, WarlikePatrick, AcuexFamiliar]
+Kiting = false
+MagicBurstMode = Off   [Off, Single, Lock]
+MagicalDefenseMode = PetMDT   [PetMDT, MDT, MKiller]
+MaintainAftermath = true
+MiniQueue = true
+NotifyBuffs = false
+OffenseMode = Normal   [Normal, Acc]
+PCTargetMode = default   [default, stpt, stal, stpc]
+PDLMode = Off   [Off, On, Auto]
+Passive = None   [None]
+PetMode = Tank   [Tank, DD]
+PhysicalDefenseMode = PetPDT   [PetPDT, PDT, Reraise, PKiller]
+PrimaryMode = Normal   [Normal, DT, Acc]
+RangedMode = Normal   [Normal]
+ReEquip = true
+RecoverMode = 35%   [35%, 60%, Always, Never]
+RefineWaltz = true
+RegenMode = None   [None, Duration, Potency]
+ResistDefenseMode = PetMEVA   [PetMEVA, MEVA]
+RestingMode = Normal   [Normal]
+RewardMode = Theta   [Theta, Zeta, Eta]
+RngHelper = false
+RngHelperQuickDraw = false
+RuneElement = Ignis   [Ignis, Gelus, Flabra, Tellus, Sulpor, Unda, Lux, Tenebrae]
+SelectNPCTargets = false
+SelfWarp2Block = true
+SkillchainMode = Off   [Off, Single, Lock]
+SkipProcWeapons = true
+SubCraft = None   [None, Alchemy, Bonecraft, Clothcraft, Cooking, Goldsmithing, Leathercraft, Smithing, Woodworking]
+TankAutoDefense = false
+TreasureMode = None   [None, Tag]
+Uninterruptible = Delay   [Delay, Off, Full]
+UnlockWeapons = false
+UseCustomTimers = true
+WakeUpWeapons = false
+WeaponSets = None   [None]
+Weapons = None   [None, PetPDTAxe, DualWeapons]
+WeaponskillMode = Match   [Match, Normal, Acc]
+
+[sets]
+sets.AccMaxTP: left_ear=Mache Earring +1, right_ear=Telos Earring
+sets.BehemothSuit: body=Behemoth Suit +1
+sets.Capacity: back=Mecisto. Mantle
+sets.Cure_Received: hands=Buremte Gloves, neck=Phalaina Locket, right_ring=Kunaji Ring, waist=Gishdubar Sash
+sets.DWEarrings: left_ear=Dudgeon Earring, right_ear=Heartseeker Earring
+sets.Kiting: feet=Skd. Jambeaux +1
+sets.MaxTP: left_ear=Brutal Earring, right_ear=Sherida Earring
+sets.Self_Healing: hands=Buremte Gloves, neck=Phalaina Locket, right_ring=Kunaji Ring, waist=Gishdubar Sash
+sets.Self_Refresh: waist=Gishdubar Sash
+sets.Sheltered: right_ring=Sheltered Ring
+sets.SpurAxe: main=Skullrender
+sets.SpurAxesDW: main=Skullrender, sub=Skullrender
+sets.SuppaBrutal: left_ear=Suppanomimi, right_ear=Sherida Earring
+sets.TreasureHunter: head=Wh. Rarab Cap +1, waist=Chaac Belt
+sets.buff.Doom: left_ring=Eshmun's Ring, neck=Nicander's Necklace, right_ring=Eshmun's Ring, waist=Gishdubar Sash
+sets.buff["Killer Instinct"]: body=Nukumi Gausape +1
+sets.defense.MDT: ammo=Staunch Tathlum +1, back=Engulfer Cape +1, body=Jumalik Mail, feet=Nukumi Ocreae +1, hands=Macabre Gaunt. +1, head=Nyame Helm, left_ear=Sanare Earring, left_ring=Defending Ring, legs=Tali'ah Sera. +2, neck=Warder's Charm +1, right_ear=Etiolation Earring, right_ring=Shadow Ring, waist=Engraved Belt
+sets.defense.MEVA: back=Toro Cape, body=Jumalik Mail, feet=Valorous Greaves, hands=Leyline Gloves, head=Gavialis Helm, left_ear=Sanare Earring, left_ring=Vengeful Ring, legs=Flamma Dirs +2, neck=Warder's Charm +1, right_ear=Etiolation Earring, right_ring=Purity Ring, waist=Engraved Belt
+sets.defense.MKiller: ammo=Staunch Tathlum +1, back=Engulfer Cape +1, body=Nukumi Gausape +1, feet=Nukumi Ocreae +1, hands=Macabre Gaunt. +1, head=Nyame Helm, left_ear=Sanare Earring, left_ring=Defending Ring, legs=Tali'ah Sera. +2, neck=Warder's Charm +1, right_ear=Etiolation Earring, right_ring=Shadow Ring, waist=Engraved Belt
+sets.defense.PDT: ammo=Staunch Tathlum +1, back=Moonlight Cape, body=Jumalik Mail, feet=Nukumi Ocreae +1, hands=Macabre Gaunt. +1, head=Nyame Helm, left_ear=Sanare Earring, left_ring=Defending Ring, legs=Tali'ah Sera. +2, neck=Loricate Torque +1, right_ear=Handler's Earring +1, right_ring=C. Palug Ring, waist=Flume Belt +1
+sets.defense.PKiller: ammo=Staunch Tathlum +1, back=Moonlight Cape, body=Nukumi Gausape +1, feet=Nukumi Ocreae +1, hands=Macabre Gaunt. +1, head=Nyame Helm, left_ear=Sanare Earring, left_ring=Defending Ring, legs=Tali'ah Sera. +2, neck=Loricate Torque +1, right_ear=Handler's Earring +1, right_ring=C. Palug Ring, waist=Flume Belt +1
+sets.defense.PetMDT: ammo=Voluspa Tathlum, back=Pastoralist's Mantle, body=Tot. Jackcoat +3, feet=Ankusa Gaiters +3, hands=Ankusa Gloves +1, head=Anwig Salade, left_ear=Enmerkar Earring, left_ring=Defending Ring, legs=Tali'ah Sera. +2, neck=Loricate Torque +1, right_ear=Handler's Earring +1, right_ring=C. Palug Ring, waist=Isa Belt
+sets.defense.PetMEVA: ammo=Voluspa Tathlum, back=Pastoralist's Mantle, body=Tot. Jackcoat +3, feet=Ankusa Gaiters +3, hands=Ankusa Gloves +1, head=Anwig Salade, left_ear=Enmerkar Earring, left_ring=Defending Ring, legs=Tali'ah Sera. +2, neck=Loricate Torque +1, right_ear=Handler's Earring +1, right_ring=C. Palug Ring, waist=Isa Belt
+sets.defense.PetPDT: ammo=Voluspa Tathlum, back=Pastoralist's Mantle, body=Tot. Jackcoat +3, feet=Ankusa Gaiters +3, hands=Ankusa Gloves +1, head=Anwig Salade, left_ear=Enmerkar Earring, left_ring=Defending Ring, legs=Tali'ah Sera. +2, neck=Loricate Torque +1, right_ear=Handler's Earring +1, right_ring=C. Palug Ring, waist=Isa Belt
+sets.defense.Reraise: ammo=Staunch Tathlum +1, back=Moonlight Cape, body=Twilight Mail, feet=Nukumi Ocreae +1, hands=Macabre Gaunt. +1, head=Twilight Helm, left_ear=Sanare Earring, left_ring=Defending Ring, legs=Tali'ah Sera. +2, neck=Loricate Torque +1, right_ear=Handler's Earring +1, right_ring=C. Palug Ring, waist=Flume Belt +1
+sets.engaged: ammo=Coiste Bodhar, back=Null Shawl, body=Malignance Tabard, feet=Malignance Boots, hands=Gleti's Gauntlets, head=Malignance Chapeau, left_ear=Crep. Earring, left_ring=Moonbeam Ring, legs=Malignance Tights, neck=Null Loop, right_ear=Nukumi Earring +2, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.engaged.Acc: ammo=Coiste Bodhar, back=Null Shawl, body=Malignance Tabard, feet=Malignance Boots, hands=Gleti's Gauntlets, head=Malignance Chapeau, left_ear=Crep. Earring, left_ring=Moonbeam Ring, legs=Malignance Tights, neck=Null Loop, right_ear=Nukumi Earring +2, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.engaged.Acc.DT: ammo=Coiste Bodhar, back=Moonbeam cape, body=Adamantite armor, feet=Malignance Boots, hands=Gleti's Gauntlets, head=Malignance Chapeau, left_ear=Crep. Earring, left_ring=Moonbeam Ring, legs=Malignance Tights, neck=Null Loop, right_ear=Nukumi Earring +2, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.engaged.BothDD: ammo=Coiste Bodhar, back=Null Shawl, body=Malignance Tabard, feet=Malignance Boots, hands=Gleti's Gauntlets, head=Malignance Chapeau, left_ear=Crep. Earring, left_ring=Moonbeam Ring, legs=Malignance Tights, neck=Null Loop, right_ear=Nukumi Earring +2, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.engaged.BothDD.Acc: ammo=Coiste Bodhar, back=Null Shawl, body=Malignance Tabard, feet=Malignance Boots, hands=Gleti's Gauntlets, head=Malignance Chapeau, left_ear=Crep. Earring, left_ring=Moonbeam Ring, legs=Malignance Tights, neck=Null Loop, right_ear=Nukumi Earring +2, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.engaged.DT: ammo=Coiste Bodhar, back=Moonbeam cape, body=Adamantite armor, feet=Malignance Boots, hands=Gleti's Gauntlets, head=Malignance Chapeau, left_ear=Crep. Earring, left_ring=Moonbeam Ring, legs=Malignance Tights, neck=Null Loop, right_ear=Nukumi Earring +2, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.engaged.DW: ammo=Coiste Bodhar, back=Null Shawl, body=Malignance Tabard, feet=Malignance Boots, hands=Gleti's Gauntlets, head=Malignance Chapeau, left_ear=Suppanomimi, left_ring=Moonbeam Ring, legs=Malignance Tights, neck=Null Loop, right_ear=Nukumi Earring +2, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.engaged.DW.Acc: ammo=Coiste Bodhar, back=Null Shawl, body=Malignance Tabard, feet=Malignance Boots, hands=Gleti's Gauntlets, head=Malignance Chapeau, left_ear=Suppanomimi, left_ring=Moonbeam Ring, legs=Malignance Tights, neck=Null Loop, right_ear=Nukumi Earring +2, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.engaged.DW.Acc.DT: ammo=Coiste Bodhar, back=Moonbeam cape, body=Adamantite armor, feet=Malignance Boots, hands=Gleti's Gauntlets, head=Malignance Chapeau, left_ear=Dudgeon Earring, left_ring=Moonbeam Ring, legs=Malignance Tights, neck=Null Loop, right_ear=Heartseeker Earring, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.engaged.DW.BothDD: ammo=Coiste Bodhar, back=Null Shawl, body=Malignance Tabard, feet=Malignance Boots, hands=Gleti's Gauntlets, head=Malignance Chapeau, left_ear=Suppanomimi, left_ring=Moonbeam Ring, legs=Malignance Tights, neck=Null Loop, right_ear=Nukumi Earring +2, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.engaged.DW.BothDD.Acc: ammo=Coiste Bodhar, back=Null Shawl, body=Malignance Tabard, feet=Malignance Boots, hands=Gleti's Gauntlets, head=Malignance Chapeau, left_ear=Suppanomimi, left_ring=Moonbeam Ring, legs=Malignance Tights, neck=Null Loop, right_ear=Nukumi Earring +2, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.engaged.DW.DT: ammo=Coiste Bodhar, back=Moonbeam cape, body=Adamantite armor, feet=Malignance Boots, hands=Gleti's Gauntlets, head=Malignance Chapeau, left_ear=Dudgeon Earring, left_ring=Moonbeam Ring, legs=Malignance Tights, neck=Null Loop, right_ear=Heartseeker Earring, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.engaged.DW.PetTank: ammo=Coiste Bodhar, back=Null Shawl, body=Malignance Tabard, feet=Malignance Boots, hands=Gleti's Gauntlets, head=Malignance Chapeau, left_ear=Suppanomimi, left_ring=Moonbeam Ring, legs=Malignance Tights, neck=Null Loop, right_ear=Nukumi Earring +2, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.engaged.DW.PetTank.Acc: ammo=Coiste Bodhar, back=Null Shawl, body=Malignance Tabard, feet=Malignance Boots, hands=Gleti's Gauntlets, head=Malignance Chapeau, left_ear=Suppanomimi, left_ring=Moonbeam Ring, legs=Malignance Tights, neck=Null Loop, right_ear=Nukumi Earring +2, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.engaged.PetTank: ammo=Coiste Bodhar, back=Null Shawl, body=Malignance Tabard, feet=Malignance Boots, hands=Gleti's Gauntlets, head=Malignance Chapeau, left_ear=Crep. Earring, left_ring=Moonbeam Ring, legs=Malignance Tights, neck=Null Loop, right_ear=Nukumi Earring +2, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.engaged.PetTank.Acc: ammo=Coiste Bodhar, back=Null Shawl, body=Malignance Tabard, feet=Malignance Boots, hands=Gleti's Gauntlets, head=Malignance Chapeau, left_ear=Crep. Earring, left_ring=Moonbeam Ring, legs=Malignance Tights, neck=Null Loop, right_ear=Nukumi Earring +2, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.idle: ammo=Staunch Tathlum +1, back=Moonbeam Cape, body=Adamantite Armor, feet=Malignance Boots, hands=Gleti's Gauntlets, head=Malignance Chapeau, left_ear=Sanare Earring, left_ring=Murky Ring, legs=Malignance Tights, neck=Loricate Torque +1, right_ear=Nukumi Earring +2, right_ring=Chirich Ring +1, waist=Null Belt
+sets.idle.Pet: ammo=Staunch Tathlum +1, back=Moonbeam Cape, body=Gleti's Cuirass, feet=Gleti's Boots, hands=Gleti's Gauntlets, head=Gleti's Mask, left_ear=Crepuscular earring, left_ring=Murky Ring, legs=Gleti's Breeches, neck=Loricate Torque +1, right_ear=Nukumi Earring +2, right_ring=C. Palug Ring, waist=Incarnation Sash
+sets.idle.Pet.Engaged: ammo=Coiste bodhar, back=Moonbeam Cape, body=Gleti's Cuirass, feet=Gleti's Boots, hands=Gleti's Gauntlets, head=Gleti's Mask, left_ear=Crep. Earring, left_ring=Chirich Ring +1, legs=Gleti's Breeches, neck=Null Loop, right_ear=Nukumi Earring +2, right_ring=C. Palug Ring, waist=Incarnation Sash
+sets.idle.Pet.Engaged.DW: ammo=Coiste bodhar, back=Moonbeam Cape, body=Gleti's Cuirass, feet=Gleti's Boots, hands=Gleti's Gauntlets, head=Gleti's Mask, left_ear=Crep. Earring, left_ring=Chirich Ring +1, legs=Gleti's Breeches, neck=Null Loop, right_ear=Nukumi Earring +2, right_ring=C. Palug Ring, waist=Incarnation Sash
+sets.idle.Refresh: ammo=Staunch Tathlum +1, back=Moonbeam Cape, body=Jumalik mail, feet=Malignance Boots, hands=Gleti's Gauntlets, head=Jumalik Helm, left_ear=Sanare Earring, left_ring=Murky Ring, legs=Malignance Tights, neck=Loricate Torque +1, right_ear=Nukumi Earring +2, right_ring=Stikini Ring +1, waist=Null Belt
+sets.idle.Reraise: ammo=Staunch Tathlum +1, back=Moonbeam Cape, body=Twilight Mail, feet=Malignance Boots, hands=Gleti's Gauntlets, head=Twilight Helm, left_ear=Sanare Earring, left_ring=Murky Ring, legs=Malignance Tights, neck=Loricate Torque +1, right_ear=Nukumi Earring +2, right_ring=Chirich Ring +1, waist=Null Belt
+sets.idle.SingleWield: ammo=Staunch Tathlum +1, back=Moonbeam Cape, body=Adamantite Armor, feet=Malignance Boots, hands=Gleti's Gauntlets, head=Malignance Chapeau, left_ear=Sanare Earring, left_ring=Murky Ring, legs=Malignance Tights, neck=Loricate Torque +1, right_ear=Nukumi Earring +2, right_ring=Chirich Ring +1, waist=Null Belt
+sets.midcast.Curaga: back=Pastoralist's Mantle, body=Jumalik Mail, feet=Tot. Gaiters +1, hands=Macabre Gaunt. +1, head=Gavialis Helm, left_ear=Enmerkar Earring, left_ring=Lebeche Ring, legs=Tali'ah Sera. +2, neck=Phalaina Locket, right_ear=Handler's Earring +1, right_ring=Janniston Ring, waist=Klouskap Sash
+sets.midcast.Cure: back=Pastoralist's Mantle, body=Jumalik Mail, feet=Tot. Gaiters +1, hands=Macabre Gaunt. +1, head=Gavialis Helm, left_ear=Enmerkar Earring, left_ring=Lebeche Ring, legs=Tali'ah Sera. +2, neck=Phalaina Locket, right_ear=Handler's Earring +1, right_ring=Janniston Ring, waist=Klouskap Sash
+sets.midcast.Cursna: back=Moonlight Cape, body=Taeon Tabard, feet=Tot. Gaiters +1, hands=Leyline Gloves, head=Gavialis Helm, left_ear=Enchntr. Earring +1, left_ring=Haoma's Ring, legs=Tali'ah Sera. +2, neck=Debilis Medallion, right_ear=Loquac. Earring, right_ring=Menelaus's Ring, waist=Klouskap Sash
+sets.midcast.FastRecast: back=Moonlight Cape, body=Taeon Tabard, feet=Tot. Gaiters +1, hands=Leyline Gloves, head=Gavialis Helm, left_ear=Enchntr. Earring +1, left_ring=Defending Ring, legs=Tali'ah Sera. +2, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Prolix Ring, waist=Klouskap Sash
+sets.midcast.Helix: back=Moonlight Cape, body=Taeon Tabard, feet=Tot. Gaiters +1, hands=Leyline Gloves, head=Gavialis Helm, left_ear=Enchntr. Earring +1, left_ring=Defending Ring, legs=Tali'ah Sera. +2, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Prolix Ring, waist=Klouskap Sash
+sets.midcast.Pet.Acc: ammo=Voluspa Tathlum, back=Artio's Mantle, body=Taeon Tabard, feet=Totemic Gaiters +1, hands=Regimen Mittens, head=Totemic Helm +1, left_ear=Enmerkar Earring, left_ring=Varar Ring +1, legs=Valorous Hose, main=Kerehcatl, neck=Shulmanu Collar, right_ear=Domesticator's Earring, right_ring=C. Palug Ring, sub=Hunahpu, waist=Incarnation Sash
+sets.midcast.Pet.DebuffReady: ammo=Voluspa Tathlum, back=Artio's Mantle, body=Gleti's Cuirass, feet=Gleti's Boots, hands=Gleti's Gauntlets, head=Gleti's Mask, left_ear=Enmerkar Earring, left_ring=Varar Ring +1, legs=Gleti's Breeches, main=Agwu's Axe, neck=Adad Amulet, right_ear=Crep. Earring, right_ring=Varar Ring +1, sub=Kumbhakarna, waist=Incarnation Sash
+sets.midcast.Pet.Favorable: head=Nukumi Cabasset
+sets.midcast.Pet.MagicReady: ammo=Voluspa Tathlum, back=Artio's Mantle, body=Valorous Mail, feet=Valorous Greaves, hands=Nukumi Manoplas +1, head=Valorous Mask, left_ear=Enmerkar Earring, left_ring=Varar Ring +1, legs=Valorous Hose, main=Kumbhakarna, neck=Adad Amulet, right_ear=Domesticator's Earring, right_ring=Varar Ring +1, sub=Kumbhakarna, waist=Incarnation Sash
+sets.midcast.Pet.Neutral: head=Totemic Helm +1
+sets.midcast.Pet.PhysicalDebuffReady: ammo=Voluspa Tathlum, back=Artio's Mantle, body=Valorous Mail, feet=Valorous Greaves, hands=Nukumi Manoplas +1, head=Valorous Mask, left_ear=Enmerkar Earring, left_ring=Varar Ring +1, legs=Valorous Hose, main=Kumbhakarna, neck=Adad Amulet, right_ear=Domesticator's Earring, right_ring=Varar Ring +1, sub=Kumbhakarna, waist=Incarnation Sash
+sets.midcast.Pet.ReadyRecast: legs=Gleti's Breeches, main=Charmer's Merlin
+sets.midcast.Pet.ReadyRecastDW: legs=Gleti's Breeches, sub=Charmer's Merlin
+sets.midcast.Pet.TPBonus: hands=Nukumi Manoplas +1
+sets.midcast.Pet.WS: ammo=Voluspa Tathlum, back=Artio's Mantle, body=Taeon Tabard, feet=Totemic Gaiters +1, hands=Nukumi Manoplas +1, head=Totemic Helm +1, left_ear=Enmerkar Earring, left_ring=Varar Ring +1, legs=Valorous Hose, main=Kumbhakarna, neck=Shulmanu Collar, right_ear=Domesticator's Earring, right_ring=C. Palug Ring, sub=Kumbhakarna, waist=Incarnation Sash
+sets.midcast.Protect: back=Moonlight Cape, body=Taeon Tabard, feet=Tot. Gaiters +1, hands=Leyline Gloves, head=Gavialis Helm, left_ear=Enchntr. Earring +1, left_ring=Defending Ring, legs=Tali'ah Sera. +2, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Sheltered Ring, waist=Klouskap Sash
+sets.midcast.Protectra: back=Moonlight Cape, body=Taeon Tabard, feet=Tot. Gaiters +1, hands=Leyline Gloves, head=Gavialis Helm, left_ear=Enchntr. Earring +1, left_ring=Defending Ring, legs=Tali'ah Sera. +2, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Sheltered Ring, waist=Klouskap Sash
+sets.midcast.Shell: back=Moonlight Cape, body=Taeon Tabard, feet=Tot. Gaiters +1, hands=Leyline Gloves, head=Gavialis Helm, left_ear=Enchntr. Earring +1, left_ring=Defending Ring, legs=Tali'ah Sera. +2, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Sheltered Ring, waist=Klouskap Sash
+sets.midcast.Shellra: back=Moonlight Cape, body=Taeon Tabard, feet=Tot. Gaiters +1, hands=Leyline Gloves, head=Gavialis Helm, left_ear=Enchntr. Earring +1, left_ring=Defending Ring, legs=Tali'ah Sera. +2, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Sheltered Ring, waist=Klouskap Sash
+sets.midcast.Stoneskin: back=Moonlight Cape, body=Taeon Tabard, feet=Tot. Gaiters +1, hands=Leyline Gloves, head=Gavialis Helm, left_ear=Enchntr. Earring +1, left_ring=Defending Ring, legs=Tali'ah Sera. +2, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Prolix Ring, waist=Klouskap Sash
+sets.midcast.Utsusemi: back=Mujin Mantle, body=Taeon Tabard, feet=Tot. Gaiters +1, hands=Leyline Gloves, head=Gavialis Helm, left_ear=Enchntr. Earring +1, left_ring=Defending Ring, legs=Tali'ah Sera. +2, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Prolix Ring, waist=Klouskap Sash
+sets.midcast["Elemental Magic"]: back=Moonlight Cape, body=Taeon Tabard, feet=Tot. Gaiters +1, hands=Leyline Gloves, head=Gavialis Helm, left_ear=Enchntr. Earring +1, left_ring=Defending Ring, legs=Tali'ah Sera. +2, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Prolix Ring, waist=Klouskap Sash
+sets.midcast["Enfeebling Magic"]: back=Moonlight Cape, body=Taeon Tabard, feet=Tot. Gaiters +1, hands=Leyline Gloves, head=Gavialis Helm, left_ear=Enchntr. Earring +1, left_ring=Defending Ring, legs=Tali'ah Sera. +2, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Prolix Ring, waist=Klouskap Sash
+sets.precast.FC: ammo=Impatiens, body=Jumalik Mail, hands=Leyline Gloves, left_ear=Enchntr. Earring +1, left_ring=Kishar Ring, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Prolix Ring
+sets.precast.FC.Utsusemi: ammo=Impatiens, body=Jumalik Mail, hands=Leyline Gloves, left_ear=Enchntr. Earring +1, left_ring=Kishar Ring, neck=Magoraga Beads, right_ear=Loquac. Earring, right_ring=Prolix Ring
+sets.precast.Flourish1["Violent Flourish"]: ammo=Voluspa Tathlum, back=Ground. Mantle +1, body=Malignance Tabard, feet=Valorous Greaves, hands=Leyline Gloves, head=Gavialis Helm, left_ear=Gwati Earring, left_ring=Ramuh Ring +1, legs=Flamma Dirs +2, neck=Combatant's Torque, right_ear=Digni. Earring, right_ring=Ramuh Ring +1, waist=Olseni Belt
+sets.precast.JA.Familiar: legs=Ankusa Trousers +1
+sets.precast.JA.Reward: back=Pastoralist's Mantle, body=Tot. Jackcoat +3, feet=Ankusa Gaiters +3, hands=Regimen Mittens, left_ear=Etiolation Earring, left_ring=Stikini Ring +1, legs=Ankusa Trousers +1, neck=Phalaina Locket, right_ear=Domesticator's Earring, right_ring=Stikini Ring +1, waist=Klouskap Sash
+sets.precast.JA.Reward.Eta: ammo=Pet Food Eta, back=Pastoralist's Mantle, body=Tot. Jackcoat +3, feet=Ankusa Gaiters +3, hands=Regimen Mittens, left_ear=Etiolation Earring, left_ring=Stikini Ring +1, legs=Ankusa Trousers +1, neck=Phalaina Locket, right_ear=Domesticator's Earring, right_ring=Stikini Ring +1, waist=Klouskap Sash
+sets.precast.JA.Reward.Theta: ammo=Pet Food Theta, back=Pastoralist's Mantle, body=Tot. Jackcoat +3, feet=Ankusa Gaiters +3, hands=Regimen Mittens, left_ear=Etiolation Earring, left_ring=Stikini Ring +1, legs=Ankusa Trousers +1, neck=Phalaina Locket, right_ear=Domesticator's Earring, right_ring=Stikini Ring +1, waist=Klouskap Sash
+sets.precast.JA.Reward.Zeta: ammo=Pet Food Zeta, back=Pastoralist's Mantle, body=Tot. Jackcoat +3, feet=Ankusa Gaiters +3, hands=Regimen Mittens, left_ear=Etiolation Earring, left_ring=Stikini Ring +1, legs=Ankusa Trousers +1, neck=Phalaina Locket, right_ear=Domesticator's Earring, right_ring=Stikini Ring +1, waist=Klouskap Sash
+sets.precast.JA.Spur: back=Artio's Mantle, feet=Nukumi Ocreae +1
+sets.precast.JA.Tame: head=Totemic Helm +1
+sets.precast.JA["Bestial Loyalty"]: body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].AcuexFamiliar: ammo=Poisonous Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].AgedAngus: ammo=Ferm. Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].AlluringHoney: ammo=Bug-Ridden Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].AmiableRoche: ammo=Airy Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].AmigoSabotender: ammo=Sun Water, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].AnklebiterJedd: ammo=Crackling Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].AttentiveIbuki: ammo=Salubrious Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].AudaciousAnna: ammo=Bub. Carrion Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].BlackbeardRandy: ammo=Meaty Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].BloodclawShasra: ammo=Rzr. Brain Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].BouncingBertha: ammo=Bubbly Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].BrainyWaluis: ammo=Crumbly Soil, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].BraveHeroGlenn: ammo=Wispy Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].BugeyedBroncha: ammo=Svg. Mole Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].CaringKiyomaro: ammo=Fizzy Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].ChoralLeera: ammo=Glazed Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].ColibriFamiliar: ammo=Sugary Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].CourierCarrie: ammo=Fish Oil Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].CraftyClyvonne: ammo=Cng. Brain Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].CrudeRaphie: ammo=Shadowy Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].CursedAnnabelle: ammo=Creepy Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].DapperMac: ammo=Briny Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].DaringRoland: ammo=Feculent Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].DipperYuly: ammo=Wool Grease, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].DiscreetLouise: ammo=Deepbed Soil, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].DroopyDortwin: ammo=Swirling Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].EnergizedSefina: ammo=Gassy Sap, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].FaithfulFalcorr: ammo=Lucky Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].FatsoFargann: ammo=C. Plasma Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].FleetReinhard: ammo=Rapid Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].FlowerpotMerle: ammo=Vermihumus, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].FluffyBredo: ammo=Venomous Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].FunguarFamiliar: ammo=Seedbed Soil, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].GenerousArthur: ammo=Dire Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].GooeyGerard: ammo=Cl. Wheat Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].GorefangHobs: ammo=Bur. Carrion Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].GussyHachirobe: ammo=Slimy Webbing, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].HeadbreakerKen: ammo=Blackwater Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].HeraldHenry: ammo=Trans. Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].HurlerPercival: ammo=Pale Sap, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].JovialEdwin: ammo=Pungent Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].LuckyLulush: ammo=L. Carrot Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].LynxFamiliar: ammo=Frizzante Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].MailbusterCetas: ammo=Gob. Bug Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].MosquitoFamiliar: ammo=Wetlands Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].NurseryNazuna: ammo=D. Herbal Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].PonderingPeter: ammo=Vis. Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].PrestoJulio: ammo=C. Grass. Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].RedolentCandi: ammo=Electrified Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].RhymingShizuna: ammo=Lyrical Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].ScissorlegXerin: ammo=Spicy Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].SharpwitHermes: ammo=Saline Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].SlimeFamiliar: ammo=Decaying Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].SpiderFamiliar: ammo=Sticky Webbing, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].StalwartAngelina: ammo=T. Pristine Sap, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].SubmergedIyo: ammo=Deepwater Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].SultryPatrice: ammo=Putrescent Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].SunburstMalfik: ammo=Shimmering Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].SurgingStorm: ammo=Insipid Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].SuspiciousAlice: ammo=Furious Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].SweetCaroline: ammo=Aged Humus, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].SwiftSieghard: ammo=Mlw. Bird Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].SwoopingZhivago: ammo=Windy Greens, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].ThreestarLynn: ammo=Muddy Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].TurbidToloi: ammo=Auroral Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].VivaciousGaston: ammo=Spumante Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].VivaciousVickie: ammo=Tant. Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].WarlikePatrick: ammo=Livid Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"].WeevilFamiliar: ammo=Pristine Sap, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"]["Hip.Familiar"]: ammo=Turpid Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"]["Left-HandedYoko"]: ammo=Heavenly Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"]["P.CrabFamiliar"]: ammo=Rancid Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Bestial Loyalty"]["Y.BeetleFamiliar"]: ammo=Zestful Sap, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"]: body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].AcuexFamiliar: ammo=Poisonous Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].AgedAngus: ammo=Ferm. Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].AlluringHoney: ammo=Bug-Ridden Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].AmiableRoche: ammo=Airy Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].AmigoSabotender: ammo=Sun Water, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].AnklebiterJedd: ammo=Crackling Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].AttentiveIbuki: ammo=Salubrious Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].AudaciousAnna: ammo=Bub. Carrion Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].BlackbeardRandy: ammo=Meaty Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].BloodclawShasra: ammo=Rzr. Brain Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].BouncingBertha: ammo=Bubbly Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].BrainyWaluis: ammo=Crumbly Soil, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].BraveHeroGlenn: ammo=Wispy Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].BugeyedBroncha: ammo=Svg. Mole Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].CaringKiyomaro: ammo=Fizzy Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].ChoralLeera: ammo=Glazed Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].ColibriFamiliar: ammo=Sugary Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].CourierCarrie: ammo=Fish Oil Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].CraftyClyvonne: ammo=Cng. Brain Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].CrudeRaphie: ammo=Shadowy Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].CursedAnnabelle: ammo=Creepy Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].DapperMac: ammo=Briny Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].DaringRoland: ammo=Feculent Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].DipperYuly: ammo=Wool Grease, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].DiscreetLouise: ammo=Deepbed Soil, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].DroopyDortwin: ammo=Swirling Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].EnergizedSefina: ammo=Gassy Sap, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].FaithfulFalcorr: ammo=Lucky Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].FatsoFargann: ammo=C. Plasma Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].FleetReinhard: ammo=Rapid Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].FlowerpotMerle: ammo=Vermihumus, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].FluffyBredo: ammo=Venomous Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].FunguarFamiliar: ammo=Seedbed Soil, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].GenerousArthur: ammo=Dire Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].GooeyGerard: ammo=Cl. Wheat Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].GorefangHobs: ammo=Bur. Carrion Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].GussyHachirobe: ammo=Slimy Webbing, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].HeadbreakerKen: ammo=Blackwater Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].HeraldHenry: ammo=Trans. Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].HurlerPercival: ammo=Pale Sap, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].JovialEdwin: ammo=Pungent Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].LuckyLulush: ammo=L. Carrot Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].LynxFamiliar: ammo=Frizzante Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].MailbusterCetas: ammo=Gob. Bug Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].MosquitoFamiliar: ammo=Wetlands Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].NurseryNazuna: ammo=D. Herbal Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].PonderingPeter: ammo=Vis. Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].PrestoJulio: ammo=C. Grass. Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].RedolentCandi: ammo=Electrified Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].RhymingShizuna: ammo=Lyrical Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].ScissorlegXerin: ammo=Spicy Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].SharpwitHermes: ammo=Saline Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].SlimeFamiliar: ammo=Decaying Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].SpiderFamiliar: ammo=Sticky Webbing, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].StalwartAngelina: ammo=T. Pristine Sap, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].SubmergedIyo: ammo=Deepwater Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].SultryPatrice: ammo=Putrescent Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].SunburstMalfik: ammo=Shimmering Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].SurgingStorm: ammo=Insipid Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].SuspiciousAlice: ammo=Furious Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].SweetCaroline: ammo=Aged Humus, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].SwiftSieghard: ammo=Mlw. Bird Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].SwoopingZhivago: ammo=Windy Greens, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].ThreestarLynn: ammo=Muddy Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].TurbidToloi: ammo=Auroral Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].VivaciousGaston: ammo=Spumante Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].VivaciousVickie: ammo=Tant. Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].WarlikePatrick: ammo=Livid Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"].WeevilFamiliar: ammo=Pristine Sap, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"]["Hip.Familiar"]: ammo=Turpid Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"]["Left-HandedYoko"]: ammo=Heavenly Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"]["P.CrabFamiliar"]: ammo=Rancid Broth, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.JA["Call Beast"]["Y.BeetleFamiliar"]: ammo=Zestful Sap, body=Mirke Wardecors, hands=Ankusa Gloves +1
+sets.precast.Step: ammo=Voluspa Tathlum, back=Ground. Mantle +1, body=Malignance Tabard, feet=Valorous Greaves, hands=Leyline Gloves, head=Gavialis Helm, left_ear=Mache Earring +1, left_ring=Ramuh Ring +1, legs=Flamma Dirs +2, neck=Combatant's Torque, right_ear=Heartseeker Earring, right_ring=Ramuh Ring +1, waist=Olseni Belt
+sets.precast.WS: ammo=Voluspa Tathlum, back=Bleating Mantle, body=Meg. Cuirie +2, feet=Meg. Jam. +2, hands=Meg. Gloves +2, head=Meghanada Visor +2, left_ear=Brutal Earring, left_ring=Regal Ring, legs=Meg. Chausses +2, neck=Combatant's Torque, right_ear=Sherida Earring, right_ring=Ilabrat Ring, waist=Fotia Belt
+sets.precast.WS.Acc: ammo=Voluspa Tathlum, back=Letalis Mantle, body=Malignance Tabard, feet=Nukumi Ocreae +1, hands=Leyline Gloves, head=Valorous Mask, left_ear=Brutal Earring, left_ring=Regal Ring, legs=Meg. Chausses +2, neck=Combatant's Torque, right_ear=Sherida Earring, right_ring=Ilabrat Ring, waist=Olseni Belt
+sets.precast.WS.Cloudsplitter: ammo=Ghastly Tathlum +1, back=Toro Cape, body=Jumalik Mail, feet=Tot. Gaiters +1, hands=Leyline Gloves, head=Jumalik Helm, left_ear=Crematio Earring, left_ring=Shiva Ring +1, legs=Tali'ah Sera. +2, neck=Baetyl Pendant, right_ear=Friomisi Earring, right_ring=Shiva Ring +1, waist=Fotia Belt
+sets.precast.WS.Onslaught: ammo=Voluspa Tathlum, back=Bleating Mantle, body=Meg. Cuirie +2, feet=Meg. Jam. +2, hands=Meg. Gloves +2, head=Meghanada Visor +2, left_ear=Brutal Earring, left_ring=Regal Ring, legs=Meg. Chausses +2, neck=Combatant's Torque, right_ear=Sherida Earring, right_ring=Ilabrat Ring, waist=Fotia Belt
+sets.precast.WS.Ruinator: ammo=Voluspa Tathlum, back=Bleating Mantle, body=Meg. Cuirie +2, feet=Meg. Jam. +2, hands=Meg. Gloves +2, head=Meghanada Visor +2, left_ear=Brutal Earring, left_ring=Regal Ring, legs=Meg. Chausses +2, neck=Combatant's Torque, right_ear=Sherida Earring, right_ring=Ilabrat Ring, waist=Fotia Belt
+sets.precast.WS.Ruinator.Mekira: ammo=Voluspa Tathlum, back=Bleating Mantle, body=Meg. Cuirie +2, feet=Meg. Jam. +2, hands=Meg. Gloves +2, head=Gavialis Helm, left_ear=Brutal Earring, left_ring=Regal Ring, legs=Meg. Chausses +2, neck=Combatant's Torque, right_ear=Sherida Earring, right_ring=Ilabrat Ring, waist=Fotia Belt
+sets.precast.WS["Primal Rend"]: ammo=Ghastly Tathlum +1, back=Toro Cape, body=Jumalik Mail, feet=Tot. Gaiters +1, hands=Leyline Gloves, head=Jumalik Helm, left_ear=Crematio Earring, left_ring=Shiva Ring +1, legs=Tali'ah Sera. +2, neck=Baetyl Pendant, right_ear=Friomisi Earring, right_ring=Shiva Ring +1, waist=Fotia Belt
+sets.precast.Waltz: back=Moonlight Cape, body=Tot. Jackcoat +3, feet=Valorous Greaves, hands=Regimen Mittens, head=Valorous Mask, left_ear=Enmerkar Earring, left_ring=Valseur's Ring, legs=Dashing Subligar, neck=Loricate Torque +1, right_ear=Handler's Earring +1, right_ring=Asklepian Ring, waist=Chaac Belt
+sets.weapons.DualWeapons: main=Izizoeksi, sub=Hunahpu
+sets.weapons.PetPDTAxe: main=Izizoeksi

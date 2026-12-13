@@ -1,0 +1,243 @@
+# Domitius SAM
+
+[binds]  (in order: the last bind of a key wins)
+bind !@^f7 gs c toggle AutoWSMode
+bind !^f7 gs c toggle AutoFoodMode
+bind f7 gs c cycle Weapons
+bind ~f7 gs c cycleback Weapons
+bind @f8 gs c toggle AutoNukeMode
+bind ^f8 gs c toggle AutoStunMode
+bind !f8 gs c toggle AutoDefenseMode
+bind ^@!f8 gs c toggle AutoTrustMode
+bind @pause gs c cycle AutoBuffMode
+bind @scrolllock gs c cycle Passive
+bind f9 gs c cycle OffenseMode
+bind ^f9 gs c cycle HybridMode
+unbind @f9
+unbind @f9
+bind ~f9 gs c cycle RangedMode
+bind !f9 gs c cycle WeaponskillMode
+bind f10 gs c set DefenseMode Physical
+bind ^f10 gs c cycle PhysicalDefenseMode
+bind !f10 gs c toggle Kiting
+bind f11 gs c set DefenseMode Magical
+bind ^f11 gs c cycle MagicalDefenseMode
+bind @f11 gs c cycle CastingMode
+bind !f11 gs c cycle ExtraMeleeMode
+bind ^f12 gs c cycle ResistDefenseMode
+bind f12 gs c set DefenseMode Resist
+bind @f12 gs c cycle IdleMode
+bind !f12 gs c reset DefenseMode
+bind ^@!f12 gs reload
+bind pause gs c update user
+bind ^@!pause gs org
+bind ^@!backspace gs c buffup
+bind ^z gs c toggle Capacity
+bind ^y gs c toggle AutoCleanupMode
+bind ^t gs c cycle treasuremode
+bind !t input /target <bt>
+bind ^o fillmode
+bind @m gs c mount Ixion
+bind !@^f7 gs c toggle AutoWSMode
+bind !^f7 gs c toggle AutoFoodMode
+bind f7 gs c cycle Weapons
+bind ~f7 gs c cycleback Weapons
+bind @f8 gs c toggle AutoNukeMode
+bind ^f8 gs c toggle AutoStunMode
+bind !f8 gs c toggle AutoDefenseMode
+bind ^@!f8 gs c toggle AutoTrustMode
+bind @pause gs c cycle AutoBuffMode
+bind @scrolllock gs c cycle Passive
+bind f9 gs c cycle OffenseMode
+bind ^f9 gs c cycle HybridMode
+unbind @f9
+bind ~f9 gs c cycle RangedMode
+bind !f9 gs c cycle WeaponskillMode
+bind f10 gs c set DefenseMode Physical
+bind ^f10 gs c cycle PhysicalDefenseMode
+bind !f10 gs c toggle Kiting
+bind f11 gs c set DefenseMode Magical
+bind ^f11 gs c cycle MagicalDefenseMode
+bind @f11 gs c cycle CastingMode
+bind !f11 gs c cycle ExtraMeleeMode
+bind ^f12 gs c cycle ResistDefenseMode
+bind f12 gs c set DefenseMode Resist
+bind @f12 gs c cycle IdleMode
+bind !f12 gs c reset DefenseMode
+bind ^@!f12 gs reload
+bind pause gs c update user
+bind ^@!pause gs org
+bind ^@!backspace gs c buffup
+bind ^r gs c weapons Default
+bind ^z gs c toggle Capacity
+bind ^y gs c toggle AutoCleanupMode
+bind ^t gs c cycle treasuremode
+bind !t input /target <bt>
+bind ^o fillmode
+bind @m gs c mount Omega
+bind ^` input /ja "Hasso" <me>
+bind !` input /ja "Seigan" <me>
+bind !backspace input /ja "Third Eye" <me>
+bind @` gs c cycle SkillchainMode
+bind !@^` gs c cycle Stance
+bind ^r gs c set skipprocweapons true;gs c weapons Default;gs c set WeaponskillMode Normal;gs c update
+bind ^q gs c weapons Bow;gs c update
+@input /macro book 4;wait 2;input /macro set 3
+bind f9 gs c cycle PrimaryMode
+bind ^!f9 gs c cycle PDLMode
+
+[modes]
+AdjustTargets = true
+AspisMode = 250   [250, 500, 1000, Always, Never]
+AutoAcceptRaiseMode = false
+AutoArts = true
+AutoBuffMode = Off   [Off, Auto]
+AutoCleanupMode = false
+AutoContradanceMode = true
+AutoDefenseMode = false
+AutoEngageMode = false
+AutoFoodMode = false
+AutoHolyWaterMode = true
+AutoJumpMode = false
+AutoLockstyle = true
+AutoNukeMode = false
+AutoRemoveDoomMode = true
+AutoRuneMode = Off   [Off, Runes, Full]
+AutoSambaMode = Off   [Off, Haste Samba, Aspir Samba, Drain Samba II]
+AutoShadowMode = false
+AutoStunMode = false
+AutoSubMode = false
+AutoSuperJumpMode = false
+AutoTankMode = false
+AutoTrustMode = false
+AutoWSMode = false
+AutoWSRestore = true
+BlockWarp = false
+CancelStoneskin = true
+Capacity = false
+CastingMode = Normal   [Normal]
+CombatForm = 
+CombatWeapon = 
+CraftQuality = Normal   [Normal, HQ, NQ]
+CraftingMode = None   [None, Alchemy, Bonecraft, Clothcraft, Cooking, Fishing, Gathering, Goldsmithing, Leathercraft, Smithing, Synergy, Woodworking]
+DefenseMode = None   [None, Physical, Magical, Resist]
+DisplayMode = true
+ElementalMode = Fire   [Fire, Ice, Wind, Earth, Lightning, Water, Light, Dark]
+ElementalWheel = false
+EquipStop = off   [off, precast, midcast, pet_midcast]
+ExtraDefenseMode = None   [None]
+HoverShot = true
+HybridMode = Normal   [Normal, DTLite, DT]
+IdleMode = Normal   [Normal]
+IdleStep = true
+Kiting = false
+MagicBurstMode = Off   [Off, Single, Lock]
+MagicalDefenseMode = MDT   [MDT]
+MaintainAftermath = true
+MiniQueue = true
+NotifyBuffs = false
+OffenseMode = Normal   [Normal, Acc]
+PCTargetMode = default   [default, stpt, stal, stpc]
+PDLMode = Off   [Off, On, Auto]
+Passive = None   [None]
+PhysicalDefenseMode = PDT   [PDT]
+PrimaryMode = Normal   [Normal, DT, Acc]
+RangedMode = Normal   [Normal, Acc]
+ReEquip = true
+RecoverMode = 35%   [35%, 60%, Always, Never]
+RefineWaltz = true
+RegenMode = None   [None, Duration, Potency]
+ResistDefenseMode = MEVA   [MEVA]
+RestingMode = Normal   [Normal]
+RngHelper = false
+RngHelperQuickDraw = false
+RuneElement = Ignis   [Ignis, Gelus, Flabra, Tellus, Sulpor, Unda, Lux, Tenebrae]
+SelectNPCTargets = false
+SelfWarp2Block = true
+SkillchainMode = Off   [Off, Single, Lock]
+SkipProcWeapons = true
+Stance = Hasso   [Hasso, Seigan, None]
+SubCraft = None   [None, Alchemy, Bonecraft, Clothcraft, Cooking, Goldsmithing, Leathercraft, Smithing, Woodworking]
+TankAutoDefense = false
+TreasureMode = None   [None, Tag]
+Uninterruptible = Delay   [Delay, Off, Full]
+UnlockWeapons = false
+UseCustomTimers = true
+WakeUpWeapons = false
+WeaponSets = None   [None]
+Weapons = Masamune   [Masamune, ShiningOne, Dojikiri, DojiYoichi, Soboro, Prime]
+WeaponskillMode = Match   [Match, Normal, Acc, Proc]
+
+[sets]
+sets.AccDayMaxTPWSEars: left_ear=Mache Earring +1, right_ear=Telos Earring
+sets.AccDayWSEars: left_ear=Mache Earring +1, right_ear=Telos Earring
+sets.AccMaxTP: left_ear=Mache Earring +1, right_ear=Telos Earring
+sets.BehemothSuit: body=Behemoth Suit +1
+sets.Capacity: back=Mecisto. Mantle
+sets.Cure_Received: hands=Buremte Gloves, legs=Flamma Dirs +2, waist=Gishdubar Sash
+sets.DayMaxTPWSEars: left_ear=Thrud Earring, right_ear=Telos Earring
+sets.DayWSEars: left_ear=Thrud Earring, right_ear=Moonshade Earring
+sets.Kiting: feet=Danzo Sune-ate
+sets.MaxTP: left_ear=Thrud Earring, right_ear=Lugra Earring +1
+sets.Reraise: body=Twilight Mail, head=Twilight Helm
+sets.Sheltered: right_ring=Sheltered Ring
+sets.TreasureHunter: head=Wh. Rarab Cap +1, waist=Chaac Belt
+sets.buff.Doom: left_ring=Eshmun's Ring, neck=Nicander's Necklace, right_ring=Eshmun's Ring, waist=Gishdubar Sash
+sets.buff.Hasso: hands=Tatena. Gote +1
+sets.buff.Sekkanoki: hands=Kasuga Kote +3
+sets.buff.Sengikori: feet=Kas. Sune-Ate +3
+sets.buff["Meikyo Shisui"]: feet=Sak. Sune-Ate +1
+sets.defense.MDT: ammo=Coiste Bodhar, back=Smertrios's Mantle, body=Kasuga Domaru +3, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Kasuga Kabuto +3, left_ear=Schere Earring, left_ring=Chirich Ring +1, legs=Kasuga Haidate +3, neck=Loricate Torque +1, right_ear=Kasuga Earring +1, right_ring=Niqmaddu Ring, waist=Ioskeha Belt +1
+sets.defense.MEVA: ammo=Staunch Tathlum +1, back=Moonlight Cape, body=Nyame Mail, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Etiolation Earring, left_ring=Defending Ring, legs=Nyame Flanchard, neck=Warder's Charm +1, right_ear=Sanare Earring, right_ring=Shadow Ring, waist=Carrier's Sash
+sets.defense.PDT: ammo=Coiste Bodhar, back=Smertrios's Mantle, body=Kasuga Domaru +3, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Kasuga Kabuto +3, left_ear=Telos Earring, left_ring=Chirich Ring +1, legs=Kasuga Haidate +3, neck=Loricate Torque +1, right_ear=Kasuga Earring +1, right_ring=Niqmaddu Ring, waist=Ioskeha Belt +1
+sets.engaged: ammo=Coiste Bodhar, back=Smertrios's Mantle, body=Kasuga Domaru +3, feet=Tatena. Sune. +1, hands=Tatena. Gote +1, head=Kasuga Kabuto +3, left_ear=Schere earring, left_ring=Chirich Ring +1, legs=Kasuga Haidate +3, neck=Sam. Nodowa +1, right_ear=Kasuga Earring +1, right_ring=Niqmaddu Ring, waist=Ioskeha Belt +1
+sets.engaged.Acc: ammo=Aurgelmir Orb +1, back=Smertrios's Mantle, body=Ken. Samue, feet=Flam. Gambieras +2, hands=Tatena. Gote +1, head=Wakido Kabuto +3, left_ear=Digni. Earring, left_ring=Niqmaddu Ring, legs=Wakido Haidate +3, neck=Moonbeam Nodowa, right_ear=Telos Earring, right_ring=Regal Ring, waist=Ioskeha Belt
+sets.engaged.Acc.DT: ammo=Staunch Tathlum +1, back=Moonlight Cape, body=Nyame Mail, feet=Nyame Sollerets, hands=Wakido Kote +3, head=Nyame Helm, left_ear=Etiolation Earring, left_ring=Defending Ring, legs=Wakido Haidate +3, neck=Loricate Torque +1, right_ear=Sanare Earring, right_ring=Patricius Ring, waist=Ioskeha Belt
+sets.engaged.Acc.DTLite: ammo=Staunch Tathlum +1, back=Moonlight Cape, body=Nyame Mail, feet=Nyame Sollerets, hands=Wakido Kote +3, head=Nyame Helm, left_ear=Etiolation Earring, left_ring=Defending Ring, legs=Wakido Haidate +3, neck=Loricate Torque +1, right_ear=Sanare Earring, right_ring=Patricius Ring, waist=Ioskeha Belt
+sets.engaged.DT: ammo=Staunch Tathlum +1, back=Moonlight Cape, body=Nyame Mail, feet=Nyame Sollerets, hands=Wakido Kote +3, head=Nyame Helm, left_ear=Etiolation Earring, left_ring=Defending Ring, legs=Wakido Haidate +3, neck=Loricate Torque +1, right_ear=Sanare Earring, right_ring=Patricius Ring, waist=Ioskeha Belt
+sets.engaged.DTLite: hands=Nyame Gauntlets
+sets.idle: ammo=Coiste Bodhar, back=Smertrios's Mantle, body=Kasuga Domaru +3, feet=Tatena. Sune. +1, hands=Tatena. Gote +1, head=Wakido Kabuto +3, left_ear=Schere earring, left_ring=Chirich Ring +1, legs=Kasuga Haidate +3, neck=Rep. Plat. Medal, right_ear=Kasuga Earring +1, right_ring=Niqmaddu Ring, waist=Ioskeha Belt +1
+sets.idle.Weak: ammo=Staunch Tathlum +1, back=Moonlight Cape, body=Twilight Mail, feet=Danzo Sune-ate, hands=Sakonji Kote +3, head=Twilight Helm, left_ear=Etiolation Earring, left_ring=Defending Ring, legs=Flamma Dirs +2, neck=Loricate Torque +1, right_ear=Sanare Earring, right_ring=Dark Ring, waist=Flume Belt +1
+sets.midcast.FastRecast: back=Moonlight Cape, body=Tartarus Platemail, feet=Amm Greaves, hands=Leyline Gloves, head=Loess Barbuta +1, left_ear=Enchntr. Earring +1, left_ring=Defending Ring, legs=Wakido Haidate +3, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Prolix Ring, waist=Tempus Fugit
+sets.midcast.RA: back=Smertrios's Mantle, body=Nyame Mail, feet=Nyame Sollerets, hands=Kasuga Kote +3, head=Nyame Helm, left_ear=Telos Earring, left_ring=Chirich Ring +1, legs=Kasuga Haidate +3, neck=Sam. Nodowa +1, right_ear=Kasuga Earring +1, right_ring=Hajduk Ring +1, waist=Yemaya Belt
+sets.midcast.RA.Acc: back=Smertrios's Mantle, body=Nyame Mail, feet=Nyame Sollerets, hands=Kasuga Kote +3, head=Nyame Helm, left_ear=Telos Earring, left_ring=Chirich Ring +1, legs=Kasuga Haidate +3, neck=Sam. Nodowa +1, right_ear=Kasuga Earring +1, right_ring=Hajduk Ring +1, waist=Yemaya Belt
+sets.midcast.Utsusemi: back=Mujin Mantle, body=Tartarus Platemail, feet=Amm Greaves, hands=Leyline Gloves, head=Loess Barbuta +1, left_ear=Enchntr. Earring +1, left_ring=Defending Ring, legs=Wakido Haidate +3, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Prolix Ring, waist=Tempus Fugit
+sets.precast.FC: body=Sacro Breastplate, hands=Leyline Gloves, left_ear=Enchntr. Earring +1, left_ring=Lebeche Ring, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Prolix Ring
+sets.precast.JA.Meditate: back=Smertrios's Mantle, hands=Sakonji Kote +1, head=Wakido Kabuto +3
+sets.precast.JA.Sekkanoki: hands=Kasuga Kote +3
+sets.precast.JA.Sengikori: feet=Kas. Sune-Ate +3
+sets.precast.JA["Blade Bash"]: hands=Sakonji Kote +3
+sets.precast.JA["Violent Flourish"]: ammo=Pemphredo Tathlum, back=Smertrios's Mantle, body=Flamma Korazin +2, feet=Flam. Gambieras +2, hands=Flam. Manopolas +2, head=Flam. Zucchetto +2, left_ear=Digni. Earring, left_ring=Ramuh Ring +1, legs=Flamma Dirs +2, neck=Sanctity Necklace, right_ear=Moonshade Earring, right_ring=Ramuh Ring +1, waist=Eschan Stone
+sets.precast.JA["Warding Circle"]: head=Wakido Kabuto +3
+sets.precast.Step: back=Smertrios's Mantle, body=Sakonji Domaru +3, feet=Wakido Sune-Ate +3, hands=Flam. Manopolas +2, head=Flam. Zucchetto +2, left_ear=Mache Earring +1, left_ring=Ramuh Ring +1, legs=Wakido Haidate +3, neck=Moonbeam Nodowa, right_ear=Telos Earring, right_ring=Ramuh Ring +1, waist=Olseni Belt
+sets.precast.WS: ammo=Knobkierrie, back=Smertrios's Mantle, body=Nyame Mail, feet=Kas. Sune-Ate +3, hands=Kasuga Kote +3, head=Nyame Helm, left_ear=Thrud Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Sam. Nodowa +1, right_ear=Moonshade Earring, right_ring=Regal Ring, waist=Sailfi Belt +1
+sets.precast.WS.Acc: ammo=Knobkierrie, back=Smertrios's Mantle, body=Sakonji Domaru +3, feet=Wakido Sune. +3, hands=Kasuga Kote +3, head=Wakido Kabuto +3, left_ear=Thrud Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Sam. Nodowa +1, right_ear=Moonshade Earring, right_ring=Regal Ring, waist=Sailfi Belt +1
+sets.precast.WS.Proc: ammo=Hasty Pinion +1, back=Smertrios's Mantle, body=Tartarus Platemail, feet=Flam. Gambieras +2, hands=Flam. Manopolas +2, head=Flam. Zucchetto +2, left_ear=Mache Earring +1, left_ring=Ramuh Ring +1, legs=Wakido Haidate +3, neck=Moonbeam Nodowa, right_ear=Telos Earring, right_ring=Ramuh Ring +1, waist=Olseni Belt
+sets.precast.WS["Apex Arrow"]: back=Smertrios's Mantle, body=Kyujutsugi, feet=Wakido Sune. +3, hands=Buremte Gloves, head=Ynglinga Sallet, left_ear=Clearview Earring, left_ring=Ilabrat Ring, legs=Wakido Haidate +3, neck=Fotia Gorget, right_ear=Moonshade Earring, right_ring=Regal Ring, waist=Fotia Belt
+sets.precast.WS["Apex Arrow"].Acc: back=Smertrios's Mantle, body=Kyujutsugi, feet=Wakido Sune. +3, hands=Buremte Gloves, head=Ynglinga Sallet, left_ear=Clearview Earring, left_ring=Ilabrat Ring, legs=Wakido Haidate +3, neck=Fotia Gorget, right_ear=Moonshade Earring, right_ring=Regal Ring, waist=Fotia Belt
+sets.precast.WS["Impulse Drive"]: back=Smertrios's Mantle, body=Nyame Mail, feet=Kas. Sune-Ate +3, hands=Kasuga Kote +3, head=Mpaca's Cap, left_ear=Moonshade Earring, left_ring=Cornelia's Ring, legs=Mpaca's Hose, neck=Sam. Nodowa +1, right_ear=Thrud Earring, right_ring=Niqmaddu Ring, waist=Sailfi Belt +1
+sets.precast.WS["Namas Arrow"]: back=Smertrios's Mantle, body=Kyujutsugi, feet=Wakido Sune. +3, hands=Buremte Gloves, head=Ynglinga Sallet, left_ear=Clearview Earring, left_ring=Ilabrat Ring, legs=Wakido Haidate +3, neck=Fotia Gorget, right_ear=Moonshade Earring, right_ring=Regal Ring, waist=Fotia Belt
+sets.precast.WS["Namas Arrow"].Acc: back=Smertrios's Mantle, body=Kyujutsugi, feet=Wakido Sune. +3, hands=Buremte Gloves, head=Ynglinga Sallet, left_ear=Clearview Earring, left_ring=Ilabrat Ring, legs=Wakido Haidate +3, neck=Fotia Gorget, right_ear=Moonshade Earring, right_ring=Regal Ring, waist=Fotia Belt
+sets.precast.WS["Tachi: Ageha"]: ammo=Pemphredo Tathlum, back=Smertrios's Mantle, body=Flamma Korazin +2, feet=Flam. Gambieras +2, hands=Flam. Manopolas +2, head=Flam. Zucchetto +2, left_ear=Digni. Earring, left_ring=Ramuh Ring +1, legs=Flamma Dirs +2, neck=Sanctity Necklace, right_ear=Moonshade Earring, right_ring=Ramuh Ring +1, waist=Eschan Stone
+sets.precast.WS["Tachi: Fudo"]: ammo=Knobkierrie, back=Smertrios's Mantle, body=Nyame Mail, feet=Kas. Sune-Ate +3, hands=Kasuga Kote +3, head=Nyame Helm, left_ear=Thrud Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Sam. Nodowa +1, right_ear=Moonshade Earring, right_ring=Regal Ring, waist=Sailfi Belt +1
+sets.precast.WS["Tachi: Fudo"].Acc: ammo=Knobkierrie, back=Smertrios's Mantle, body=Sakonji Domaru +3, feet=Wakido Sune. +3, hands=Kasuga Kote +3, head=Wakido Kabuto +3, left_ear=Thrud Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Sam. Nodowa +1, right_ear=Moonshade Earring, right_ring=Regal Ring, waist=Sailfi Belt +1
+sets.precast.WS["Tachi: Gekko"]: ammo=Knobkierrie, back=Smertrios's Mantle, body=Nyame Mail, feet=Kas. Sune-Ate +3, hands=Kasuga Kote +3, head=Nyame Helm, left_ear=Thrud Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Sam. Nodowa +1, right_ear=Moonshade Earring, right_ring=Regal Ring, waist=Sailfi Belt +1
+sets.precast.WS["Tachi: Gekko"].Acc: ammo=Knobkierrie, back=Smertrios's Mantle, body=Sakonji Domaru +3, feet=Wakido Sune. +3, hands=Kasuga Kote +3, head=Wakido Kabuto +3, left_ear=Thrud Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Sam. Nodowa +1, right_ear=Moonshade Earring, right_ring=Regal Ring, waist=Sailfi Belt +1
+sets.precast.WS["Tachi: Hobaku"]: ammo=Pemphredo Tathlum, back=Smertrios's Mantle, body=Flamma Korazin +2, feet=Flam. Gambieras +2, hands=Flam. Manopolas +2, head=Flam. Zucchetto +2, left_ear=Digni. Earring, left_ring=Ramuh Ring +1, legs=Flamma Dirs +2, neck=Sanctity Necklace, right_ear=Moonshade Earring, right_ring=Ramuh Ring +1, waist=Eschan Stone
+sets.precast.WS["Tachi: Jinpu"]: ammo=Knobkierrie, back=Smertrios's Mantle, body=Nyame Mail, feet=Nyame Sollerets, hands=Nyame gauntlets, head=Nyame Helm, left_ear=Friomisi earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Fotia Gorget, right_ear=Moonshade earring, right_ring=Niqmaddu Ring, waist=Sailfi Belt +1
+sets.precast.WS["Tachi: Kasha"]: ammo=Knobkierrie, back=Smertrios's Mantle, body=Nyame Mail, feet=Kas. Sune-Ate +3, hands=Kasuga Kote +3, head=Nyame Helm, left_ear=Thrud Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Sam. Nodowa +1, right_ear=Moonshade Earring, right_ring=Regal Ring, waist=Sailfi Belt +1
+sets.precast.WS["Tachi: Kasha"].Acc: ammo=Knobkierrie, back=Smertrios's Mantle, body=Sakonji Domaru +3, feet=Wakido Sune. +3, hands=Kasuga Kote +3, head=Wakido Kabuto +3, left_ear=Thrud Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Sam. Nodowa +1, right_ear=Moonshade Earring, right_ring=Regal Ring, waist=Sailfi Belt +1
+sets.precast.WS["Tachi: Rana"]: ammo=Knobkierrie, back=Smertrios's Mantle, body=Nyame Mail, feet=Kas. Sune-Ate +3, hands=Kasuga Kote +3, head=Nyame Helm, left_ear=Thrud Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Sam. Nodowa +1, right_ear=Moonshade Earring, right_ring=Regal Ring, waist=Sailfi Belt +1
+sets.precast.WS["Tachi: Rana"].Acc: ammo=Knobkierrie, back=Smertrios's Mantle, body=Sakonji Domaru +3, feet=Wakido Sune. +3, hands=Kasuga Kote +3, head=Wakido Kabuto +3, left_ear=Thrud Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Sam. Nodowa +1, right_ear=Moonshade Earring, right_ring=Regal Ring, waist=Sailfi Belt +1
+sets.precast.WS["Tachi: Shoha"]: ammo=Knobkierrie, back=Smertrios's Mantle, body=Nyame Mail, feet=Kas. Sune-Ate +3, hands=Kasuga Kote +3, head=Nyame Helm, left_ear=Thrud Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Sam. Nodowa +1, right_ear=Moonshade Earring, right_ring=Regal Ring, waist=Sailfi Belt +1
+sets.precast.WS["Tachi: Shoha"].Acc: ammo=Knobkierrie, back=Smertrios's Mantle, body=Sakonji Domaru +3, feet=Wakido Sune. +3, hands=Kasuga Kote +3, head=Wakido Kabuto +3, left_ear=Thrud Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Sam. Nodowa +1, right_ear=Moonshade Earring, right_ring=Regal Ring, waist=Sailfi Belt +1
+sets.precast.WS["Tachi: Yukikaze"]: ammo=Knobkierrie, back=Smertrios's Mantle, body=Nyame Mail, feet=Kas. Sune-Ate +3, hands=Kasuga Kote +3, head=Nyame Helm, left_ear=Thrud Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Sam. Nodowa +1, right_ear=Moonshade Earring, right_ring=Regal Ring, waist=Sailfi Belt +1
+sets.precast.WS["Tachi: Yukikaze"].Acc: ammo=Knobkierrie, back=Smertrios's Mantle, body=Sakonji Domaru +3, feet=Wakido Sune. +3, hands=Kasuga Kote +3, head=Wakido Kabuto +3, left_ear=Thrud Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Sam. Nodowa +1, right_ear=Moonshade Earring, right_ring=Regal Ring, waist=Sailfi Belt +1
+sets.precast.Waltz: back=Moonlight Cape, body=Tartarus Platemail, feet=Sak. Sune-Ate +1, hands=Flam. Manopolas +2, head=Flam. Zucchetto +2, left_ear=Handler's Earring +1, left_ring=Asklepian Ring, legs=Wakido Haidate +3, neck=Unmoving Collar +1, right_ear=Handler's Earring, right_ring=Valseur's Ring, waist=Chaac Belt
+sets.resting: ammo=Coiste Bodhar, back=Smertrios's Mantle, body=Sakonji Domaru +3, feet=Tatena. Sune. +1, hands=Tatena. Gote +1, head=Protective Specs., left_ear=Telos Earring, left_ring=Chirich Ring +1, legs=Wakido Haidate +3, neck=Rep. Plat. Medal, right_ear=Kasuga Earring +1, right_ring=Niqmaddu Ring, waist=Ioskeha Belt +1
+sets.weapons.DojiYoichi: ammo=Yoichi's arrow, main=Dojikiri Yasutsuna, range=Yoichinoyumi, sub=Utu Grip
+sets.weapons.Dojikiri: main=Dojikiri Yasutsuna, sub=Utu Grip
+sets.weapons.Masamune: main=Masamune, sub=Utu Grip
+sets.weapons.Prime: main=Kusanagi, sub=Khonsu
+sets.weapons.ShiningOne: main=Shining One, sub=Utu Grip
+sets.weapons.Soboro: main=Soboro Sukehiro, sub=Khonsu

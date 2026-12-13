@@ -1,0 +1,183 @@
+# Regelinda BST
+
+[binds]  (in order: the last bind of a key wins)
+bind !@^f7 gs c toggle AutoWSMode
+bind !^f7 gs c toggle AutoFoodMode
+bind f7 gs c cycle Weapons
+bind ~f7 gs c cycleback Weapons
+bind @f8 gs c toggle AutoNukeMode
+bind ^f8 gs c toggle AutoStunMode
+bind !f8 gs c toggle AutoDefenseMode
+bind ^@!f8 gs c toggle AutoTrustMode
+bind @pause gs c cycle AutoBuffMode
+bind @scrolllock gs c cycle Passive
+bind f9 gs c cycle OffenseMode
+bind ^f9 gs c cycle HybridMode
+unbind @f9
+unbind @f9
+bind ~f9 gs c cycle RangedMode
+bind !f9 gs c cycle WeaponskillMode
+bind f10 gs c set DefenseMode Physical
+bind ^f10 gs c cycle PhysicalDefenseMode
+bind !f10 gs c toggle Kiting
+bind f11 gs c set DefenseMode Magical
+bind ^f11 gs c cycle MagicalDefenseMode
+bind @f11 gs c cycle CastingMode
+bind !f11 gs c cycle ExtraMeleeMode
+bind ^f12 gs c cycle ResistDefenseMode
+bind f12 gs c set DefenseMode Resist
+bind @f12 gs c cycle IdleMode
+bind !f12 gs c reset DefenseMode
+bind ^@!f12 gs reload
+bind pause gs c update user
+bind ^@!pause gs org
+bind ^@!backspace gs c buffup
+bind ^z gs c toggle Capacity
+bind ^y gs c toggle AutoCleanupMode
+bind ^t gs c cycle treasuremode
+bind !t input /target <bt>
+bind ^o fillmode
+bind @m gs c mount Ixion
+bind !@^f7 gs c toggle AutoWSMode
+bind !^f7 gs c toggle AutoFoodMode
+bind f7 gs c cycle Weapons
+bind ~f7 gs c cycleback Weapons
+bind @f8 gs c toggle AutoNukeMode
+bind ^f8 gs c toggle AutoStunMode
+bind !f8 gs c toggle AutoDefenseMode
+bind ^@!f8 gs c toggle AutoTrustMode
+bind @pause gs c cycle AutoBuffMode
+bind @scrolllock gs c cycle Passive
+bind f9 gs c cycle OffenseMode
+bind ^f9 gs c cycle HybridMode
+unbind @f9
+bind ~f9 gs c cycle RangedMode
+bind !f9 gs c cycle WeaponskillMode
+bind f10 gs c set DefenseMode Physical
+bind ^f10 gs c cycle PhysicalDefenseMode
+bind !f10 gs c toggle Kiting
+bind f11 gs c set DefenseMode Magical
+bind ^f11 gs c cycle MagicalDefenseMode
+bind @f11 gs c cycle CastingMode
+bind !f11 gs c cycle ExtraMeleeMode
+bind ^f12 gs c cycle ResistDefenseMode
+bind f12 gs c set DefenseMode Resist
+bind @f12 gs c cycle IdleMode
+bind !f12 gs c reset DefenseMode
+bind ^@!f12 gs reload
+bind pause gs c update user
+bind ^@!pause gs org
+bind ^@!backspace gs c buffup
+bind ^r gs c weapons Default
+bind ^z gs c toggle Capacity
+bind ^y gs c toggle AutoCleanupMode
+bind ^t gs c cycle treasuremode
+bind !t input /target <bt>
+bind ^o fillmode
+bind @m gs c mount Omega
+bind ^f7 gs c cycle JugMode
+bind !f7 gs c cycle CorrelationMode
+bind @f7 gs c cycle PetMode
+bind ^backspace gs c cycle RewardMode
+bind @f8 gs c toggle AutoReadyMode
+bind !` gs c ready default
+@input /macro book 16;wait 2;input /macro set 6
+bind f9 gs c cycle PrimaryMode
+bind ^!f9 gs c cycle PDLMode
+
+[modes]
+AdjustTargets = true
+AspisMode = 250   [250, 500, 1000, Always, Never]
+AutoAcceptRaiseMode = false
+AutoArts = true
+AutoBuffMode = Off   [Off, Auto]
+AutoCallPet = false
+AutoCleanupMode = false
+AutoContradanceMode = true
+AutoDefenseMode = false
+AutoEngageMode = false
+AutoFightMode = true
+AutoFoodMode = false
+AutoHolyWaterMode = true
+AutoJumpMode = false
+AutoLockstyle = true
+AutoNukeMode = false
+AutoReadyMode = false
+AutoRemoveDoomMode = true
+AutoRewardMode = true
+AutoRuneMode = Off   [Off, Runes, Full]
+AutoSambaMode = Off   [Off, Haste Samba, Aspir Samba, Drain Samba II]
+AutoShadowMode = false
+AutoStunMode = false
+AutoSubMode = false
+AutoSuperJumpMode = false
+AutoTankMode = false
+AutoTrustMode = false
+AutoWSMode = false
+AutoWSRestore = true
+BlockWarp = false
+CancelStoneskin = true
+Capacity = false
+CastingMode = Normal   [Normal]
+CombatForm = 
+CombatWeapon = 
+CorrelationMode = Neutral   [Neutral, Favorable]
+CraftQuality = Normal   [Normal, HQ, NQ]
+CraftingMode = None   [None, Alchemy, Bonecraft, Clothcraft, Cooking, Fishing, Gathering, Goldsmithing, Leathercraft, Smithing, Synergy, Woodworking]
+DefenseMode = None   [None, Physical, Magical, Resist]
+DisplayMode = true
+ElementalMode = Fire   [Fire, Ice, Wind, Earth, Lightning, Water, Light, Dark]
+ElementalWheel = false
+EquipStop = off   [off, precast, midcast, pet_midcast]
+ExtraDefenseMode = None   [None]
+ExtraMeleeMode = None   [None, Knockback, Suppa, DWEarrings]
+HoverShot = true
+HybridMode = Normal   [Normal, DT, PetTank, BothDD]
+IdleMode = Normal   [Normal, Refresh, Reraise, SingleWield]
+IdleStep = true
+JugMode = FatsoFargann   [FatsoFargann, ScissorlegXerin, BlackbeardRandy, AttentiveIbuki, DroopyDortwin, WarlikePatrick, AcuexFamiliar]
+Kiting = false
+MagicBurstMode = Off   [Off, Single, Lock]
+MagicalDefenseMode = PetMDT   [PetMDT, MDT, MKiller]
+MaintainAftermath = true
+MiniQueue = true
+NotifyBuffs = false
+OffenseMode = Normal   [Normal, Acc]
+PCTargetMode = default   [default, stpt, stal, stpc]
+PDLMode = Off   [Off, On, Auto]
+Passive = None   [None]
+PetMode = Tank   [Tank, DD]
+PhysicalDefenseMode = PetPDT   [PetPDT, PDT, Reraise, PKiller]
+PrimaryMode = Normal   [Normal, DT, Acc]
+RangedMode = Normal   [Normal]
+ReEquip = true
+RecoverMode = 35%   [35%, 60%, Always, Never]
+RefineWaltz = true
+RegenMode = None   [None, Duration, Potency]
+ResistDefenseMode = PetMEVA   [PetMEVA, MEVA]
+RestingMode = Normal   [Normal]
+RewardMode = Theta   [Theta, Zeta, Eta]
+RngHelper = false
+RngHelperQuickDraw = false
+RuneElement = Ignis   [Ignis, Gelus, Flabra, Tellus, Sulpor, Unda, Lux, Tenebrae]
+SelectNPCTargets = false
+SelfWarp2Block = true
+SkillchainMode = Off   [Off, Single, Lock]
+SkipProcWeapons = true
+SubCraft = None   [None, Alchemy, Bonecraft, Clothcraft, Cooking, Goldsmithing, Leathercraft, Smithing, Woodworking]
+TankAutoDefense = false
+TreasureMode = None   [None, Tag]
+Uninterruptible = Delay   [Delay, Off, Full]
+UnlockWeapons = false
+UseCustomTimers = true
+WakeUpWeapons = false
+WeaponSets = None   [None]
+Weapons = None   [None, PetPDTAxe, DualWeapons]
+WeaponskillMode = Match   [Match, Normal, Acc]
+
+[sets]
+sets.BehemothSuit: body=Behemoth Suit +1
+sets.Capacity: back=Mecisto. Mantle
+sets.Sheltered: right_ring=Sheltered Ring
+sets.TreasureHunter: head=Wh. Rarab Cap +1, waist=Chaac Belt
+sets.buff.Doom: left_ring=Eshmun's Ring, neck=Nicander's Necklace, right_ring=Eshmun's Ring, waist=Gishdubar Sash

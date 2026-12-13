@@ -1,0 +1,309 @@
+# Regelinda PLD
+
+[binds]  (in order: the last bind of a key wins)
+bind !@^f7 gs c toggle AutoWSMode
+bind !^f7 gs c toggle AutoFoodMode
+bind f7 gs c cycle Weapons
+bind ~f7 gs c cycleback Weapons
+bind @f8 gs c toggle AutoNukeMode
+bind ^f8 gs c toggle AutoStunMode
+bind !f8 gs c toggle AutoDefenseMode
+bind ^@!f8 gs c toggle AutoTrustMode
+bind @pause gs c cycle AutoBuffMode
+bind @scrolllock gs c cycle Passive
+bind f9 gs c cycle OffenseMode
+bind ^f9 gs c cycle HybridMode
+unbind @f9
+unbind @f9
+bind ~f9 gs c cycle RangedMode
+bind !f9 gs c cycle WeaponskillMode
+bind f10 gs c set DefenseMode Physical
+bind ^f10 gs c cycle PhysicalDefenseMode
+bind !f10 gs c toggle Kiting
+bind f11 gs c set DefenseMode Magical
+bind ^f11 gs c cycle MagicalDefenseMode
+bind @f11 gs c cycle CastingMode
+bind !f11 gs c cycle ExtraMeleeMode
+bind ^f12 gs c cycle ResistDefenseMode
+bind f12 gs c set DefenseMode Resist
+bind @f12 gs c cycle IdleMode
+bind !f12 gs c reset DefenseMode
+bind ^@!f12 gs reload
+bind pause gs c update user
+bind ^@!pause gs org
+bind ^@!backspace gs c buffup
+bind ^z gs c toggle Capacity
+bind ^y gs c toggle AutoCleanupMode
+bind ^t gs c cycle treasuremode
+bind !t input /target <bt>
+bind ^o fillmode
+bind @m gs c mount Ixion
+bind !@^f7 gs c toggle AutoWSMode
+bind !^f7 gs c toggle AutoFoodMode
+bind f7 gs c cycle Weapons
+bind ~f7 gs c cycleback Weapons
+bind @f8 gs c toggle AutoNukeMode
+bind ^f8 gs c toggle AutoStunMode
+bind !f8 gs c toggle AutoDefenseMode
+bind ^@!f8 gs c toggle AutoTrustMode
+bind @pause gs c cycle AutoBuffMode
+bind @scrolllock gs c cycle Passive
+bind f9 gs c cycle OffenseMode
+bind ^f9 gs c cycle HybridMode
+unbind @f9
+bind ~f9 gs c cycle RangedMode
+bind !f9 gs c cycle WeaponskillMode
+bind f10 gs c set DefenseMode Physical
+bind ^f10 gs c cycle PhysicalDefenseMode
+bind !f10 gs c toggle Kiting
+bind f11 gs c set DefenseMode Magical
+bind ^f11 gs c cycle MagicalDefenseMode
+bind @f11 gs c cycle CastingMode
+bind !f11 gs c cycle ExtraMeleeMode
+bind ^f12 gs c cycle ResistDefenseMode
+bind f12 gs c set DefenseMode Resist
+bind @f12 gs c cycle IdleMode
+bind !f12 gs c reset DefenseMode
+bind ^@!f12 gs reload
+bind pause gs c update user
+bind ^@!pause gs org
+bind ^@!backspace gs c buffup
+bind ^r gs c weapons Default
+bind ^z gs c toggle Capacity
+bind ^y gs c toggle AutoCleanupMode
+bind ^t gs c cycle treasuremode
+bind !t input /target <bt>
+bind ^o fillmode
+bind @m gs c mount Omega
+bind !` gs c SubJobEnmity
+bind ^backspace input /ja "Shield Bash" <t>
+bind @backspace input /ja "Cover" <stpt>
+bind !backspace input /ja "Sentinel" <me>
+bind @= input /ja "Chivalry" <me>
+bind != input /ja "Palisade" <me>
+bind ^delete input /ja "Provoke" <stnpc>
+bind !delete input /ma "Cure IV" <stal>
+bind @delete input /ma "Flash" <stnpc>
+bind !f11 gs c cycle ExtraDefenseMode
+bind @` gs c cycle RuneElement
+bind ^pause gs c cycle AutoRuneMode
+bind ^q gs c set IdleMode Kiting
+bind !q gs c set IdleMode PDT
+bind @f8 gs c toggle AutoTankMode
+bind @f10 gs c toggle TankAutoDefense
+bind ^@!` gs c cycle SkillchainMode
+@input /macro book 10;wait 2;input /macro set 1
+bind f9 gs c cycle OffenseMode
+bind ^!f9 gs c cycle PDLMode
+
+[modes]
+AdjustTargets = true
+AspisMode = 250   [250, 500, 1000, Always, Never]
+AutoAcceptRaiseMode = false
+AutoArts = true
+AutoBuffMode = Off   [Off, Auto]
+AutoCleanupMode = false
+AutoContradanceMode = true
+AutoCover = false
+AutoDefenseMode = false
+AutoEmblem = true
+AutoEngageMode = false
+AutoFoodMode = false
+AutoHolyWaterMode = true
+AutoJumpMode = false
+AutoLockstyle = true
+AutoMajesty = true
+AutoNukeMode = false
+AutoRemoveDoomMode = true
+AutoRuneMode = Off   [Off, Runes, Full]
+AutoSambaMode = Off   [Off, Haste Samba, Aspir Samba, Drain Samba II]
+AutoShadowMode = false
+AutoStunMode = false
+AutoSubMode = false
+AutoSuperJumpMode = false
+AutoTankMode = false
+AutoTrustMode = false
+AutoWSMode = false
+AutoWSRestore = true
+BlockWarp = false
+CancelStoneskin = true
+Capacity = false
+CastingMode = Normal   [Normal, SIRD]
+CombatForm = 
+CombatWeapon = 
+CraftQuality = Normal   [Normal, HQ, NQ]
+CraftingMode = None   [None, Alchemy, Bonecraft, Clothcraft, Cooking, Fishing, Gathering, Goldsmithing, Leathercraft, Smithing, Synergy, Woodworking]
+CurrentStep = Box Step   [Box Step, Quickstep]
+DefenseMode = None   [None, Physical, Magical, Resist]
+DisplayMode = true
+ElementalMode = Fire   [Fire, Ice, Wind, Earth, Lightning, Water, Light, Dark]
+ElementalWheel = false
+EquipStop = off   [off, precast, midcast, pet_midcast]
+ExtraDefenseMode = None   [None, MP, Twilight]
+HoverShot = true
+HybridMode = Tank   [Tank, DDTank, Normal]
+IdleMode = Tank   [Tank, Kiting, PDT, Block, MDT, Normal]
+IdleStep = true
+Kiting = false
+MagicBurstMode = Off   [Off, Single, Lock]
+MagicalDefenseMode = MDT_HP   [MDT_HP, MDT, MDT_Reraise]
+MaintainAftermath = true
+MiniQueue = true
+NotifyBuffs = false
+OffenseMode = Normal   [Normal, Acc]
+PCTargetMode = default   [default, stpt, stal, stpc]
+PDLMode = Off   [Off, On, Auto]
+Passive = None   [None, AbsorbMP]
+PhysicalDefenseMode = PDT_HP   [PDT_HP, PDT, PDT_Reraise]
+RangedMode = Normal   [Normal]
+ReEquip = true
+RecoverMode = 35%   [35%, 60%, Always, Never]
+RefineWaltz = true
+RegenMode = None   [None, Duration, Potency]
+ResistDefenseMode = MEVA_HP   [MEVA_HP, MEVA]
+RestingMode = Normal   [Normal]
+RngHelper = false
+RngHelperQuickDraw = false
+RuneElement = Ignis   [Ignis, Gelus, Flabra, Tellus, Sulpor, Unda, Lux, Tenebrae]
+SelectNPCTargets = false
+SelfWarp2Block = true
+SkillchainMode = Off   [Off, Single, Lock]
+SkipProcWeapons = true
+Stance = Hasso   [Hasso, Seigan, None]
+SubCraft = None   [None, Alchemy, Bonecraft, Clothcraft, Cooking, Goldsmithing, Leathercraft, Smithing, Woodworking]
+TankAutoDefense = false
+TreasureMode = None   [None, Tag]
+Uninterruptible = Delay   [Delay, Off, Full]
+UnlockWeapons = false
+UseCustomTimers = true
+WakeUpWeapons = false
+WeaponSets = None   [None]
+Weapons = None   [None, SakpataAegis, SakpataPriwen, NaeglingPriwen, NaeglingBlurred]
+WeaponskillMode = Match   [Match, Normal, Acc]
+
+[sets]
+sets.AccMaxTP: left_ear=Mache Earring +1, right_ear=Telos Earring
+sets.BehemothSuit: body=Behemoth Suit +1
+sets.Capacity: back=Mecisto. Mantle
+sets.Cure_Received: feet=Souveran Schuhs +1, hands=Souv. Handsch. +1
+sets.Enmity: back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Chev. Sabatons +2, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.Enmity.DT: ammo=Coiste Bodhar, back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Kgt. Beads +1, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.Enmity.SIRD: ammo=Staunch Tathlum, back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Odyssean Greaves, hands=Regal gauntlets, head=Loess Barbuta +1, left_ear=Odnowa Earring +1, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Magnetic earring, waist=Audumbla Sash
+sets.Kiting: legs=Carmine Cuisses +1
+sets.MP: feet=Rev. Leggings +2, head=Chev. Armet +2, neck=Coatl Gorget +1, right_ear=Ethereal Earring, waist=Flume Belt +1
+sets.MaxTP: left_ear=Cessance Earring, right_ear=Brutal Earring
+sets.Phalanx_Received: back=Weard Mantle, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, legs=Sakpata's Cuisses, main=Sakpata's Sword
+sets.Self_Healing: back=Moonbeam cape, body=Chev. Cuirass +2, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Souv. Schaller +1, left_ear=Odnowa Earring +1, left_ring=Moonbeam Ring, legs=Cab. Breeches +3, neck=Kgt. Beads +1, right_ear=Chev. Earring +1, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.Self_Healing.DT: back=Moonbeam cape, body=Chev. Cuirass +2, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Souv. Schaller +1, left_ear=Odnowa Earring +1, left_ring=Moonbeam Ring, legs=Cab. Breeches +3, neck=Kgt. Beads +1, right_ear=Chev. Earring +1, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.Self_Healing.SIRD: ammo=Staunch Tathlum, back=Rudianos's Mantle, body=Souv. Cuirass +1, feet=Odyssean Greaves, hands=Souv. Handsch. +1, head=Souv. Schaller +1, left_ear=Magnetic earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, neck=Moonbeam Necklace, right_ear=Chev. Earring +1, right_ring=Moonlight Ring, waist=Flume Belt +1
+sets.Self_Refresh: waist=Gishdubar Sash
+sets.Sheltered: right_ring=Sheltered Ring
+sets.TreasureHunter: head=Wh. Rarab Cap +1, waist=Chaac Belt
+sets.Twilight: body=Twilight Mail, head=Twilight Helm
+sets.buff.Cover: body=Cab. Surcoat +1
+sets.buff.Doom: left_ring=Eshmun's Ring, neck=Nicander's Necklace, right_ring=Eshmun's Ring, waist=Gishdubar Sash
+sets.defense.Block: ammo=Staunch Tathlum, back=Moonbeam cape, body=Rev. Surcoat +3, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Chev. Armet +2, left_ear=Odnowa Earring +1, left_ring=Moonbeam ring, legs=Chev. Cuisses +2, main=Sakpata's Sword, neck=Kgt. Beads +1, right_ear=Chev. Earring +1, right_ring=Gelatinous Ring +1, sub=Aegis, waist=Plat. Mog. Belt
+sets.defense.MDT: back=Moonbeam cape, body=Rev. Surcoat +3, feet=Chev. Sabatons +2, hands=Souv. Handsch. +1, left_ear=Odnowa Earring +1, left_ring=Moonbeam Ring, legs=Chev. Cuisses +2, neck=Kgt. Beads +1, right_ear=Chev. Earring +1, right_ring=Shadow Ring, waist=Plat. Mog. Belt
+sets.defense.MDT_HP: ammo=Staunch Tathlum, back=Moonbeam cape, body=Rev. Surcoat +3, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Souv. Schaller +1, left_ear=Odnowa Earring +1, left_ring=Moonbeam ring, legs=Chev. Cuisses +2, main=Sakpata's Sword, neck=Kgt. Beads +1, right_ear=Chev. Earring +1, right_ring=Gelatinous Ring +1, sub=Aegis, waist=Plat. Mog. Belt
+sets.defense.MDT_Reraise: ammo=Staunch Tathlum, back=Moonbeam cape, body=Twilight Mail, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Twilight Helm, left_ear=Odnowa Earring +1, left_ring=Moonbeam ring, legs=Chev. Cuisses +2, main=Sakpata's Sword, neck=Kgt. Beads +1, right_ear=Chev. Earring +1, right_ring=Gelatinous Ring +1, sub=Aegis, waist=Plat. Mog. Belt
+sets.defense.MEVA: ammo=Staunch Tathlum, back=Moonbeam cape, body=Rev. Surcoat +3, feet=Chev. Sabatons +2, hands=Souv. Handsch. +1, head=Chev. Armet +2, left_ear=Odnowa Earring +1, left_ring=Moonbeam Ring, legs=Chev. Cuisses +2, main=Sakpata's Sword, neck=Kgt. Beads +1, right_ear=Chev. Earring +1, right_ring=Shadow Ring, sub=Aegis, waist=Plat. Mog. Belt
+sets.defense.MEVA_HP: back=Moonbeam cape, body=Rev. Surcoat +3, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Souv. Schaller +1, left_ear=Odnowa Earring +1, left_ring=Moonbeam Ring, legs=Chev. Cuisses +2, neck=Kgt. Beads +1, right_ear=Chev. Earring +1, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.defense.PDT: ammo=Staunch Tathlum, back=Moonbeam cape, body=Rev. Surcoat +3, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Chev. Armet +2, left_ear=Odnowa Earring +1, left_ring=Moonbeam ring, legs=Chev. Cuisses +2, main=Sakpata's Sword, neck=Kgt. Beads +1, right_ear=Chev. Earring +1, right_ring=Gelatinous Ring +1, sub=Aegis, waist=Plat. Mog. Belt
+sets.defense.PDT_HP: ammo=Staunch Tathlum, back=Moonbeam cape, body=Rev. Surcoat +3, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Souv. Schaller +1, left_ear=Odnowa Earring +1, left_ring=Moonbeam ring, legs=Chev. Cuisses +2, neck=Kgt. Beads +1, right_ear=Chev. Earring +1, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.defense.PDT_Reraise: ammo=Staunch Tathlum, back=Moonbeam cape, body=Twilight Mail, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Twilight Helm, left_ear=Odnowa Earring +1, left_ring=Moonbeam ring, legs=Chev. Cuisses +2, neck=Kgt. Beads +1, right_ear=Chev. Earring +1, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.engaged: back=Rudianos's Mantle, body=Dagon Breast., feet=Sakpata's Leggings, hands=Sakpata's Gauntlets, head=Flam. Zucchetto +2, left_ear=Brutal Earring, left_ring=Moonbeam ring, legs=Sakpata's Cuisses, neck=Rep. Plat. Medal, right_ear=Telos Earring, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.engaged.Acc: ammo=Hasty Pinion +1, back=Ground. Mantle +1, body=Valorous Mail, feet=Sulev. Leggings +2, hands=Sakpata's Gauntlets, head=Flam. Zucchetto +2, left_ear=Mache Earring +1, left_ring=Ramuh Ring +1, legs=Carmine Cuisses +1, main=Sakpata's Sword, neck=Combatant's Torque, right_ear=Telos Earring, right_ring=Ramuh Ring +1, sub=Ochain, waist=Tempus Fugit
+sets.engaged.Acc.DDTank: ammo=Hasty Pinion +1, back=Weard Mantle, body=Tartarus Platemail, feet=Sakpata's Leggings, hands=Sakpata's Gauntlets, head=Sakpata's Helm, left_ear=Mache Earring +1, left_ring=Moonbeam ring, legs=Sakpata's Cuisses, neck=Loricate Torque +1, right_ear=Telos Earring, right_ring=Patricius Ring, waist=Sailfi Belt +1
+sets.engaged.DDTank: ammo=Hasty Pinion +1, back=Weard Mantle, body=Sakpata's Plate, feet=Sakpata's Leggings, hands=Sakpata's Gauntlets, head=Sakpata's Helm, left_ear=Brutal Earring, left_ring=Moonbeam ring, legs=Sakpata's Cuisses, neck=Loricate Torque +1, right_ear=Digni. Earring, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.engaged.NoShellTank: ammo=Staunch Tathlum +1, back=Moonlight Cape, body=Rev. Surcoat +3, feet=Cab. Leggings +2, hands=Sakpata's Gauntlets, head=Jumalik Helm, left_ear=Thureous Earring, left_ring=Moonbeam ring, legs=Odyssean Cuisses, main=Sakpata's Sword, neck=Loricate Torque +1, right_ear=Etiolation Earring, right_ring=Moonlight Ring, sub=Ochain, waist=Flume Belt +1
+sets.engaged.Reraise: back=Rudianos's Mantle, body=Rev. Surcoat +3, feet=Rev. Leggings +2, hands=Chev. Gauntlets +2, head=Chev. Armet +2, left_ear=Thureous Earring, left_ring=Moonbeam ring, legs=Chev. Cuisses +2, neck=Kgt. Beads +1, right_ear=Chev. Earring +1, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.engaged.Tank: back=Rudianos's Mantle, body=Rev. Surcoat +3, feet=Rev. Leggings +2, hands=Chev. Gauntlets +2, head=Chev. Armet +2, left_ear=Thureous Earring, left_ring=Moonbeam ring, legs=Chev. Cuisses +2, neck=Kgt. Beads +1, right_ear=Chev. Earring +1, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.idle: back=Moonbeam cape, body=Rev. Surcoat +3, feet=Rev. Leggings +2, hands=Chevalier's gauntlets +3, head=Chev. Armet +2, left_ear=Odnowa Earring +1, left_ring=Moonbeam ring, legs=Chev. Cuisses +2, neck=Kgt. Beads +1, right_ear=Chev. Earring +1, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.idle.Block: back=Moonbeam cape, body=Rev. Surcoat +3, feet=Rev. Leggings +2, hands=Chev. Gauntlets +2, head=Chev. Armet +2, left_ear=Thureous Earring, left_ring=Moonbeam ring, legs=Chev. Cuisses +2, neck=Kgt. Beads +1, right_ear=Chev. Earring +1, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.idle.Kiting: ammo=Eluder's Sachet, back=Moonlight Cape, body=Sakpata's Breastplate, feet=Hippo. Socks +1, hands=Sakpata's Gauntlets, head=Sakpata's Helm, left_ear=Odnowa Earring +1, left_ring=Gelatinous Ring +1, legs=Carmine Cuisses +1, main=Sakpata's Sword, neck=Unmoving Collar +1, right_ear=Tuisto Earring, right_ring=Warden's Ring, sub=Sacro Bulwark, waist=Flume Belt +1
+sets.idle.MDT: back=Moonbeam cape, body=Rev. Surcoat +3, feet=Chev. Sabatons +2, hands=Souv. Handsch. +1, head=Chev. Armet +2, left_ear=Odnowa Earring +1, left_ring=Moonbeam Ring, legs=Chev. Cuisses +2, neck=Kgt. Beads +1, right_ear=Chev. Earring +1, right_ring=Shadow Ring, waist=Plat. Mog. Belt
+sets.idle.PDT: back=Moonbeam cape, body=Rev. Surcoat +3, feet=Rev. Leggings +2, hands=Chev. Gauntlets +2, head=Chev. Armet +2, left_ear=Odnowa Earring +1, left_ring=Moonbeam ring, legs=Chev. Cuisses +2, neck=Kgt. Beads +1, right_ear=Chev. Earring +1, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.idle.Tank: ammo=Staunch Tathlum, back=Moonbeam cape, body=Rev. Surcoat +3, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Chev. Armet +2, left_ear=Odnowa Earring +1, left_ring=Moonbeam ring, legs=Chev. Cuisses +2, main=Sakpata's Sword, neck=Kgt. Beads +1, right_ear=Chev. Earring +1, right_ring=Gelatinous Ring +1, sub=Aegis, waist=Plat. Mog. Belt
+sets.latent_refresh: waist=Fucho-no-obi
+sets.latent_refresh_grip: sub=Oneiros Grip
+sets.latent_regen: left_ring=Apeile Ring +1, right_ring=Apeile Ring
+sets.midcast.Cocoon: ammo=Staunch Tathlum, back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Odyssean Greaves, hands=Regal gauntlets, head=Loess Barbuta +1, left_ear=Odnowa Earring +1, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Magnetic earring, waist=Audumbla Sash
+sets.midcast.Cure: back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Souv. Schaller +1, left_ear=Odnowa Earring +1, left_ring=Moonbeam Ring, legs=Cab. Breeches +3, neck=Loricate Torque +1, right_ear=Chev. Earring +1, waist=Plat. Mog. Belt
+sets.midcast.Cure.DT: back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Souv. Schaller +1, left_ear=Odnowa Earring +1, left_ring=Moonbeam Ring, legs=Cab. Breeches +3, neck=Loricate Torque +1, right_ear=Chev. Earring +1, waist=Plat. Mog. Belt
+sets.midcast.Cure.SIRD: back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Odyssean Greaves, hands=Regal gauntlets, head=Souv. Schaller +1, left_ear=Magnetic earring, left_ring=Moonbeam Ring, legs=Cab. Breeches +3, neck=Moonbeam Necklace, right_ear=Chev. Earring +1, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.midcast.FastRecast: ammo=Hasty Pinion +1, back=Rudianos's Mantle, body=Rev. Surcoat +3, feet=Chev. Sabatons +2, hands=Leyline Gloves, head=Carmine Mask +1, left_ear=Enchntr. Earring +1, left_ring=Gelatinous Ring +1, legs=Odyssean Cuisses, main=Sakpata's Sword, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Kishar Ring, sub=Chanter's Shield, waist=Creed Baudrier
+sets.midcast.FastRecast.DT: ammo=Staunch Tathlum +1, back=Moonlight Cape, body=Rev. Surcoat +3, feet=Chev. Sabatons +2, hands=Souv. Handsch. +1, head=Souv. Schaller +1, left_ear=Odnowa Earring +1, left_ring=Gelatinous Ring +1, legs=Souv. Diechlings +1, main=Sakpata's Sword, neck=Loricate Torque +1, right_ear=Tuisto Earring, right_ring=Moonbeam Ring, sub=Ochain, waist=Creed Baudrier
+sets.midcast.Flash: back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Chev. Sabatons +2, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.midcast.Flash.SIRD: ammo=Staunch Tathlum, back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Odyssean Greaves, hands=Regal gauntlets, head=Loess Barbuta +1, left_ear=Odnowa Earring +1, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Magnetic earring, waist=Audumbla Sash
+sets.midcast.Phalanx: ammo=Staunch Tathlum, back=Weard Mantle, body=Chev. Cuirass +2, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Souv. Schaller +1, left_ring=Moonbeam ring, legs=Sakpata's Cuisses, neck=Loricate torque +1, right_ring=Gelatinous Ring +1
+sets.midcast.Phalanx.DT: ammo=Staunch Tathlum, back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Souveran Schuhs +1, hands=Regal gauntlets, head=Souv. Schaller +1, left_ring=Moonbeam ring, legs=Sakpata's Cuisses, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Magnetic earring, right_ring=Gelatinous ring +1, waist=Audumbla Sash
+sets.midcast.Phalanx.SIRD: ammo=Staunch Tathlum, back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Souveran Schuhs +1, hands=Regal gauntlets, head=Souv. Schaller +1, left_ring=Moonbeam ring, legs=Sakpata's Cuisses, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Magnetic earring, right_ring=Gelatinous ring +1, waist=Audumbla Sash
+sets.midcast.Protect: ammo=Staunch Tathlum, back=Moonbeam cape, body=Chev. Cuirass +2, feet=Reverence leggings +2, hands=Regal gauntlets, head=Souv. Schaller +1, left_ring=Moonbeam ring, legs=Cab. Breeches +3, neck=Loricate torque +1, right_ring=Sheltered Ring
+sets.midcast.Reprisal: ammo=Staunch Tathlum +1, back=Moonlight Cape, body=Rev. Surcoat +3, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Odnowa Earring +1, left_ring=Gelatinous Ring +1, legs=Arke Cosc. +1, main=Sakpata's Sword, neck=Unmoving Collar +1, right_ear=Tuisto Earring, right_ring=Moonlight Ring, sub=Forfend +1, waist=Creed Baudrier
+sets.midcast.Shell: ammo=Staunch Tathlum, back=Moonbeam cape, body=Chev. Cuirass +2, feet=Reverence leggings +2, hands=Regal gauntlets, head=Souv. Schaller +1, left_ring=Moonbeam ring, legs=Cab. Breeches +3, neck=Loricate torque +1, right_ring=Sheltered Ring
+sets.midcast.Stoneskin: ammo=Staunch Tathlum, back=Moonbeam cape, body=Chev. Cuirass +2, feet=Reverence leggings +2, hands=Regal gauntlets, head=Souv. Schaller +1, left_ring=Moonbeam ring, legs=Cab. Breeches +3, neck=Loricate torque +1, right_ring=Gelatinous Ring +1, waist=Siegel Sash
+sets.midcast.Stun: back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Chev. Sabatons +2, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.midcast.Stun.SIRD: ammo=Staunch Tathlum, back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Odyssean Greaves, hands=Regal gauntlets, head=Loess Barbuta +1, left_ear=Odnowa Earring +1, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Magnetic earring, waist=Audumbla Sash
+sets.midcast["Blue Magic"]: back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Chev. Sabatons +2, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.midcast["Blue Magic"].SIRD: ammo=Staunch Tathlum, back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Odyssean Greaves, hands=Regal gauntlets, head=Loess Barbuta +1, left_ear=Odnowa Earring +1, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Magnetic earring, waist=Audumbla Sash
+sets.midcast["Enhancing Magic"]: ammo=Staunch Tathlum, back=Moonbeam cape, body=Chev. Cuirass +2, feet=Reverence leggings +2, hands=Regal gauntlets, head=Souv. Schaller +1, left_ring=Moonbeam ring, legs=Cab. Breeches +3, neck=Loricate torque +1, right_ring=Gelatinous Ring +1
+sets.midcast["Enhancing Magic"].SIRD: ammo=Staunch Tathlum, back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Odyssean Greaves, hands=Regal gauntlets, head=Souv. Schaller +1, left_ring=Moonbeam ring, legs=Chev. Cuisses +2, neck=Moonbeam Necklace, right_ear=Magnetic earring, right_ring=Gelatinous ring +1, waist=Audumbla Sash
+sets.passive.AbsorbMP: feet=Rev. Leggings +3, head=Chev. Armet +1, neck=Coatl Gorget +1, right_ear=Ethereal Earring, waist=Flume Belt +1
+sets.precast.FC: ammo=Impatiens, back=Rudianos's Mantle, body=Rev. Surcoat +3, feet=Odyssean Greaves, hands=Leyline Gloves, head=Chev. Armet +2, left_ear=Enchntr. Earring +1, left_ring=Lebeche Ring, legs=Odyssean Cuisses, main=Sakpata's Sword, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Kishar Ring, sub=Chanter's Shield, waist=Creed Baudrier
+sets.precast.FC.Cure: ammo=Impatiens, back=Rudianos's Mantle, body=Jumalik Mail, feet=Odyssean Greaves, hands=Leyline Gloves, head=Chev. Armet +2, left_ear=Nourish. Earring, left_ring=Lebeche Ring, legs=Odyssean Cuisses, main=Sakpata's Sword, neck=Diemer Gorget, right_ear=Nourish. Earring +1, right_ring=Kishar Ring, sub=Chanter's Shield, waist=Creed Baudrier
+sets.precast.FC.DT: ammo=Impatiens, back=Moonlight Cape, body=Rev. Surcoat +3, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Souv. Schaller +1, left_ear=Odnowa Earring +1, left_ring=Gelatinous Ring +1, legs=Souv. Diechlings +1, main=Sakpata's Sword, neck=Voltsurge Torque, right_ear=Tuisto Earring, right_ring=Moonbeam Ring, waist=Creed Baudrier
+sets.precast.FC["Enhancing Magic"]: ammo=Impatiens, back=Rudianos's Mantle, body=Rev. Surcoat +3, feet=Odyssean Greaves, hands=Leyline Gloves, head=Chev. Armet +2, left_ear=Enchntr. Earring +1, left_ring=Lebeche Ring, legs=Odyssean Cuisses, main=Sakpata's Sword, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Kishar Ring, sub=Chanter's Shield, waist=Siegel Sash
+sets.precast.FC["Enhancing Magic"].DT: ammo=Impatiens, back=Moonlight Cape, body=Rev. Surcoat +3, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Souv. Schaller +1, left_ear=Odnowa Earring +1, left_ring=Gelatinous Ring +1, legs=Souv. Diechlings +1, main=Sakpata's Sword, neck=Voltsurge Torque, right_ear=Tuisto Earring, right_ring=Moonbeam Ring, waist=Siegel Sash
+sets.precast.JA.Aggressor: back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Chev. Sabatons +2, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA.Aggressor.DT: ammo=Coiste Bodhar, back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Kgt. Beads +1, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA.Berserk: back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Chev. Sabatons +2, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA.Berserk.DT: ammo=Coiste Bodhar, back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Kgt. Beads +1, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA.Chivalry: ammo=Paeapua, back=Rudianos's Mantle, body=Rev. Surcoat +3, feet=Carmine Greaves +1, hands=Cab. Gauntlets +1, head=Nyame Helm, left_ear=Nourish. Earring, left_ring=Stikini Ring +1, legs=Nyame Flanchard, neck=Unmoving Collar +1, right_ear=Nourish. Earring +1, right_ring=Rufescent Ring, waist=Luminary Sash
+sets.precast.JA.Chivalry.DT: ammo=Paeapua, back=Moonlight Cape, body=Rev. Surcoat +3, feet=Carmine Greaves +1, hands=Cab. Gauntlets +1, head=Nyame Helm, left_ear=Odnowa Earring +1, left_ring=Gelatinous Ring +1, legs=Nyame Flanchard, neck=Unmoving Collar +1, right_ear=Tuisto Earring, right_ring=Moonbeam Ring, waist=Luminary Sash
+sets.precast.JA.Cover: back=Rudianos's Mantle, body=Cab. Surcoat +1, feet=Chev. Sabatons +2, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA.Cover.DT: ammo=Coiste Bodhar, back=Rudianos's Mantle, body=Cab. Surcoat +2, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Kgt. Beads +1, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA.Defender: back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Chev. Sabatons +2, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA.Defender.DT: ammo=Coiste Bodhar, back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Kgt. Beads +1, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA.Fealty: back=Rudianos's Mantle, body=Cab. Surcoat, feet=Chev. Sabatons +2, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA.Fealty.DT: ammo=Coiste Bodhar, back=Rudianos's Mantle, body=Cab. Surcoat +2, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Kgt. Beads +1, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA.Intervene: back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Chev. Sabatons +2, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA.Intervene.DT: ammo=Coiste Bodhar, back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Kgt. Beads +1, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA.Invincible: back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Chev. Sabatons +2, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA.Invincible.DT: ammo=Coiste Bodhar, back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +2, main=Sakpata's Sword, neck=Kgt. Beads +1, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA.Palisade: back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Chev. Sabatons +2, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA.Palisade.DT: ammo=Coiste Bodhar, back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Kgt. Beads +1, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA.Provoke: back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Chev. Sabatons +2, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA.Provoke.DT: ammo=Coiste Bodhar, back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Kgt. Beads +1, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA.Rampart: back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Chev. Sabatons +2, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA.Rampart.DT: ammo=Coiste Bodhar, back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Kgt. Beads +1, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA.Sentinel: back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Cab. Leggings +2, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA.Sentinel.DT: ammo=Coiste Bodhar, back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Cab. Leggings +2, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Kgt. Beads +1, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA.Warcry: back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Chev. Sabatons +2, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA.Warcry.DT: ammo=Coiste Bodhar, back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Kgt. Beads +1, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA["Animated Flourish"]: back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Chev. Sabatons +2, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA["Divine Emblem"]: back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Chev. Sabatons +2, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA["Divine Emblem"].DT: ammo=Coiste Bodhar, back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Chev. Sabatons +2, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Kgt. Beads +1, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA["Holy Circle"]: back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Rev. Leggings +2, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA["Holy Circle"].DT: ammo=Coiste Bodhar, back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Rev. Leggings +2, hands=Souv. Handsch. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Kgt. Beads +1, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA["Shield Bash"]: back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Chev. Sabatons +2, hands=Cab. Gauntlets +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Moonbeam Necklace, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA["Shield Bash"].DT: ammo=Coiste Bodhar, back=Rudianos's Mantle, body=Chev. Cuirass +2, feet=Souveran Schuhs +1, hands=Cab. Gauntlets +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Moonbeam ring, legs=Cab. Breeches +3, main=Sakpata's Sword, neck=Kgt. Beads +1, right_ear=Cryptic Earring, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.precast.JA["Violent Flourish"]: ammo=Aurgelmir Orb +1, back=Ground. Mantle +1, body=Flamma Korazin +2, feet=Flam. Gambieras +2, hands=Flam. Manopolas +2, head=Flam. Zucchetto +2, left_ear=Gwati Earring, left_ring=Moonbeam ring, legs=Flamma Dirs +2, neck=Erra Pendant, right_ear=Digni. Earring, right_ring=Stikini Ring +1, waist=Olseni Belt
+sets.precast.Step: ammo=Aurgelmir Orb +1, back=Ground. Mantle +1, body=Flamma Korazin +2, feet=Flam. Gambieras +2, hands=Regal Gauntlets, head=Carmine Mask +1, left_ear=Mache Earring +1, left_ring=Ramuh Ring +1, legs=Carmine Cuisses +1, neck=Combatant's Torque, right_ear=Telos Earring, right_ring=Ramuh Ring +1, waist=Olseni Belt
+sets.precast.WS: ammo=Aurgelmir Orb +1, back=Bleating Mantle, body=Valorous Mail, feet=Sulev. Leggings +2, hands=Odyssean Gauntlets, head=Flam. Zucchetto +2, left_ear=Cessance Earring, left_ring=Regal Ring, legs=Sulev. Cuisses +2, neck=Asperity Necklace, right_ear=Brutal Earring, right_ring=Rufescent Ring, waist=Fotia Belt
+sets.precast.WS.Acc: ammo=Hasty Pinion +1, back=Ground. Mantle +1, body=Valorous Mail, feet=Sulev. Leggings +2, hands=Sakpata's Gauntlets, head=Ynglinga Sallet, left_ear=Mache Earring +1, left_ring=Ramuh Ring +1, legs=Carmine Cuisses +1, neck=Combatant's Torque, right_ear=Telos Earring, right_ring=Ramuh Ring +1, waist=Olseni Belt
+sets.precast.WS.Atonement: ammo=Paeapua, back=Rudianos's Mantle, body=Souv. Cuirass +1, feet=Eschite Greaves, hands=Macabre Gaunt. +1, head=Loess Barbuta +1, left_ear=Friomisi Earring, left_ring=Apeile Ring +1, legs=Souv. Diechlings +1, neck=Moonlight Necklace, right_ear=Trux Earring, right_ring=Apeile Ring, waist=Creed Baudrier
+sets.precast.WS.DT: ammo=Staunch Tathlum, back=Moonlight Cape, body=Rev. Surcoat +3, feet=Souveran Schuhs +1, hands=Souv. Handsch. +1, head=Souv. Schaller +1, left_ear=Odnowa Earring +1, left_ring=Gelatinous Ring +1, legs=Souv. Diechlings +1, neck=Loricate Torque +1, right_ear=Tuisto Earring, right_ring=Moonlight Ring, waist=Creed Baudrier
+sets.precast.WS.Requiescat: ammo=Aurgelmir Orb +1, back=Bleating Mantle, body=Valorous Mail, feet=Sulev. Leggings +2, hands=Odyssean Gauntlets, head=Flam. Zucchetto +2, left_ear=Brutal Earring, left_ring=Regal Ring, legs=Sulev. Cuisses +2, neck=Fotia Gorget, right_ear=Moonshade Earring, right_ring=Rufescent Ring, waist=Fotia Belt
+sets.precast.WS.Requiescat.Acc: ammo=Hasty Pinion +1, back=Ground. Mantle +1, body=Valorous Mail, feet=Sulev. Leggings +2, hands=Sakpata's Gauntlets, head=Ynglinga Sallet, left_ear=Mache Earring +1, left_ring=Ramuh Ring +1, legs=Carmine Cuisses +1, neck=Fotia Gorget, right_ear=Moonshade Earring, right_ring=Ramuh Ring +1, waist=Olseni Belt
+sets.precast.WS["Chant du Cygne"]: ammo=Aurgelmir Orb +1, back=Bleating Mantle, body=Valorous Mail, feet=Sulev. Leggings +2, hands=Odyssean Gauntlets, head=Flam. Zucchetto +2, left_ear=Brutal Earring, left_ring=Regal Ring, legs=Sulev. Cuisses +2, neck=Fotia Gorget, right_ear=Moonshade Earring, right_ring=Rufescent Ring, waist=Fotia Belt
+sets.precast.WS["Chant du Cygne"].Acc: ammo=Hasty Pinion +1, back=Ground. Mantle +1, body=Valorous Mail, feet=Sulev. Leggings +2, hands=Sakpata's Gauntlets, head=Ynglinga Sallet, left_ear=Mache Earring +1, left_ring=Ramuh Ring +1, legs=Carmine Cuisses +1, neck=Fotia Gorget, right_ear=Moonshade Earring, right_ring=Ramuh Ring +1, waist=Olseni Belt
+sets.precast.WS["Flat Blade"]: ammo=Aurgelmir Orb +1, back=Ground. Mantle +1, body=Flamma Korazin +2, feet=Flam. Gambieras +2, hands=Flam. Manopolas +2, head=Flam. Zucchetto +2, left_ear=Gwati Earring, left_ring=Moonbeam ring, legs=Flamma Dirs +2, neck=Erra Pendant, right_ear=Digni. Earring, right_ring=Stikini Ring +1, waist=Olseni Belt
+sets.precast.WS["Sanguine Blade"]: ammo=Ghastly Tathlum +1, back=Toro Cape, body=Nyame Mail, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Pixie Hairpin +1, left_ear=Friomisi Earring, left_ring=Archon Ring, legs=Nyame Flanchard, neck=Fotia Gorget, right_ear=Crematio Earring, right_ring=Metamor. Ring +1, waist=Fotia Belt
+sets.precast.WS["Savage Blade"]: ammo=Aurgelmir Orb +1, back=Bleating Mantle, body=Valorous Mail, feet=Sulev. Leggings +2, hands=Odyssean Gauntlets, head=Flam. Zucchetto +2, left_ear=Ishvara Earring, left_ring=Regal Ring, legs=Sulev. Cuisses +2, neck=Fotia Gorget, right_ear=Moonshade Earring, right_ring=Rufescent Ring, waist=Fotia Belt
+sets.precast.WS["Savage Blade"].Acc: ammo=Hasty Pinion +1, back=Ground. Mantle +1, body=Valorous Mail, feet=Sulev. Leggings +2, hands=Sakpata's Gauntlets, head=Ynglinga Sallet, left_ear=Mache Earring +1, left_ring=Ramuh Ring +1, legs=Carmine Cuisses +1, neck=Combatant's Torque, right_ear=Telos Earring, right_ring=Ramuh Ring +1, waist=Olseni Belt
+sets.precast.Waltz: ammo=Aurgelmir Orb +1, back=Moonlight Cape, body=Rev. Surcoat +3, feet=Nyame Sollerets, hands=Regal Gauntlets, head=Nyame Helm, left_ear=Odnowa Earring +1, left_ring=Asklepian Ring, legs=Nyame Flanchard, neck=Unmoving Collar +1, right_ear=Tuisto Earring, right_ring=Valseur's Ring, waist=Chaac Belt
+sets.resting: back=Moonbeam cape, body=Rev. Surcoat +3, feet=Chev. Sabatons +2, hands=Souv. Handsch. +1, head=Chev. Armet +2, left_ear=Odnowa Earring +1, left_ring=Moonbeam ring, legs=Chev. Cuisses +2, neck=Kgt. Beads +1, right_ear=Chev. Earring +1, right_ring=Gelatinous Ring +1, waist=Plat. Mog. Belt
+sets.weapons.NaeglingBlurred: main=Naegling, sub=Blurred Shield +1
+sets.weapons.NaeglingPriwen: main=Naegling, sub=Priwen
+sets.weapons.SakpataAegis: main=Sakpata's Sword, sub=Aegis
+sets.weapons.SakpataPriwen: main=Sakpata's Sword, sub=Priwen

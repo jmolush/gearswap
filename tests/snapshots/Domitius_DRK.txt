@@ -1,0 +1,222 @@
+# Domitius DRK
+
+[binds]  (in order: the last bind of a key wins)
+bind !@^f7 gs c toggle AutoWSMode
+bind !^f7 gs c toggle AutoFoodMode
+bind f7 gs c cycle Weapons
+bind ~f7 gs c cycleback Weapons
+bind @f8 gs c toggle AutoNukeMode
+bind ^f8 gs c toggle AutoStunMode
+bind !f8 gs c toggle AutoDefenseMode
+bind ^@!f8 gs c toggle AutoTrustMode
+bind @pause gs c cycle AutoBuffMode
+bind @scrolllock gs c cycle Passive
+bind f9 gs c cycle OffenseMode
+bind ^f9 gs c cycle HybridMode
+unbind @f9
+unbind @f9
+bind ~f9 gs c cycle RangedMode
+bind !f9 gs c cycle WeaponskillMode
+bind f10 gs c set DefenseMode Physical
+bind ^f10 gs c cycle PhysicalDefenseMode
+bind !f10 gs c toggle Kiting
+bind f11 gs c set DefenseMode Magical
+bind ^f11 gs c cycle MagicalDefenseMode
+bind @f11 gs c cycle CastingMode
+bind !f11 gs c cycle ExtraMeleeMode
+bind ^f12 gs c cycle ResistDefenseMode
+bind f12 gs c set DefenseMode Resist
+bind @f12 gs c cycle IdleMode
+bind !f12 gs c reset DefenseMode
+bind ^@!f12 gs reload
+bind pause gs c update user
+bind ^@!pause gs org
+bind ^@!backspace gs c buffup
+bind ^z gs c toggle Capacity
+bind ^y gs c toggle AutoCleanupMode
+bind ^t gs c cycle treasuremode
+bind !t input /target <bt>
+bind ^o fillmode
+bind @m gs c mount Ixion
+bind !@^f7 gs c toggle AutoWSMode
+bind !^f7 gs c toggle AutoFoodMode
+bind f7 gs c cycle Weapons
+bind ~f7 gs c cycleback Weapons
+bind @f8 gs c toggle AutoNukeMode
+bind ^f8 gs c toggle AutoStunMode
+bind !f8 gs c toggle AutoDefenseMode
+bind ^@!f8 gs c toggle AutoTrustMode
+bind @pause gs c cycle AutoBuffMode
+bind @scrolllock gs c cycle Passive
+bind f9 gs c cycle OffenseMode
+bind ^f9 gs c cycle HybridMode
+unbind @f9
+bind ~f9 gs c cycle RangedMode
+bind !f9 gs c cycle WeaponskillMode
+bind f10 gs c set DefenseMode Physical
+bind ^f10 gs c cycle PhysicalDefenseMode
+bind !f10 gs c toggle Kiting
+bind f11 gs c set DefenseMode Magical
+bind ^f11 gs c cycle MagicalDefenseMode
+bind @f11 gs c cycle CastingMode
+bind !f11 gs c cycle ExtraMeleeMode
+bind ^f12 gs c cycle ResistDefenseMode
+bind f12 gs c set DefenseMode Resist
+bind @f12 gs c cycle IdleMode
+bind !f12 gs c reset DefenseMode
+bind ^@!f12 gs reload
+bind pause gs c update user
+bind ^@!pause gs org
+bind ^@!backspace gs c buffup
+bind ^r gs c weapons Default
+bind ^z gs c toggle Capacity
+bind ^y gs c toggle AutoCleanupMode
+bind ^t gs c cycle treasuremode
+bind !t input /target <bt>
+bind ^o fillmode
+bind @m gs c mount Omega
+bind ^` input /ja "Hasso" <me>
+bind !` input /ja "Seigan" <me>
+bind @` gs c cycle SkillchainMode
+@input /macro book 15;wait 2;input /macro set 3
+bind f9 gs c cycle PrimaryMode
+bind ^!f9 gs c cycle PDLMode
+
+[modes]
+AdjustTargets = true
+AspisMode = 250   [250, 500, 1000, Always, Never]
+AutoAcceptRaiseMode = false
+AutoArts = true
+AutoBuffMode = Off   [Off, Auto]
+AutoCleanupMode = false
+AutoContradanceMode = true
+AutoDefenseMode = false
+AutoEngageMode = false
+AutoFoodMode = false
+AutoHolyWaterMode = true
+AutoJumpMode = false
+AutoLockstyle = true
+AutoNukeMode = false
+AutoRemoveDoomMode = true
+AutoRuneMode = Off   [Off, Runes, Full]
+AutoSambaMode = Off   [Off, Haste Samba, Aspir Samba, Drain Samba II]
+AutoShadowMode = false
+AutoStunMode = false
+AutoSubMode = false
+AutoSuperJumpMode = false
+AutoTankMode = false
+AutoTrustMode = false
+AutoWSMode = false
+AutoWSRestore = true
+BlockWarp = false
+CancelStoneskin = true
+Capacity = false
+CastingMode = Normal   [Normal]
+CombatForm = 
+CombatWeapon = 
+CraftQuality = Normal   [Normal, HQ, NQ]
+CraftingMode = None   [None, Alchemy, Bonecraft, Clothcraft, Cooking, Fishing, Gathering, Goldsmithing, Leathercraft, Smithing, Synergy, Woodworking]
+DefenseMode = None   [None, Physical, Magical, Resist]
+DisplayMode = true
+DrainSwapWeaponMode = Always   [Always, Never, 300, 1000]
+ElementalMode = Fire   [Fire, Ice, Wind, Earth, Lightning, Water, Light, Dark]
+ElementalWheel = false
+EquipStop = off   [off, precast, midcast, pet_midcast]
+ExtraDefenseMode = None   [None]
+ExtraMeleeMode = None   [None]
+HoverShot = true
+HybridMode = Normal   [Normal, DT]
+IdleMode = Normal   [Normal, PDT, Refresh, Reraise]
+IdleStep = true
+Kiting = false
+MagicBurstMode = Off   [Off, Single, Lock]
+MagicalDefenseMode = MDT   [MDT, MDTReraise]
+MaintainAftermath = true
+MiniQueue = true
+NotifyBuffs = false
+OffenseMode = Normal   [Normal, Acc]
+PCTargetMode = default   [default, stpt, stal, stpc]
+PDLMode = Off   [Off, On, Auto]
+Passive = None   [None, MP, Twilight]
+PhysicalDefenseMode = PDT   [PDT, PDTReraise]
+PrimaryMode = Normal   [Normal, DT, Acc]
+RangedMode = Normal   [Normal]
+ReEquip = true
+RecoverMode = 35%   [35%, 60%, Always, Never]
+RefineWaltz = true
+RegenMode = None   [None, Duration, Potency]
+ResistDefenseMode = MEVA   [MEVA]
+RestingMode = Normal   [Normal]
+RngHelper = false
+RngHelperQuickDraw = false
+RuneElement = Ignis   [Ignis, Gelus, Flabra, Tellus, Sulpor, Unda, Lux, Tenebrae]
+SelectNPCTargets = false
+SelfWarp2Block = true
+SkillchainMode = Off   [Off, Single, Lock]
+SkipProcWeapons = true
+Stance = Hasso   [Hasso, Seigan, None]
+SubCraft = None   [None, Alchemy, Bonecraft, Clothcraft, Cooking, Goldsmithing, Leathercraft, Smithing, Woodworking]
+TankAutoDefense = false
+TreasureMode = None   [None, Tag]
+Uninterruptible = Delay   [Delay, Off, Full]
+UnlockWeapons = false
+UseCustomTimers = true
+WakeUpWeapons = false
+WeaponSets = None   [None]
+Weapons = Montante   [Montante, Anguta]
+WeaponskillMode = Match   [Match, Normal, Acc]
+
+[sets]
+sets.AccDayMaxTPWSEars: left_ear=Mache Earring +1, right_ear=Telos Earring
+sets.AccDayWSEars: left_ear=Mache Earring +1, right_ear=Telos Earring
+sets.AccMaxTP: left_ear=Mache Earring +1, right_ear=Telos Earring
+sets.BehemothSuit: body=Behemoth Suit +1
+sets.Capacity: back=Mecisto. Mantle
+sets.Cure_Received: hands=Buremte Gloves, neck=Phalaina Locket, right_ring=Kunaji Ring, waist=Gishdubar Sash
+sets.DayMaxTPWSEars: left_ear=Ishvara Earring, right_ear=Brutal Earring
+sets.DayWSEars: left_ear=Brutal Earring, right_ear=Moonshade Earring
+sets.DrainWeapon: main=Misanthropy, sub=Alber Strap
+sets.Kiting: legs=Carmine Cuisses +1
+sets.MaxTP: left_ear=Lugra Earring +1, right_ear=Lugra Earring
+sets.Self_Healing: hands=Buremte Gloves, neck=Phalaina Locket, right_ring=Kunaji Ring, waist=Gishdubar Sash
+sets.Self_Refresh: waist=Gishdubar Sash
+sets.Sheltered: right_ring=Sheltered Ring
+sets.TreasureHunter: head=Wh. Rarab Cap +1, waist=Chaac Belt
+sets.buff.Doom: left_ring=Eshmun's Ring, neck=Nicander's Necklace, right_ring=Eshmun's Ring, waist=Gishdubar Sash
+sets.defense.MDT: ammo=Staunch Tathlum +1, back=Moonlight Cape, body=Tartarus Platemail, feet=Amm Greaves, hands=Sulev. Gauntlets +2, head=Loess Barbuta +1, left_ear=Genmei Earring, left_ring=Gelatinous Ring +1, legs=Sulev. Cuisses +2, neck=Warder's Charm +1, right_ear=Ethereal Earring, right_ring=Moonlight Ring, waist=Flume Belt +1
+sets.defense.MDTReraise: ammo=Staunch Tathlum +1, back=Moonlight Cape, body=Twilight Mail, feet=Amm Greaves, hands=Sulev. Gauntlets +2, head=Twilight Helm, left_ear=Genmei Earring, left_ring=Gelatinous Ring +1, legs=Sulev. Cuisses +2, neck=Warder's Charm +1, right_ear=Ethereal Earring, right_ring=Moonlight Ring, waist=Flume Belt +1
+sets.defense.MEVA: ammo=Staunch Tathlum +1, back=Moonlight Cape, body=Tartarus Platemail, feet=Amm Greaves, hands=Sulev. Gauntlets +2, head=Loess Barbuta +1, left_ear=Genmei Earring, left_ring=Gelatinous Ring +1, legs=Sulev. Cuisses +2, neck=Warder's Charm +1, right_ear=Ethereal Earring, right_ring=Moonlight Ring, waist=Flume Belt +1
+sets.defense.PDT: ammo=Staunch Tathlum +1, back=Shadow Mantle, body=Tartarus Platemail, feet=Amm Greaves, hands=Sulev. Gauntlets +2, head=Loess Barbuta +1, left_ear=Genmei Earring, left_ring=Gelatinous Ring +1, legs=Sulev. Cuisses +2, neck=Loricate Torque +1, right_ear=Ethereal Earring, right_ring=Moonlight Ring, waist=Flume Belt +1
+sets.defense.PDTReraise: ammo=Staunch Tathlum +1, back=Shadow Mantle, body=Twilight Mail, feet=Amm Greaves, hands=Sulev. Gauntlets +2, head=Twilight Helm, left_ear=Genmei Earring, left_ring=Gelatinous Ring +1, legs=Sulev. Cuisses +2, neck=Loricate Torque +1, right_ear=Ethereal Earring, right_ring=Moonlight Ring, waist=Flume Belt +1
+sets.engaged: ammo=Coiste Bodhar, back=Moonbeam Cape, body=Dagon Breast., feet=Flam. Gambieras +2, hands=Sakpata's Gauntlets, head=Hjarrandi Helm, left_ear=Schere Earring, left_ring=Chirich Ring +1, legs=Sulev. Cuisses +2, neck=Rep. Plat. Medal, right_ear=Brutal Earring, right_ring=Niqmaddu Ring, waist=Ioskeha Belt +1
+sets.engaged.Acc: ammo=Aurgelmir Orb +1, back=Ankou's Mantle, body=Valorous Mail, feet=Flam. Gambieras +2, hands=Valorous Mitts, head=Flam. Zucchetto +2, left_ear=Digni. Earring, left_ring=Flamma Ring, legs=Sulev. Cuisses +2, neck=Combatant's Torque, right_ear=Telos Earring, right_ring=Niqmaddu Ring, waist=Ioskeha Belt
+sets.engaged.DT: ammo=Coiste Bodhar, back=Moonbeam Cape, body=Dagon Breast., feet=Flam. Gambieras +2, hands=Sakpata's Gauntlets, head=Hjarrandi Helm, left_ear=Schere Earring, left_ring=Chirich Ring +1, legs=Sulev. Cuisses +2, neck=Rep. Plat. Medal, right_ear=Brutal Earring, right_ring=Niqmaddu Ring, waist=Ioskeha Belt +1
+sets.idle: ammo=Coiste Bodhar, back=Moonbeam Cape, body=Dagon Breast., feet=Flam. Gambieras +2, hands=Sakpata's Gauntlets, head=Hjarrandi Helm, left_ear=Schere Earring, left_ring=Chirich Ring +1, legs=Sulev. Cuisses +2, neck=Rep. Plat. Medal, right_ear=Brutal Earring, right_ring=Niqmaddu Ring, waist=Ioskeha Belt +1
+sets.idle.PDT: ammo=Staunch Tathlum +1, back=Shadow Mantle, body=Jumalik Mail, feet=Amm Greaves, hands=Sulev. Gauntlets +2, head=Jumalik Helm, left_ear=Genmei Earring, left_ring=Defending Ring, legs=Carmine Cuisses +1, neck=Loricate Torque +1, right_ear=Ethereal Earring, right_ring=Dark Ring, waist=Flume Belt +1
+sets.idle.Reraise: ammo=Coiste Bodhar, back=Moonbeam Cape, body=Twilight Mail, feet=Flam. Gambieras +2, hands=Sakpata's Gauntlets, head=Twilight Helm, left_ear=Schere Earring, left_ring=Chirich Ring +1, legs=Sulev. Cuisses +2, neck=Rep. Plat. Medal, right_ear=Brutal Earring, right_ring=Niqmaddu Ring, waist=Ioskeha Belt +1
+sets.idle.Weak: ammo=Coiste Bodhar, back=Moonbeam Cape, body=Twilight Mail, feet=Flam. Gambieras +2, hands=Sakpata's Gauntlets, head=Twilight Helm, left_ear=Schere Earring, left_ring=Chirich Ring +1, legs=Sulev. Cuisses +2, neck=Rep. Plat. Medal, right_ear=Brutal Earring, right_ring=Niqmaddu Ring, waist=Ioskeha Belt +1
+sets.midcast.Absorb: ammo=Pemphredo Tathlum, back=Ankou's Mantle, body=Flamma Korazin +2, feet=Flam. Gambieras +2, hands=Flam. Manopolas +2, head=Carmine Mask +1, left_ear=Digni. Earring, left_ring=Stikini Ring +1, legs=Eschite Cuisses, neck=Erra Pendant, right_ear=Malignance Earring, right_ring=Stikini Ring +1, waist=Eschan Stone
+sets.midcast.Aspir: ammo=Pemphredo Tathlum, back=Niht Mantle, body=Flamma Korazin +2, feet=Flam. Gambieras +2, hands=Flam. Manopolas +2, head=Carmine Mask +1, left_ear=Digni. Earring, left_ring=Evanescence Ring, legs=Eschite Cuisses, neck=Erra Pendant, right_ear=Malignance Earring, right_ring=Archon Ring, waist=Eschan Stone
+sets.midcast.Drain: ammo=Pemphredo Tathlum, back=Niht Mantle, body=Flamma Korazin +2, feet=Flam. Gambieras +2, hands=Flam. Manopolas +2, head=Carmine Mask +1, left_ear=Digni. Earring, left_ring=Evanescence Ring, legs=Eschite Cuisses, neck=Erra Pendant, right_ear=Malignance Earring, right_ring=Archon Ring, waist=Eschan Stone
+sets.midcast.FastRecast: ammo=Staunch Tathlum +1, back=Moonlight Cape, body=Odyss. Chestplate, feet=Odyssean Greaves, hands=Leyline Gloves, head=Carmine Mask +1, left_ear=Enchntr. Earring +1, left_ring=Lebeche Ring, legs=Odyssean Cuisses, neck=Voltsurge Torque, right_ear=Malignance Earring, right_ring=Kishar Ring, waist=Tempus Fugit
+sets.midcast.Impact: ammo=Pemphredo Tathlum, back=Toro Cape, body=Twilight Cloak, feet=Flam. Gambieras +2, hands=Flam. Manopolas +2, head=Carmine Mask +1, left_ear=Digni. Earring, left_ring=Stikini Ring +1, legs=Eschite Cuisses, neck=Erra Pendant, right_ear=Malignance Earring, right_ring=Stikini Ring +1, waist=Eschan Stone
+sets.midcast.Stun: ammo=Pemphredo Tathlum, back=Toro Cape, body=Flamma Korazin +2, feet=Flam. Gambieras +2, hands=Flam. Manopolas +2, head=Carmine Mask +1, left_ear=Digni. Earring, left_ring=Stikini Ring +1, legs=Eschite Cuisses, neck=Erra Pendant, right_ear=Malignance Earring, right_ring=Stikini Ring +1, waist=Eschan Stone
+sets.midcast["Dark Magic"]: ammo=Pemphredo Tathlum, back=Toro Cape, body=Flamma Korazin +2, feet=Flam. Gambieras +2, hands=Flam. Manopolas +2, head=Carmine Mask +1, left_ear=Digni. Earring, left_ring=Stikini Ring +1, legs=Eschite Cuisses, neck=Erra Pendant, right_ear=Malignance Earring, right_ring=Stikini Ring +1, waist=Eschan Stone
+sets.midcast["Dread Spikes"]: ammo=Pemphredo Tathlum, back=Toro Cape, body=Flamma Korazin +2, feet=Flam. Gambieras +2, hands=Flam. Manopolas +2, head=Carmine Mask +1, left_ear=Digni. Earring, left_ring=Stikini Ring +1, legs=Eschite Cuisses, neck=Erra Pendant, right_ear=Malignance Earring, right_ring=Stikini Ring +1, waist=Eschan Stone
+sets.midcast["Enfeebling Magic"]: ammo=Pemphredo Tathlum, back=Toro Cape, body=Flamma Korazin +2, feet=Flam. Gambieras +2, hands=Flam. Manopolas +2, head=Carmine Mask +1, left_ear=Digni. Earring, left_ring=Stikini Ring +1, legs=Flamma Dirs +2, neck=Erra Pendant, right_ear=Malignance Earring, right_ring=Stikini Ring +1, waist=Eschan Stone
+sets.passive.Reraise: body=Twilight Mail, head=Twilight Helm
+sets.precast.FC: ammo=Impatiens, back=Moonlight Cape, body=Odyss. Chestplate, feet=Odyssean Greaves, hands=Leyline Gloves, head=Carmine Mask +1, left_ear=Enchntr. Earring +1, left_ring=Lebeche Ring, legs=Odyssean Cuisses, neck=Voltsurge Torque, right_ear=Malignance Earring, right_ring=Kishar Ring, waist=Flume Belt +1
+sets.precast.FC.Impact: ammo=Impatiens, back=Moonlight Cape, body=Twilight Cloak, feet=Odyssean Greaves, hands=Leyline Gloves, head=Carmine Mask +1, left_ear=Enchntr. Earring +1, left_ring=Lebeche Ring, legs=Odyssean Cuisses, neck=Voltsurge Torque, right_ear=Malignance Earring, right_ring=Kishar Ring, waist=Flume Belt +1
+sets.precast.JA["Last Resort"]: back=Ankou's Mantle
+sets.precast.WS: ammo=Knobkierrie, back=Ankou's Mantle, body=Valorous Mail, feet=Flam. Gambieras +2, hands=Sulev. Gauntlets +2, head=Flam. Zucchetto +2, left_ear=Lugra Earring +1, left_ring=Regal Ring, legs=Sulev. Cuisses +2, neck=Fotia Gorget, right_ear=Moonshade Earring, right_ring=Niqmaddu Ring, waist=Fotia Belt
+sets.precast.WS.Acc: ammo=Knobkierrie, back=Ankou's Mantle, body=Valorous Mail, feet=Flam. Gambieras +2, hands=Sulev. Gauntlets +2, head=Flam. Zucchetto +2, left_ear=Lugra Earring +1, left_ring=Regal Ring, legs=Sulev. Cuisses +2, neck=Fotia Gorget, right_ear=Moonshade Earring, right_ring=Niqmaddu Ring, waist=Fotia Belt
+sets.precast.WS.Catastrophe: ammo=Knobkierrie, back=Ankou's Mantle, body=Valorous Mail, feet=Flam. Gambieras +2, hands=Sulev. Gauntlets +2, head=Flam. Zucchetto +2, left_ear=Lugra Earring +1, left_ring=Regal Ring, legs=Sulev. Cuisses +2, neck=Fotia Gorget, right_ear=Moonshade Earring, right_ring=Niqmaddu Ring, waist=Fotia Belt
+sets.precast.WS.Catastrophe.Acc: ammo=Knobkierrie, back=Ankou's Mantle, body=Valorous Mail, feet=Flam. Gambieras +2, hands=Sulev. Gauntlets +2, head=Flam. Zucchetto +2, left_ear=Lugra Earring +1, left_ring=Regal Ring, legs=Sulev. Cuisses +2, neck=Fotia Gorget, right_ear=Moonshade Earring, right_ring=Niqmaddu Ring, waist=Fotia Belt
+sets.precast.WS.Entropy: ammo=Knobkierrie, back=Ankou's Mantle, body=Valorous Mail, feet=Flam. Gambieras +2, hands=Sulev. Gauntlets +2, head=Flam. Zucchetto +2, left_ear=Lugra Earring +1, left_ring=Regal Ring, legs=Sulev. Cuisses +2, neck=Fotia Gorget, right_ear=Moonshade Earring, right_ring=Niqmaddu Ring, waist=Fotia Belt
+sets.precast.WS.Entropy.Acc: ammo=Knobkierrie, back=Ankou's Mantle, body=Valorous Mail, feet=Flam. Gambieras +2, hands=Sulev. Gauntlets +2, head=Flam. Zucchetto +2, left_ear=Lugra Earring +1, left_ring=Regal Ring, legs=Sulev. Cuisses +2, neck=Fotia Gorget, right_ear=Moonshade Earring, right_ring=Niqmaddu Ring, waist=Fotia Belt
+sets.precast.WS.Resolution: ammo=Knobkierrie, back=Ankou's Mantle, body=Valorous Mail, feet=Flam. Gambieras +2, hands=Sulev. Gauntlets +2, head=Flam. Zucchetto +2, left_ear=Lugra Earring +1, left_ring=Regal Ring, legs=Sulev. Cuisses +2, neck=Fotia Gorget, right_ear=Moonshade Earring, right_ring=Niqmaddu Ring, waist=Fotia Belt
+sets.precast.WS.Resolution.Acc: ammo=Knobkierrie, back=Ankou's Mantle, body=Valorous Mail, feet=Flam. Gambieras +2, hands=Sulev. Gauntlets +2, head=Flam. Zucchetto +2, left_ear=Lugra Earring +1, left_ring=Regal Ring, legs=Sulev. Cuisses +2, neck=Fotia Gorget, right_ear=Moonshade Earring, right_ring=Niqmaddu Ring, waist=Fotia Belt
+sets.precast.WS.Torcleaver: ammo=Knobkierrie, back=Ankou's Mantle, body=Valorous Mail, feet=Flam. Gambieras +2, hands=Sulev. Gauntlets +2, head=Flam. Zucchetto +2, left_ear=Lugra Earring +1, left_ring=Regal Ring, legs=Sulev. Cuisses +2, neck=Fotia Gorget, right_ear=Moonshade Earring, right_ring=Niqmaddu Ring, waist=Fotia Belt
+sets.precast.WS.Torcleaver.Acc: ammo=Knobkierrie, back=Ankou's Mantle, body=Valorous Mail, feet=Flam. Gambieras +2, hands=Sulev. Gauntlets +2, head=Flam. Zucchetto +2, left_ear=Lugra Earring +1, left_ring=Regal Ring, legs=Sulev. Cuisses +2, neck=Fotia Gorget, right_ear=Moonshade Earring, right_ring=Niqmaddu Ring, waist=Fotia Belt
+sets.weapons.Anguta: main=Anguta, sub=Utu Grip
+sets.weapons.Montante: main=Montante +1, sub=Utu Grip

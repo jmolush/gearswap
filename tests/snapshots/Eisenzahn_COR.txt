@@ -1,0 +1,267 @@
+# Eisenzahn COR
+
+[binds]  (in order: the last bind of a key wins)
+bind !@^f7 gs c toggle AutoWSMode
+bind !^f7 gs c toggle AutoFoodMode
+bind f7 gs c cycle Weapons
+bind ~f7 gs c cycleback Weapons
+bind @f8 gs c toggle AutoNukeMode
+bind ^f8 gs c toggle AutoStunMode
+bind !f8 gs c toggle AutoDefenseMode
+bind ^@!f8 gs c toggle AutoTrustMode
+bind @pause gs c cycle AutoBuffMode
+bind @scrolllock gs c cycle Passive
+bind f9 gs c cycle OffenseMode
+bind ^f9 gs c cycle HybridMode
+unbind @f9
+unbind @f9
+bind ~f9 gs c cycle RangedMode
+bind !f9 gs c cycle WeaponskillMode
+bind f10 gs c set DefenseMode Physical
+bind ^f10 gs c cycle PhysicalDefenseMode
+bind !f10 gs c toggle Kiting
+bind f11 gs c set DefenseMode Magical
+bind ^f11 gs c cycle MagicalDefenseMode
+bind @f11 gs c cycle CastingMode
+bind !f11 gs c cycle ExtraMeleeMode
+bind ^f12 gs c cycle ResistDefenseMode
+bind f12 gs c set DefenseMode Resist
+bind @f12 gs c cycle IdleMode
+bind !f12 gs c reset DefenseMode
+bind ^@!f12 gs reload
+bind pause gs c update user
+bind ^@!pause gs org
+bind ^@!backspace gs c buffup
+bind ^z gs c toggle Capacity
+bind ^y gs c toggle AutoCleanupMode
+bind ^t gs c cycle treasuremode
+bind !t input /target <bt>
+bind ^o fillmode
+bind @m gs c mount Ixion
+bind !@^f7 gs c toggle AutoWSMode
+bind !^f7 gs c toggle AutoFoodMode
+bind f7 gs c cycle Weapons
+bind ~f7 gs c cycleback Weapons
+bind @f8 gs c toggle AutoNukeMode
+bind ^f8 gs c toggle AutoStunMode
+bind !f8 gs c toggle AutoDefenseMode
+bind ^@!f8 gs c toggle AutoTrustMode
+bind @pause gs c cycle AutoBuffMode
+bind @scrolllock gs c cycle Passive
+bind f9 gs c cycle OffenseMode
+bind ^f9 gs c cycle HybridMode
+unbind @f9
+bind ~f9 gs c cycle RangedMode
+bind !f9 gs c cycle WeaponskillMode
+bind f10 gs c set DefenseMode Physical
+bind ^f10 gs c cycle PhysicalDefenseMode
+bind !f10 gs c toggle Kiting
+bind f11 gs c set DefenseMode Magical
+bind ^f11 gs c cycle MagicalDefenseMode
+bind @f11 gs c cycle CastingMode
+bind !f11 gs c cycle ExtraMeleeMode
+bind ^f12 gs c cycle ResistDefenseMode
+bind f12 gs c set DefenseMode Resist
+bind @f12 gs c cycle IdleMode
+bind !f12 gs c reset DefenseMode
+bind ^@!f12 gs reload
+bind pause gs c update user
+bind ^@!pause gs org
+bind ^@!backspace gs c buffup
+bind ^r gs c weapons Default
+bind ^z gs c toggle Capacity
+bind ^y gs c toggle AutoCleanupMode
+bind ^t gs c cycle treasuremode
+bind !t input /target <bt>
+bind ^o fillmode
+bind @m gs c mount Omega
+bind ^f7 gs c cycle AmmoMode
+bind ^` gs c cycle ElementalMode
+bind @` gs c cycle QuickDrawMode
+bind ^@!\\ gs c toggle LuzafRing
+bind @f7 gs c toggle RngHelper
+@input /macro book 2;wait 2;input /macro set 4
+bind f9 gs c cycle PrimaryMode
+bind ^!f9 gs c cycle PDLMode
+
+[modes]
+AdjustTargets = true
+AmmoMode = Auto   [Auto, Chrono, Living, Both, Off]
+AspisMode = 250   [250, 500, 1000, Always, Never]
+AutoAcceptRaiseMode = false
+AutoAmmoMode = true
+AutoArts = true
+AutoBuffMode = Off   [Off, Auto]
+AutoCleanupMode = false
+AutoContradanceMode = true
+AutoDefenseMode = false
+AutoEngageMode = false
+AutoFoodMode = false
+AutoHolyWaterMode = true
+AutoJumpMode = false
+AutoLockstyle = true
+AutoNukeMode = false
+AutoRemoveDoomMode = true
+AutoRuneMode = Off   [Off, Runes, Full]
+AutoSambaMode = Off   [Off, Haste Samba, Aspir Samba, Drain Samba II]
+AutoShadowMode = false
+AutoStunMode = false
+AutoSubMode = false
+AutoSuperJumpMode = false
+AutoTankMode = false
+AutoTrustMode = false
+AutoWSMode = false
+AutoWSRestore = true
+BlockWarp = false
+CancelStoneskin = true
+Capacity = false
+CastingMode = Normal   [Normal, Resistant]
+CombatForm = 
+CombatWeapon = 
+CompensatorMode = Always   [Always, 300, 1000, Never]
+CraftQuality = Normal   [Normal, HQ, NQ]
+CraftingMode = None   [None, Alchemy, Bonecraft, Clothcraft, Cooking, Fishing, Gathering, Goldsmithing, Leathercraft, Smithing, Synergy, Woodworking]
+DefenseMode = None   [None, Physical, Magical, Resist]
+DisplayMode = true
+ElementalMode = Fire   [Fire, Ice, Wind, Earth, Lightning, Water, Light, Dark]
+ElementalWheel = false
+EquipStop = off   [off, precast, midcast, pet_midcast]
+ExtraDefenseMode = None   [None]
+ExtraMeleeMode = None   [None]
+HoverShot = true
+HybridMode = Normal   [Normal, DT]
+IdleMode = Normal   [Normal, PDT, Refresh]
+IdleStep = true
+Kiting = false
+LuzafRing = true
+MagicBurstMode = Off   [Off, Single, Lock]
+MagicalDefenseMode = MDT   [MDT]
+MaintainAftermath = true
+MiniQueue = true
+NotifyBuffs = false
+OffenseMode = Normal   [Normal, DT, Acc]
+PCTargetMode = default   [default, stpt, stal, stpc]
+PDLMode = Off   [Off, On, Auto]
+Passive = None   [None]
+PhysicalDefenseMode = PDT   [PDT]
+PrimaryMode = Normal   [Normal, DT, Acc]
+QuickDrawMode = Normal   [Normal, Damage, Proc]
+RangedMode = Normal   [Normal, Acc]
+ReEquip = true
+RecoverMode = 35%   [35%, 60%, Always, Never]
+RefineWaltz = true
+RegenMode = None   [None, Duration, Potency]
+ResistDefenseMode = MEVA   [MEVA]
+RestingMode = Normal   [Normal]
+RngHelper = false
+RngHelperQuickDraw = false
+RollMode = None   [None, Recast, Weak, RecastLock, WeakLock]
+RuneElement = Ignis   [Ignis, Gelus, Flabra, Tellus, Sulpor, Unda, Lux, Tenebrae]
+SelectNPCTargets = false
+SelfWarp2Block = true
+SkillchainMode = Off   [Off, Single, Lock]
+SkipProcWeapons = true
+SubCraft = None   [None, Alchemy, Bonecraft, Clothcraft, Cooking, Goldsmithing, Leathercraft, Smithing, Woodworking]
+TankAutoDefense = false
+TreasureMode = None   [None, Tag]
+TrueShotMode = true
+Uninterruptible = Delay   [Delay, Off, Full]
+UnlockWeapons = false
+UseCustomTimers = true
+UseDefaultAmmo = true
+WakeUpWeapons = false
+WeaponSets = None   [None]
+Weapons = Default   [Default, SavageBlade, Earp, EarpAcc, DeathPenalty, DeathPenalty2, ArmageddonSortie, ArmageddonOngo, ArmageddonOngoTP, Aeolian, Fomalhaut]
+WeaponskillMode = Match   [Match, Normal, Acc, Proc]
+
+[sets]
+sets.BehemothSuit: body=Behemoth Suit +1
+sets.Capacity: back=Mecisto. Mantle
+sets.Cure_Received: hands=Buremte Gloves, neck=Phalaina Locket, right_ring=Kunaji Ring, waist=Gishdubar Sash
+sets.DWMax: body=Adhemar Jacket +1, hands=Floral Gauntlets, left_ear=Dudgeon Earring, right_ear=Heartseeker Earring, waist=Reiki Yotai
+sets.Kiting: legs=Carmine Cuisses +1
+sets.Self_Healing: hands=Buremte Gloves, neck=Phalaina Locket, right_ring=Kunaji Ring, waist=Gishdubar Sash
+sets.Self_Refresh: waist=Gishdubar Sash
+sets.Sheltered: right_ring=Sheltered Ring
+sets.TreasureHunter: head=Wh. Rarab Cap +1, waist=Chaac Belt
+sets.buff.Doom: back=Camulus's Mantle, body=Malignance Tabard, feet=Malignance Boots, hands=Malignance Gloves, head=Malignance Chapeau, left_ear=Cessance Earring, left_ring=Eshmun's Ring, legs=Malignance Tights, neck=Nicander's Necklace, right_ear=Brutal Earring, right_ring=Eshmun's Ring, waist=Gishdubar Sash
+sets.buff["Triple Shot"]: body=Chasseur's Frac +3, feet=Osh. Leggings +1, hands=Lanun Gants +4, head=Oshosi Mask +1
+sets.defense.MDT: ammo=Chrono Bullet, back=Camulus's Mantle, body=Malignance Tabard, feet=Malignance Boots, hands=Malignance Gloves, head=Malignance Chapeau, left_ear=Sanare Earring, left_ring=Vocane Ring, legs=Malignance Tights, neck=Bathy Choker +1, right_ear=Infused Earring, right_ring=Murky ring, waist=Reiki Yotai
+sets.defense.MEVA: ammo=Chrono Bullet, back=Camulus's Mantle, body=Malignance Tabard, feet=Malignance Boots, hands=Malignance Gloves, head=Malignance Chapeau, left_ear=Sanare Earring, left_ring=Vocane Ring, legs=Malignance Tights, neck=Bathy Choker +1, right_ear=Infused Earring, right_ring=Murky ring, waist=Reiki Yotai
+sets.defense.PDT: ammo=Chrono Bullet, back=Camulus's Mantle, body=Malignance Tabard, feet=Malignance Boots, hands=Malignance Gloves, head=Malignance Chapeau, left_ear=Sanare Earring, left_ring=Vocane Ring, legs=Malignance Tights, neck=Loricate Torque +1, right_ear=Infused Earring, right_ring=Murky ring, waist=Reiki Yotai
+sets.engaged: back=Camulus's Mantle, body=Adhemar Jacket +1, feet=Malignance Boots, hands=Adhemar Wrist. +1, head=Chass. Tricorne +3, left_ear=Telos Earring, left_ring=Epona's Ring, legs=Samnuha Tights, neck=Iskur Gorget, right_ear=Crepuscular earring, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.engaged.Acc: back=Camulus's Mantle, body=Adhemar Jacket +1, feet=Malignance Boots, hands=Adhemar Wrist. +1, head=Chass. Tricorne +3, left_ear=Telos Earring, left_ring=Epona's Ring, legs=Samnuha Tights, neck=Iskur Gorget, right_ear=Crepuscular earring, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.engaged.DT: back=Camulus's Mantle, body=Malignance Tabard, feet=Malignance Boots, hands=Nyame Gauntlets, head=Malignance chapeau, left_ear=Telos Earring, left_ring=Murky ring, legs=Chas. Culottes +3, neck=Iskur Gorget, right_ear=Brutal earring, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.idle: ammo=Chrono Bullet, back=Camulus's Mantle, body=Malignance Tabard, feet=Malignance Boots, hands=Chasseur's Gants +3, head=Chass. Tricorne +3, left_ear=Sanare Earring, left_ring=Murky ring, legs=Chas. Culottes +3, neck=Loricate torque +1, right_ear=Chas. Earring +2, right_ring=Chirich Ring +1, waist=Null belt
+sets.idle.PDT: ammo=Chrono Bullet, back=Camulus's Mantle, body=Malignance Tabard, feet=Malignance Boots, hands=Malignance Gloves, head=Malignance Chapeau, left_ear=Sanare Earring, left_ring=Vocane Ring, legs=Malignance Tights, neck=Loricate Torque +1, right_ear=Infused Earring, right_ring=Murky ring, waist=Reiki Yotai
+sets.idle.Refresh: ammo=Chrono Bullet, back=Camulus's Mantle, body=Malignance Tabard, feet=Malignance Boots, hands=Malignance Gloves, head=Rawhide Mask, left_ear=Sanare Earring, left_ring=Stikini Ring +1, legs=Malignance Tights, neck=Loricate Torque +1, right_ear=Infused Earring, right_ring=Stikini Ring +1, waist=Reiki Yotai
+sets.midcast.Absorb: back=Null Shawl, body=Chasseur's Frac +3, feet=Chass. Bottes +3, hands=Chasseur's Gants +3, head=Chass. Tricorne +3, left_ear=Crep. Earring, left_ring=Metamor. Ring +1, legs=Chas. Culottes +3, neck=Comm. Charm +2, right_ear=Chas. Earring +2, right_ring=Stikini Ring +1, waist=Null belt
+sets.midcast.Cure: back=Solemnity Cape, body=Dread Jupon, feet=Carmine Greaves +1, hands=Leyline Gloves, head=Carmine Mask +1, left_ear=Enchntr. Earring +1, left_ring=Janniston Ring, legs=Carmine Cuisses +1, neck=Phalaina Locket, right_ear=Mendi. Earring, right_ring=Lebeche Ring, waist=Flume Belt +1
+sets.midcast.FastRecast: back=Camulus's Mantle, body=Herculean Vest, feet=Herculean Boots, hands=Leyline Gloves, head=Herculean Helm, left_ear=Loquac. Earring, left_ring=Prolix Ring, legs=Herculean Trousers, neck=Baetyl Pendant, right_ear=Etiolation Earring, right_ring=Lebeche Ring, waist=Fotia Belt
+sets.midcast.RA: back=Camulus's Mantle, body=Malignance Tabard, feet=Ikenga's Clogs, hands=Ikenga's Gloves, head=Malignance Chapeau, left_ear=Telos Earring, left_ring=Dingir Ring, legs=Chas. Culottes +3, neck=Comm. Charm +2, right_ear=Crep. Earring, right_ring=Cacoethic Ring +1, waist=Tellen Belt
+sets.midcast.RA.Acc: back=Camulus's Mantle, body=Chasseur's Frac +3, feet=Chass. Bottes +3, hands=Chasseur's Gants +3, head=Chass. Tricorne +3, left_ear=Telos Earring, left_ring=Hajduk Ring +1, legs=Chas. Culottes +3, neck=Iskur Gorget, right_ear=Beyla Earring, right_ring=Cacoethic Ring +1, waist=Tellen Belt
+sets.midcast.RA.Aftermath["Death Penalty"].Lv3: back=Camulus's Mantle, body=Meg. Cuirie +2, feet=Osh. Leggings +1, hands=Chasseur's Gants +3, head=Meghanada Visor +2, left_ear=Telos Earring, left_ring=Dingir ring, legs=Darraigner's Brais, neck=Comm. Charm +2, right_ear=Chas. Earring +2, right_ring=Begrudging ring, waist=Kwahu Kachina Belt +1
+sets.midcast.Utsusemi: back=Camulus's Mantle, body=Herculean Vest, feet=Herculean Boots, hands=Leyline Gloves, head=Herculean Helm, left_ear=Loquac. Earring, left_ring=Prolix Ring, legs=Herculean Trousers, neck=Baetyl Pendant, right_ear=Etiolation Earring, right_ring=Lebeche Ring, waist=Fotia Belt
+sets.precast.CorsairRoll: body=Chasseur's Frac +3, feet=Lanun Bottes +4, hands=Chasseur's Gants +3, head=Lanun Tricorne +2, legs=Lanun Trews +3, neck=Regal Necklace
+sets.precast.CorsairRoll["Allies' Roll"]: body=Chasseur's Frac +3, feet=Lanun Bottes +4, hands=Chasseur's Gants +3, head=Lanun Tricorne +2, legs=Lanun Trews +3, neck=Regal Necklace
+sets.precast.CorsairRoll["Blitzer's Roll"]: body=Chasseur's Frac +3, feet=Lanun Bottes +4, hands=Chasseur's Gants +3, head=Chass. Tricorne +3, legs=Lanun Trews +3, neck=Regal Necklace
+sets.precast.CorsairRoll["Caster's Roll"]: body=Chasseur's Frac +3, feet=Lanun Bottes +4, hands=Chasseur's Gants +3, head=Lanun Tricorne +2, legs=Chas. Culottes +3, neck=Regal Necklace
+sets.precast.CorsairRoll["Courser's Roll"]: body=Chasseur's Frac +3, feet=Chass. Bottes +3, hands=Chasseur's Gants +3, head=Lanun Tricorne +2, legs=Lanun Trews +3, neck=Regal Necklace
+sets.precast.CorsairRoll["Tactician's Roll"]: body=Chasseur's Frac +3, feet=Lanun Bottes +4, hands=Chasseur's Gants +3, head=Lanun Tricorne +2, legs=Lanun Trews +3, neck=Regal Necklace
+sets.precast.CorsairShot: ammo=Hauksbok Bullet, back=Camulus's Mantle, body=Lanun Frac +4, feet=Chass. Bottes +3, hands=Carmine Fin. Ga. +1, head=Ikenga's hat, left_ear=Friomisi Earring, left_ring=Acumen Ring, legs=Nyame Flanchard, neck=Comm. Charm +2, right_ear=Crematio earring, right_ring=Dingir Ring, waist=Orpheus's Sash
+sets.precast.CorsairShot.Damage: ammo=Hauksbok Bullet, back=Camulus's Mantle, body=Lanun Frac +4, feet=Chass. Bottes +3, hands=Carmine Fin. Ga. +1, head=Nyame Helm, left_ear=Friomisi Earring, left_ring=Acumen Ring, legs=Nyame Flanchard, neck=Comm. Charm +2, right_ear=Crematio earring, right_ring=Dingir Ring, waist=Orpheus's Sash
+sets.precast.CorsairShot.Proc: ammo=Hauksbok Bullet, body=Lanun Frac +4, feet=Lanun Bottes +4, hands=Carmine Fin. Ga. +1, head=Nyame Helm, left_ear=Friomisi Earring, left_ring=Acumen Ring, legs=Nyame Flanchard, neck=Comm. Charm +2, right_ear=Crematio earring, right_ring=Dingir Ring, waist=Eschan Stone
+sets.precast.CorsairShot["Dark Shot"]: ammo=Hauksbok Bullet, body=Lanun Frac +4, feet=Chass. Bottes +3, hands=Carmine Fin. Ga. +1, head=Nyame Helm, left_ear=Friomisi Earring, left_ring=Weatherspoon Ring, legs=Nyame Flanchard, neck=Comm. Charm +2, right_ear=Crematio earring, right_ring=Dingir Ring, waist=Orpheus's Sash
+sets.precast.CorsairShot["Light Shot"]: ammo=Hauksbok Bullet, body=Lanun Frac +4, feet=Lanun Bottes +4, hands=Carmine Fin. Ga. +1, head=Nyame Helm, left_ear=Friomisi Earring, left_ring=Weatherspoon Ring, legs=Nyame Flanchard, neck=Comm. Charm +2, right_ear=Crematio earring, right_ring=Dingir Ring, waist=Orpheus's Sash
+sets.precast.FC: back=Camulus's Mantle, body=Herculean Vest, feet=Herculean Boots, hands=Leyline Gloves, head=Herculean Helm, left_ear=Loquac. Earring, left_ring=Prolix Ring, legs=Herculean Trousers, neck=Baetyl Pendant, right_ear=Etiolation Earring, right_ring=Lebeche Ring, waist=Fotia Belt
+sets.precast.FC.Cure: back=Camulus's Mantle, body=Herculean Vest, feet=Herculean Boots, hands=Leyline Gloves, head=Herculean Helm, left_ear=Loquac. Earring, left_ring=Prolix Ring, legs=Herculean Trousers, neck=Baetyl Pendant, right_ear=Mendi. Earring, right_ring=Lebeche Ring, waist=Fotia Belt
+sets.precast.FC.Utsusemi: back=Camulus's Mantle, body=Passion Jacket, feet=Herculean Boots, hands=Leyline Gloves, head=Herculean Helm, left_ear=Loquac. Earring, left_ring=Prolix Ring, legs=Herculean Trousers, neck=Magoraga Beads, right_ear=Etiolation Earring, right_ring=Lebeche Ring, waist=Fotia Belt
+sets.precast.FoldDoubleBust: hands=Lanun Gants +4
+sets.precast.JA["Random Deal"]: body=Lanun Frac +4
+sets.precast.JA["Snake Eye"]: legs=Lanun Trews +3
+sets.precast.JA["Triple Shot"]: body=Chasseur's Frac +3
+sets.precast.JA["Wild Card"]: feet=Lanun Bottes +4
+sets.precast.LuzafRing: left_ring=Luzaf's Ring
+sets.precast.RA: ammo=Chrono Bullet, back=Camulus's Mantle, body=Laksa. Frac +3, feet=Meg. Jam. +2, hands=Carmine Fin. Ga. +1, head=Chass. Tricorne +3, legs=Adhemar Kecks +1, neck=Comm. Charm +2, right_ear=Chas. Earring +2, right_ring=Crepuscular Ring, waist=Impulse belt
+sets.precast.RA.Acc: ammo=Chrono Bullet, back=Camulus's Mantle, body=Laksa. Frac +3, feet=Meg. Jam. +2, hands=Carmine Fin. Ga. +1, head=Chass. Tricorne +3, legs=Adhemar Kecks +1, neck=Comm. Charm +2, right_ear=Chas. Earring +2, right_ring=Crepuscular Ring, waist=Impulse belt
+sets.precast.RA.Flurry: ammo=Chrono Bullet, back=Camulus's Mantle, body=Laksa. Frac +3, feet=Meg. Jam. +2, hands=Carmine Fin. Ga. +1, head=Chass. Tricorne +3, legs=Adhemar Kecks +1, neck=Comm. Charm +2, right_ear=Chas. Earring +2, right_ring=Crepuscular Ring, waist=Impulse belt
+sets.precast.RA.Flurry2: ammo=Chrono Bullet, back=Camulus's Mantle, body=Laksa. Frac +3, feet=Pursuer's Gaiters, hands=Carmine Fin. Ga. +1, head=Chass. Tricorne +3, legs=Pursuer's Pants, neck=Comm. Charm +2, right_ear=Chas. Earring +2, right_ring=Crepuscular Ring, waist=Impulse belt
+sets.precast.WS: ammo=Chrono Bullet, back=Camulus's Mantle, body=Nyame Mail, feet=Lanun Bottes +4, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Telos Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Comm. Charm +2, right_ear=Digni. Earring, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.precast.WS.Acc: back=Camulus's Mantle, body=Nyame Mail, feet=Lanun Bottes +4, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Telos Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Comm. Charm +2, right_ear=Digni. Earring, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.precast.WS.Detonator: ammo=Chrono Bullet, back=Camulus's Mantle, body=Ikenga's Vest, feet=Nyame Sollerets, hands=Chasseur's Gants +3, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Dingir ring, legs=Nyame Flanchard, neck=Fotia Gorget, right_ear=Ishvara earring, right_ring=Cornelia's Ring, waist=Yemaya belt
+sets.precast.WS.Detonator.Acc: ammo=Bayeux bullet, back=Null Shawl, body=Chasseur's Frac +3, feet=Chass. Bottes +3, hands=Chasseur's Gants +3, head=Chass. Tricorne +3, left_ear=Moonshade Earring, left_ring=Cacoethic Ring +1, legs=Chas. Culottes +3, neck=Null loop, right_ear=Telos Earring, waist=Null belt
+sets.precast.WS.Exenterator: ammo=Bayeux bullet, back=Camulus's Mantle, body=Nyame Mail, feet=Lanun Bottes +4, hands=Chasseur's Gants +3, head=Nyame Helm, left_ear=Telos Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Rep. Plat. Medal, right_ear=Moonshade Earring, right_ring=Chirich Ring +1, waist=Sailfi Belt +1
+sets.precast.WS.Exenterator.Acc: ammo=Bayeux bullet, back=Null Shawl, body=Chasseur's Frac +3, feet=Chass. Bottes +3, hands=Gazu Bracelets +1, head=Chass. Tricorne +3, left_ear=Telos Earring, left_ring=Cacoethic Ring +1, legs=Chas. Culottes +3, neck=Null loop, right_ear=Dignitary's earring, right_ring=Chirich Ring +1, waist=Null belt
+sets.precast.WS.Requiescat: ammo=Chrono Bullet, back=Camulus's Mantle, body=Nyame Mail, feet=Carmine Greaves +1, hands=Nyame Gauntlets, head=Carmine Mask +1, left_ear=Telos Earring, left_ring=Cornelia's Ring, legs=Carmine Cuisses +1, neck=Comm. Charm +2, right_ear=Digni. Earring, right_ring=Rufescent Ring, waist=Sailfi Belt +1
+sets.precast.WS.Terminus: ammo=Chrono Bullet, back=Camulus's Mantle, body=Ikenga's Vest, feet=Nyame Sollerets, hands=Chasseur's Gants +3, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Dingir ring, legs=Nyame Flanchard, neck=Fotia Gorget, right_ear=Ishvara earring, right_ring=Cornelia's Ring, waist=Yemaya belt
+sets.precast.WS.Terminus.Acc: ammo=Bayeux bullet, back=Null Shawl, body=Chasseur's Frac +3, feet=Chass. Bottes +3, hands=Chasseur's Gants +3, head=Chass. Tricorne +3, left_ear=Moonshade Earring, left_ring=Cacoethic Ring +1, legs=Chas. Culottes +3, neck=Null loop, right_ear=Telos Earring, waist=Null belt
+sets.precast.WS.Wildfire: ammo=Living Bullet, back=Camulus's Mantle, body=Lanun Frac +4, feet=Lanun Bottes +4, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Friomisi Earring, left_ring=Dingir Ring, legs=Nyame Flanchard, neck=Comm. Charm +2, right_ear=Crematio Earring, right_ring=Cornelia's Ring, waist=Orpheus's Sash
+sets.precast.WS.Wildfire.Acc: ammo=Living Bullet, back=Camulus's Mantle, body=Nyame Mail, feet=Lanun Bottes +4, hands=Carmine Fin. Ga. +1, head=Nyame Helm, left_ear=Friomisi Earring, left_ring=Dingir Ring, legs=Nyame Flanchard, neck=Comm. Charm +2, right_ear=Crematio Earring, right_ring=Cornelia's Ring, waist=Orpheus's Sash
+sets.precast.WS["Aeolian Edge"]: ammo=Living Bullet, back=Camulus's Mantle, body=Lanun Frac +4, feet=Lanun Bottes +4, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Friomisi Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Comm. Charm +2, right_ear=Moonshade Earring, right_ring=Dingir Ring, waist=Hachirin-no-Obi
+sets.precast.WS["Burning Blade"]: ammo=Chrono Bullet, back=Camulus's Mantle, body=Malignance Tabard, feet=Malignance Boots, hands=Malignance Gloves, head=Malignance Chapeau, left_ear=Moonshade Earring, left_ring=Vocane Ring, legs=Malignance Tights, neck=Fotia Gorget, right_ear=Telos Earring, right_ring=Murky ring, waist=Fotia Belt
+sets.precast.WS["Hot Shot"]: ammo=Chrono Bullet, back=Camulus's Mantle, body=Nyame Mail, feet=Lanun Bottes +4, hands=Chasseur's Gants +3, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Dingir Ring, legs=Nyame Flanchard, neck=Fotia Gorget, right_ear=Friomisi Earring, right_ring=Cornelia's Ring, waist=Orpheus's Sash
+sets.precast.WS["Last Stand"]: ammo=Chrono Bullet, back=Camulus's Mantle, body=Ikenga's Vest, feet=Nyame Sollerets, hands=Chasseur's Gants +3, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Dingir ring, legs=Nyame Flanchard, neck=Fotia Gorget, right_ear=Ishvara earring, right_ring=Cornelia's Ring, waist=Yemaya belt
+sets.precast.WS["Last Stand"].Acc: ammo=Bayeux bullet, back=Null Shawl, body=Chasseur's Frac +3, feet=Chass. Bottes +3, hands=Chasseur's Gants +3, head=Chass. Tricorne +3, left_ear=Moonshade Earring, left_ring=Cacoethic Ring +1, legs=Chas. Culottes +3, neck=Null loop, right_ear=Telos Earring, waist=Null belt
+sets.precast.WS["Leaden Salute"]: ammo=Living Bullet, back=Camulus's Mantle, body=Lanun Frac +4, feet=Lanun Bottes +4, hands=Nyame Gauntlets, head=Pixie Hairpin +1, left_ear=Friomisi Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Comm. Charm +2, right_ear=Moonshade Earring, right_ring=Dingir Ring, waist=Orpheus's Sash
+sets.precast.WS["Numbing Shot"]: ammo=Chrono Bullet, back=Camulus's Mantle, body=Ikenga's Vest, feet=Nyame Sollerets, hands=Chasseur's Gants +3, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Dingir ring, legs=Nyame Flanchard, neck=Fotia Gorget, right_ear=Ishvara earring, right_ring=Cornelia's Ring, waist=Yemaya belt
+sets.precast.WS["Numbing Shot"].Acc: ammo=Bayeux bullet, back=Null Shawl, body=Chasseur's Frac +3, feet=Chass. Bottes +3, hands=Chasseur's Gants +3, head=Chass. Tricorne +3, left_ear=Moonshade Earring, left_ring=Cacoethic Ring +1, legs=Chas. Culottes +3, neck=Null loop, right_ear=Telos Earring, waist=Null belt
+sets.precast.WS["Savage Blade"]: ammo=Bayeux bullet, back=Camulus's Mantle, body=Nyame Mail, feet=Lanun Bottes +4, hands=Chasseur's Gants +3, head=Nyame Helm, left_ear=Moonshade earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Rep. Plat. Medal, right_ear=Chas. Earring +2, right_ring=Regal Ring, waist=Sailfi Belt +1
+sets.precast.WS["Savage Blade"].Acc: ammo=Bayeux bullet, back=Camulus's Mantle, body=Nyame Mail, feet=Chass. Bottes +3, hands=Gazu Bracelets +1, head=Chass. Tricorne +3, left_ear=Telos Earring, left_ring=Cornelia's Ring, legs=Chas. Culottes +3, neck=Rep. Plat. Medal, right_ear=Moonshade Earring, right_ring=Chirich Ring +1, waist=Eschan Stone
+sets.precast.WS["Slug Shot"]: ammo=Chrono Bullet, back=Camulus's Mantle, body=Ikenga's Vest, feet=Nyame Sollerets, hands=Chasseur's Gants +3, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Dingir ring, legs=Nyame Flanchard, neck=Fotia Gorget, right_ear=Ishvara earring, right_ring=Cornelia's Ring, waist=Yemaya belt
+sets.precast.WS["Slug Shot"].Acc: ammo=Bayeux bullet, back=Null Shawl, body=Chasseur's Frac +3, feet=Chass. Bottes +3, hands=Chasseur's Gants +3, head=Chass. Tricorne +3, left_ear=Moonshade Earring, left_ring=Cacoethic Ring +1, legs=Chas. Culottes +3, neck=Null loop, right_ear=Telos Earring, waist=Null belt
+sets.precast.WS["Sniper Shot"]: ammo=Chrono Bullet, back=Camulus's Mantle, body=Ikenga's Vest, feet=Nyame Sollerets, hands=Chasseur's Gants +3, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Dingir ring, legs=Nyame Flanchard, neck=Fotia Gorget, right_ear=Ishvara earring, right_ring=Cornelia's Ring, waist=Yemaya belt
+sets.precast.WS["Sniper Shot"].Acc: ammo=Bayeux bullet, back=Null Shawl, body=Chasseur's Frac +3, feet=Chass. Bottes +3, hands=Chasseur's Gants +3, head=Chass. Tricorne +3, left_ear=Moonshade Earring, left_ring=Cacoethic Ring +1, legs=Chas. Culottes +3, neck=Null loop, right_ear=Telos Earring, waist=Null belt
+sets.precast.WS["Split Shot"]: ammo=Chrono Bullet, back=Camulus's Mantle, body=Ikenga's Vest, feet=Nyame Sollerets, hands=Chasseur's Gants +3, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Dingir ring, legs=Nyame Flanchard, neck=Fotia Gorget, right_ear=Ishvara earring, right_ring=Cornelia's Ring, waist=Yemaya belt
+sets.precast.WS["Split Shot"].Acc: ammo=Bayeux bullet, back=Null Shawl, body=Chasseur's Frac +3, feet=Chass. Bottes +3, hands=Chasseur's Gants +3, head=Chass. Tricorne +3, left_ear=Moonshade Earring, left_ring=Cacoethic Ring +1, legs=Chas. Culottes +3, neck=Null loop, right_ear=Telos Earring, waist=Null belt
+sets.weapons.Aeolian: main=Tauret, range=Anarchy +2, sub=Rostam
+sets.weapons.ArmageddonOngo: main=Rostam, range=Armageddon, sub=Tauret
+sets.weapons.ArmageddonOngoTP: main=Rostam, range=Armageddon, sub=Tauret
+sets.weapons.ArmageddonSortie: main=Rostam, range=Armageddon, sub=Kustawi +1
+sets.weapons.DeathPenalty: main=Naegling, range=Death Penalty, sub=Tauret
+sets.weapons.DeathPenalty2: main=Rostam, range=Death Penalty, sub=Naegling
+sets.weapons.Default: main=Rostam, range=Death Penalty, sub=Rostam
+sets.weapons.Earp: main=Rostam, range=Earp, sub=Crepuscular knife
+sets.weapons.EarpAcc: main=Rostam, range=Earp, sub=Kustawi +1
+sets.weapons.Fomalhaut: main=Blurred Knife +1, range=Fomalhaut, sub=Nusku shield
+sets.weapons.Fomalhaut2: main=Gleti's knife, range=Fomalhaut, sub=Kustawi +1
+sets.weapons.SavageBlade: main=Naegling, range=Anarchy +2, sub=Gleti's knife

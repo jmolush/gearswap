@@ -1,0 +1,264 @@
+# Eisenzahn SMN
+
+[binds]  (in order: the last bind of a key wins)
+bind !@^f7 gs c toggle AutoWSMode
+bind !^f7 gs c toggle AutoFoodMode
+bind f7 gs c cycle Weapons
+bind ~f7 gs c cycleback Weapons
+bind @f8 gs c toggle AutoNukeMode
+bind ^f8 gs c toggle AutoStunMode
+bind !f8 gs c toggle AutoDefenseMode
+bind ^@!f8 gs c toggle AutoTrustMode
+bind @pause gs c cycle AutoBuffMode
+bind @scrolllock gs c cycle Passive
+bind f9 gs c cycle OffenseMode
+bind ^f9 gs c cycle HybridMode
+unbind @f9
+unbind @f9
+bind ~f9 gs c cycle RangedMode
+bind !f9 gs c cycle WeaponskillMode
+bind f10 gs c set DefenseMode Physical
+bind ^f10 gs c cycle PhysicalDefenseMode
+bind !f10 gs c toggle Kiting
+bind f11 gs c set DefenseMode Magical
+bind ^f11 gs c cycle MagicalDefenseMode
+bind @f11 gs c cycle CastingMode
+bind !f11 gs c cycle ExtraMeleeMode
+bind ^f12 gs c cycle ResistDefenseMode
+bind f12 gs c set DefenseMode Resist
+bind @f12 gs c cycle IdleMode
+bind !f12 gs c reset DefenseMode
+bind ^@!f12 gs reload
+bind pause gs c update user
+bind ^@!pause gs org
+bind ^@!backspace gs c buffup
+bind ^z gs c toggle Capacity
+bind ^y gs c toggle AutoCleanupMode
+bind ^t gs c cycle treasuremode
+bind !t input /target <bt>
+bind ^o fillmode
+bind @m gs c mount Ixion
+bind !@^f7 gs c toggle AutoWSMode
+bind !^f7 gs c toggle AutoFoodMode
+bind f7 gs c cycle Weapons
+bind ~f7 gs c cycleback Weapons
+bind @f8 gs c toggle AutoNukeMode
+bind ^f8 gs c toggle AutoStunMode
+bind !f8 gs c toggle AutoDefenseMode
+bind ^@!f8 gs c toggle AutoTrustMode
+bind @pause gs c cycle AutoBuffMode
+bind @scrolllock gs c cycle Passive
+bind f9 gs c cycle OffenseMode
+bind ^f9 gs c cycle HybridMode
+unbind @f9
+bind ~f9 gs c cycle RangedMode
+bind !f9 gs c cycle WeaponskillMode
+bind f10 gs c set DefenseMode Physical
+bind ^f10 gs c cycle PhysicalDefenseMode
+bind !f10 gs c toggle Kiting
+bind f11 gs c set DefenseMode Magical
+bind ^f11 gs c cycle MagicalDefenseMode
+bind @f11 gs c cycle CastingMode
+bind !f11 gs c cycle ExtraMeleeMode
+bind ^f12 gs c cycle ResistDefenseMode
+bind f12 gs c set DefenseMode Resist
+bind @f12 gs c cycle IdleMode
+bind !f12 gs c reset DefenseMode
+bind ^@!f12 gs reload
+bind pause gs c update user
+bind ^@!pause gs org
+bind ^@!backspace gs c buffup
+bind ^r gs c weapons Default
+bind ^z gs c toggle Capacity
+bind ^y gs c toggle AutoCleanupMode
+bind ^t gs c cycle treasuremode
+bind !t input /target <bt>
+bind ^o fillmode
+bind @m gs c mount Omega
+bind !` input /ja "Release" <me>
+bind @` gs c cycle MagicBurstMode
+bind ^` gs c toggle PactSpamMode
+bind !pause gs c toggle AutoSubMode
+bind ^q gs c weapons Khatvanga;gs c set CastingMode OccultAcumen
+bind !q gs c weapons default;gs c reset CastingMode
+@input /macro book 17;wait 2;input /macro set 4
+bind f9 gs c cycle PrimaryMode
+bind ^!f9 gs c cycle PDLMode
+
+[modes]
+AdjustTargets = true
+AspisMode = 250   [250, 500, 1000, Always, Never]
+AutoAcceptRaiseMode = false
+AutoArts = true
+AutoBuffMode = Off   [Off, Auto]
+AutoCleanupMode = false
+AutoContradanceMode = true
+AutoConvert = true
+AutoDefenseMode = false
+AutoEngageMode = false
+AutoFavor = true
+AutoFoodMode = false
+AutoHolyWaterMode = true
+AutoJumpMode = false
+AutoLockstyle = true
+AutoNukeMode = false
+AutoRemoveDoomMode = true
+AutoRuneMode = Off   [Off, Runes, Full]
+AutoSambaMode = Off   [Off, Haste Samba, Aspir Samba, Drain Samba II]
+AutoShadowMode = false
+AutoStunMode = false
+AutoSubMode = false
+AutoSuperJumpMode = false
+AutoTankMode = false
+AutoTrustMode = false
+AutoWSMode = false
+AutoWSRestore = true
+BlockWarp = false
+CancelStoneskin = true
+Capacity = false
+CastingMode = Normal   [Normal, Resistant, OccultAcumen]
+CombatForm = 
+CombatWeapon = 
+CraftQuality = Normal   [Normal, HQ, NQ]
+CraftingMode = None   [None, Alchemy, Bonecraft, Clothcraft, Cooking, Fishing, Gathering, Goldsmithing, Leathercraft, Smithing, Synergy, Woodworking]
+DefenseMode = None   [None, Physical, Magical, Resist]
+DisplayMode = true
+ElementalMode = Fire   [Fire, Ice, Wind, Earth, Lightning, Water, Light, Dark]
+ElementalWheel = false
+EquipStop = off   [off, precast, midcast, pet_midcast]
+ExtraDefenseMode = None   [None]
+HoverShot = true
+HybridMode = Normal   [Normal]
+IdleMode = Normal   [Normal, PDT]
+IdleStep = true
+Kiting = false
+MagicBurstMode = Off   [Off, Single, Lock]
+MagicalDefenseMode = MDT   [MDT]
+MaintainAftermath = true
+MiniQueue = true
+NotifyBuffs = false
+OffenseMode = Normal   [Normal, Acc]
+PCTargetMode = default   [default, stpt, stal, stpc]
+PDLMode = Off   [Off, On, Auto]
+PactSpamMode = false
+Passive = None   [None]
+PhysicalDefenseMode = PDT   [PDT]
+PrimaryMode = Normal   [Normal, DT, Acc]
+RangedMode = Normal   [Normal]
+ReEquip = true
+RecoverMode = 35%   [35%, 60%, Always, Never]
+RefineWaltz = true
+RegenMode = None   [None, Duration, Potency]
+ResistDefenseMode = MEVA   [MEVA]
+RestingMode = Normal   [Normal]
+RngHelper = false
+RngHelperQuickDraw = false
+RuneElement = Ignis   [Ignis, Gelus, Flabra, Tellus, Sulpor, Unda, Lux, Tenebrae]
+SelectNPCTargets = false
+SelfWarp2Block = true
+SkillchainMode = Off   [Off, Single, Lock]
+SkipProcWeapons = true
+SubCraft = None   [None, Alchemy, Bonecraft, Clothcraft, Cooking, Goldsmithing, Leathercraft, Smithing, Woodworking]
+TankAutoDefense = false
+TreasureMode = None   [None, Tag]
+Uninterruptible = Delay   [Delay, Off, Full]
+UnlockWeapons = false
+UseCustomTimers = true
+WakeUpWeapons = false
+WeaponSets = None   [None]
+Weapons = None   [None, Opashoro, Gridarvor, Khatvanga]
+WeaponskillMode = Match   [Match]
+
+[sets]
+sets.BehemothSuit: body=Behemoth Suit +1
+sets.Capacity: back=Mecisto. Mantle
+sets.Cure_Received: left_ring=Kunaji Ring, neck=Phalaina Locket, right_ring=Asklepian Ring, waist=Gishdubar Sash
+sets.HPDown: back=Swith Cape +1, body=Seidr Cotehardie, feet=Apogee Pumps +1, hands=Hieros Mittens, head=Apogee Crown +1, left_ear=Mendicant's Earring, left_ring=Mephitas's Ring +1, legs=Apogee Slacks +1, right_ear=Evans Earring, right_ring=Mephitas's Ring
+sets.Kiting: feet=Herald's Gaiters
+sets.Self_Healing: left_ring=Kunaji Ring, neck=Phalaina Locket, right_ring=Asklepian Ring, waist=Gishdubar Sash
+sets.Self_Refresh: back=Grapevine Cape, feet=Inspirited Boots, waist=Gishdubar Sash
+sets.Sheltered: right_ring=Sheltered Ring
+sets.TPEat: neck=Chrys. Torque
+sets.TreasureHunter: feet=Merlinic Crackows, head=Wh. Rarab Cap +1, waist=Chaac Belt
+sets.buff.DTSublimation: waist=Embla Sash
+sets.buff.Doom: left_ring=Eshmun's Ring, neck=Nicander's Necklace, right_ring=Eshmun's Ring, waist=Gishdubar Sash
+sets.buff.Sublimation: waist=Embla Sash
+sets.defense.MDT: ammo=Epitaph, back=Moonlight Cape, body=Shomonjijoe +1, feet=Baayami Sabots, hands=Merlinic Dastanas, head=Beckoner's Horn +3, left_ear=Handler's Earring +1, left_ring=Defending Ring, legs=Assid. Pants +1, main=Malignance Pole, neck=Loricate Torque +1, right_ear=Enmerkar Earring, right_ring=Dark Ring, sub=Umbra Strap, waist=Regal Belt
+sets.defense.MEVA: ammo=Epitaph, back=Aurist's Cape +1, body=Inyanga Jubbah +2, feet=Telchine Pigaches, hands=Telchine Gloves, head=Amalric Coif +1, left_ear=Lugalbanda Earring, left_ring=Vengeful Ring, legs=Telchine Braconi, main=Malignance Pole, neck=Warder's Charm +1, right_ear=Sanare Earring, sub=Enki Strap, waist=Luminary Sash
+sets.defense.PDT: ammo=Epitaph, back=Moonlight Cape, body=Shomonjijoe +1, feet=Baayami Sabots, hands=Merlinic Dastanas, head=Beckoner's Horn +3, left_ear=Handler's Earring +1, left_ring=Defending Ring, legs=Assid. Pants +1, main=Malignance Pole, neck=Loricate Torque +1, right_ear=Enmerkar Earring, right_ring=Dark Ring, sub=Umbra Strap, waist=Regal Belt
+sets.engaged: ammo=Staunch Tathlum, back=Moonbeam Cape, body=Shomonjijoe +1, feet=Bunzi's Sabots, hands=Bunzi's Gloves, head=Bunzi's Hat, left_ear=Crep. Earring, left_ring=Defending Ring, legs=Bunzi's Pants, neck=Loricate Torque +1, right_ear=Beck. Earring +2, right_ring=Chirich Ring +1, waist=Fucho-no-Obi
+sets.engaged.Acc: ammo=Staunch Tathlum, back=Moonbeam Cape, body=Shomonjijoe +1, feet=Bunzi's Sabots, hands=Bunzi's Gloves, head=Bunzi's Hat, left_ear=Crep. Earring, left_ring=Defending Ring, legs=Bunzi's Pants, neck=Loricate Torque +1, right_ear=Beck. Earring +2, right_ring=Chirich Ring +1, waist=Fucho-no-Obi
+sets.engaged.DT: ammo=Staunch Tathlum, back=Moonbeam Cape, body=Shomonjijoe +1, feet=Bunzi's Sabots, hands=Bunzi's Gloves, head=Bunzi's Hat, left_ear=Crep. Earring, left_ring=Defending Ring, legs=Bunzi's Pants, neck=Loricate Torque +1, right_ear=Beck. Earring +2, right_ring=Chirich Ring +1, waist=Fucho-no-Obi
+sets.idle: ammo=Staunch Tathlum, back=Moonbeam Cape, body=Shomonjijoe +1, feet=Herald's Gaiters, hands=Asteria mitts +1, head=Beckoner's Horn +3, left_ear=Sanare earring, left_ring=Defending Ring, legs=Assid. Pants +1, main=Mpaca's Staff, neck=Loricate Torque +1, right_ear=Beck. Earring +2, right_ring=Metamor. Ring +1, sub=Khonsu, waist=Fucho-no-Obi
+sets.idle.Avatar: ammo=Epitaph, back=Campestres's Cape, body=Shomonjijoe +1, feet=Apogee Pumps +1, hands=Asteria Mitts +1, head=Beckoner's Horn +3, left_ear=Evans Earring, left_ring=Defending Ring, legs=Assid. Pants +1, main=Gridarvor, neck=Loricate Torque +1, right_ear=Beck. Earring +2, right_ring=Metamor. Ring +1, sub=Khonsu, waist=Regal Belt
+sets.idle.PDT: ammo=Staunch Tathlum +1, back=Moonlight Cape, body=Shomonjijoe +1, feet=Baayami Sabots, hands=Merlinic Dastanas, head=Convoker's Horn +1, left_ear=C. Palug Earring, left_ring=Defending Ring, legs=Assid. Pants +1, main=Malignance Pole, neck=Loricate Torque +1, right_ear=Ethereal Earring, right_ring=Dark Ring, sub=Umbra Strap, waist=Regal Belt
+sets.idle.PDT.Avatar: ammo=Epitaph, back=Moonlight Cape, body=Shomonjijoe +1, feet=Convo. Pigaches +3, hands=Merlinic Dastanas, head=Beckoner's Horn +3, left_ear=C. Palug Earring, left_ring=Defending Ring, legs=Assid. Pants +1, main=Malignance Pole, neck=Loricate Torque +1, right_ear=Evans Earring, right_ring=Dark Ring, sub=Umbra Strap, waist=Regal Belt
+sets.idle.PDT.Spirit: ammo=Epitaph, back=Umbra Cape, body=Shomonjijoe +1, feet=Battlecast Gaiters, hands=Merlinic Dastanas, head=Convoker's Horn +1, left_ear=C. Palug Earring, left_ring=Defending Ring, legs=Assid. Pants +1, main=Malignance Pole, neck=Loricate Torque +1, right_ear=Evans Earring, right_ring=Dark Ring, sub=Umbra Strap, waist=Lucidity Sash
+sets.idle.Spirit: ammo=Epitaph, back=Campestres's Cape, body=Shomonjijoe +1, feet=Apogee Pumps +1, hands=Asteria Mitts +1, head=Beckoner's Horn +3, left_ear=Evans Earring, left_ring=Defending Ring, legs=Assid. Pants +1, main=Gridarvor, neck=Loricate Torque +1, right_ear=Beck. Earring +2, right_ring=Metamor. Ring +1, sub=Khonsu, waist=Regal Belt
+sets.latent_refresh: waist=Fucho-no-obi
+sets.latent_refresh_grip: sub=Oneiros Grip
+sets.midcast.Aquaveil: ammo=Staunch Tathlum, back=Aurist's Cape +1, body=Telchine Chas., feet=Telchine Pigaches, hands=Regal Cuffs, head=Amalric Coif +1, left_ear=Malignance Earring, left_ring=Defending Ring, legs=Shedir Seraweels, main=Vadose Rod, neck=Loricate Torque +1, right_ear=Magnetic Earring, right_ring=Metamor. Ring +1, sub=Genmei Shield, waist=Emphatikos Rope
+sets.midcast.Aspir: ammo=Pemphredo Tathlum, back=Aurist's Cape +1, body=Merlinic Jubbah, feet=Merlinic Crackows, hands=Amalric Gages +1, head=Pixie Hairpin +1, left_ear=Digni. Earring, left_ring=Archon Ring, legs=Merlinic Shalwar, main=Rubicundity, neck=Incanter's Torque, right_ear=Gwati Earring, right_ring=Evanescence Ring, sub=Ammurapi Shield, waist=Fucho-no-obi
+sets.midcast.BarElement: ammo=Staunch Tathlum, back=Fi Follet Cape +1, body=Shango Robe, feet=Regal Pumps, hands=Volte Gloves, head=Bunzi's Hat, left_ear=Malignance Earring, left_ring=Weather. Ring, legs=Shedir Seraweels, main=Marin Staff, neck=Loricate Torque +1, right_ear=Beck. Earring +1, right_ring=Kishar Ring, sub=Khonsu, waist=Siegel Sash
+sets.midcast.Bio: ammo=Pemphredo Tathlum, back=Aurist's Cape +1, body=Merlinic Jubbah, feet=Merlinic Crackows, hands=Regal Cuffs, head=Wh. Rarab Cap +1, left_ear=Digni. Earring, left_ring=Kishar Ring, legs=Psycloth Lappas, main=Daybreak, neck=Erra Pendant, right_ear=Gwati Earring, right_ring=Stikini Ring +1, sub=Ammurapi Shield, waist=Chaac Belt
+sets.midcast.Cure: ammo=Hasty Pinion +1, back=Tempered Cape +1, body=Vrikodara Jupon, feet=Vanya Clogs, hands=Telchine Gloves, head=Vanya Hood, left_ear=Mendicant's Earring, left_ring=Janniston Ring, legs=Gyve Trousers, main=Gada, neck=Incanter's Torque, right_ear=Gifted Earring, right_ring=Menelaus's Ring, sub=Sors Shield, waist=Austerity Belt +1
+sets.midcast.Cursna: ammo=Hasty Pinion +1, back=Oretan. Cape +1, body=Vrikodara Jupon, feet=Vanya Clogs, hands=Hieros Mittens, head=Vanya Hood, left_ear=Mendicant's Earring, left_ring=Haoma's Ring, legs=Gyve Trousers, main=Gada, neck=Debilis Medallion, right_ear=Gifted Earring, right_ring=Menelaus's Ring, sub=Sors Shield, waist=Witful Belt
+sets.midcast.Dia: ammo=Pemphredo Tathlum, back=Aurist's Cape +1, body=Merlinic Jubbah, feet=Merlinic Crackows, hands=Regal Cuffs, head=Wh. Rarab Cap +1, left_ear=Digni. Earring, left_ring=Kishar Ring, legs=Psycloth Lappas, main=Daybreak, neck=Erra Pendant, right_ear=Gwati Earring, right_ring=Stikini Ring +1, sub=Ammurapi Shield, waist=Chaac Belt
+sets.midcast.Diaga: ammo=Pemphredo Tathlum, back=Aurist's Cape +1, body=Merlinic Jubbah, feet=Merlinic Crackows, hands=Regal Cuffs, head=Wh. Rarab Cap +1, left_ear=Digni. Earring, left_ring=Kishar Ring, legs=Psycloth Lappas, main=Daybreak, neck=Erra Pendant, right_ear=Gwati Earring, right_ring=Stikini Ring +1, sub=Ammurapi Shield, waist=Chaac Belt
+sets.midcast.Drain: ammo=Pemphredo Tathlum, back=Aurist's Cape +1, body=Merlinic Jubbah, feet=Merlinic Crackows, hands=Amalric Gages +1, head=Pixie Hairpin +1, left_ear=Digni. Earring, left_ring=Archon Ring, legs=Merlinic Shalwar, main=Rubicundity, neck=Incanter's Torque, right_ear=Gwati Earring, right_ring=Evanescence Ring, sub=Ammurapi Shield, waist=Fucho-no-obi
+sets.midcast.FastRecast: ammo=Hasty Pinion +1, back=Swith Cape +1, body=Inyanga Jubbah +2, feet=Regal Pumps +1, hands=Volte Gloves, head=Amalric Coif +1, left_ear=Enchntr. Earring +1, left_ring=Kishar Ring, legs=Lengo Pants, main=Grioavolr, neck=Voltsurge Torque, right_ear=Malignance Earring, right_ring=Prolix Ring, sub=Clerisy Strap +1, waist=Witful Belt
+sets.midcast.Impact: ammo=Pemphredo Tathlum, back=Toro Cape, body=Twilight Cloak, feet=Merlinic Crackows, hands=Regal Cuffs, left_ear=Enchntr. Earring +1, left_ring=Metamor. Ring +1, legs=Merlinic Shalwar, main=Daybreak, neck=Erra Pendant, right_ear=Gwati Earring, right_ring=Stikini Ring +1, sub=Ammurapi Shield, waist=Acuity Belt +1
+sets.midcast.Impact.OccultAcumen: ammo=Seraphic Ampulla, back=Toro Cape, body=Twilight Cloak, feet=Merlinic Crackows, hands=Merlinic Dastanas, head=Merlinic Hood, left_ear=Dedition Earring, left_ring=Rajas Ring, legs=Perdition Slops, main=Khatvanga, neck=Combatant's Torque, right_ear=Telos Earring, right_ring=Petrov Ring, sub=Bloodrain Strap, waist=Oneiros Rope
+sets.midcast.Pet.Blindside: ammo=Epitaph, back=Campestres's Cape, body=Con. Doublet +3, feet=Convo. Pigaches +2, hands=Con. Bracers +1, head=Helios Band, left_ear=Lodurr Earring, left_ring=Varar Ring, legs=Enticer's Pants, main=Espiritus, neck=Smn. Collar +1, right_ear=Beck. Earring +1, right_ring=Varar Ring, sub=Khonsu, waist=Regal Belt
+sets.midcast.Pet.Blindside.Acc: feet=Convo. Pigaches +2, legs=Enticer's Pants
+sets.midcast.Pet.BloodPactWard: ammo=Epitaph, back=Conveyance Cape, body=Baayami Robe, feet=Baayami Sabots, hands=Baayami Cuffs, head=Beckoner's horn +3, left_ear=Andoaa Earring, left_ring=Evoker's Ring, legs=Baayami Slops, main=Espiritus, neck=Incanter's Torque, right_ear=Lodurr Earring, right_ring=Stikini Ring +1, sub=Vox Grip, waist=Kobo Obi
+sets.midcast.Pet.DebuffBloodPactWard: ammo=Epitaph, back=Campestres's Cape, body=Con. Doublet +3, feet=Convo. Pigaches +3, hands=Merlinic Dastanas, head=C. Palug Crown, left_ear=Lugalbanda Earring, left_ring=Evoker's Ring, legs=Tali'ah Sera. +2, main=Espiritus, neck=Adad Amulet, right_ear=Enmerkar Earring, right_ring=C. Palug Ring, sub=Vox Grip, waist=Regal Belt
+sets.midcast.Pet.Impact: ammo=Epitaph, back=Campestres's Cape, body=Con. Doublet +3, feet=Convo. Pigaches +3, hands=Merlinic Dastanas, head=C. Palug Crown, left_ear=Lugalbanda Earring, left_ring=Evoker's Ring, legs=Tali'ah Sera. +2, main=Espiritus, neck=Adad Amulet, right_ear=Enmerkar Earring, right_ring=C. Palug Ring, sub=Vox Grip, waist=Regal Belt
+sets.midcast.Pet.MagicalBloodPactRage: ammo=Epitaph, back=Campestres's Cape, body=Apo. Dalmatica +1, feet=Apogee Pumps +1, hands=Merlinic Dastanas, head=Apogee Crown +1, left_ear=Lodurr earring, left_ring=Varar Ring, legs=Enticer's pants, neck=Summoner's collar +1, right_ear=Beck. Earring +2, right_ring=Varar Ring, waist=Regal Belt
+sets.midcast.Pet.MagicalBloodPactRage.Acc: feet=Convo. Pigaches +3, head=C. Palug Crown
+sets.midcast.Pet.PhysicalBloodPactRage: ammo=Epitaph, back=Campestres's Cape, body=Con. Doublet +3, feet=Convo. Pigaches +2, hands=Con. Bracers +1, head=Helios Band, left_ear=Lodurr Earring, left_ring=Varar Ring, legs=Apogee Slacks +1, main=Espiritus, neck=Smn. Collar +1, right_ear=Beck. Earring +1, right_ring=Varar Ring, sub=Khonsu, waist=Regal Belt
+sets.midcast.Pet.PhysicalBloodPactRage.Acc: feet=Convo. Pigaches +2
+sets.midcast.Pet["Crescent Fang"]: ammo=Epitaph, back=Campestres's Cape, body=Con. Doublet +3, feet=Convo. Pigaches +2, hands=Con. Bracers +1, head=Helios Band, left_ear=Lodurr Earring, left_ring=Varar Ring, legs=Enticer's Pants, main=Espiritus, neck=Smn. Collar +1, right_ear=Beck. Earring +1, right_ring=Varar Ring, sub=Khonsu, waist=Regal Belt
+sets.midcast.Pet["Crescent Fang"].Acc: feet=Convo. Pigaches +2, legs=Enticer's Pants
+sets.midcast.Pet["Eclipse Bite"]: ammo=Epitaph, back=Campestres's Cape, body=Con. Doublet +3, feet=Convo. Pigaches +2, hands=Con. Bracers +1, head=Helios Band, left_ear=Lodurr Earring, left_ring=Varar Ring, legs=Enticer's Pants, main=Espiritus, neck=Smn. Collar +1, right_ear=Beck. Earring +1, right_ring=Varar Ring, sub=Khonsu, waist=Regal Belt
+sets.midcast.Pet["Eclipse Bite"].Acc: feet=Convo. Pigaches +2, legs=Enticer's Pants
+sets.midcast.Pet["Elemental Magic"]: ammo=Epitaph, back=Campestres's Cape, body=Apo. Dalmatica +1, feet=Apogee Pumps +1, hands=Merlinic Dastanas, head=Apogee Crown +1, left_ear=Lodurr earring, left_ring=Varar Ring, legs=Enticer's pants, neck=Summoner's collar +1, right_ear=Beck. Earring +2, right_ring=Varar Ring, waist=Regal Belt
+sets.midcast.Pet["Flaming Crush"]: ammo=Epitaph, back=Campestres's Cape, body=Apo. Dalmatica +1, feet=Apogee Pumps +1, hands=Merlinic Dastanas, head=Apogee Crown +1, left_ear=Lodurr earring, left_ring=Varar Ring, legs=Enticer's pants, main=Opashoro, neck=Summoner's collar +1, right_ear=Beck. Earring +1, right_ring=Varar Ring, sub=Khonsu, waist=Regal Belt
+sets.midcast.Pet["Flaming Crush"].Acc: feet=Convo. Pigaches +3, head=C. Palug Crown
+sets.midcast.Pet["Mountain Buster"]: ammo=Epitaph, back=Campestres's Cape, body=Con. Doublet +3, feet=Convo. Pigaches +2, hands=Con. Bracers +1, head=Helios Band, left_ear=Lodurr Earring, left_ring=Varar Ring, legs=Enticer's Pants, main=Espiritus, neck=Smn. Collar +1, right_ear=Beck. Earring +1, right_ring=Varar Ring, sub=Khonsu, waist=Regal Belt
+sets.midcast.Pet["Mountain Buster"].Acc: feet=Convo. Pigaches +2, legs=Enticer's Pants
+sets.midcast.Pet["Rock Buster"]: ammo=Epitaph, back=Campestres's Cape, body=Con. Doublet +3, feet=Convo. Pigaches +2, hands=Con. Bracers +1, head=Helios Band, left_ear=Lodurr Earring, left_ring=Varar Ring, legs=Enticer's Pants, main=Espiritus, neck=Smn. Collar +1, right_ear=Beck. Earring +1, right_ring=Varar Ring, sub=Khonsu, waist=Regal Belt
+sets.midcast.Pet["Rock Buster"].Acc: feet=Convo. Pigaches +2, legs=Enticer's Pants
+sets.midcast.Refresh: ammo=Staunch Tathlum, back=Aurist's Cape +1, body=Telchine Chas., feet=Telchine Pigaches, hands=Telchine Gloves, head=Amalric Coif +1, left_ear=Malignance Earring, left_ring=Defending Ring, legs=Telchine Braconi, main=Daybreak, neck=Loricate Torque +1, right_ear=Magnetic Earring, right_ring=Metamor. Ring +1, sub=Ammurapi Shield, waist=Embla Sash
+sets.midcast.StatusRemoval: ammo=Hasty Pinion +1, back=Swith Cape +1, body=Inyanga Jubbah +2, feet=Regal Pumps +1, hands=Volte Gloves, head=Amalric Coif +1, left_ear=Enchntr. Earring +1, left_ring=Kishar Ring, legs=Lengo Pants, main=Grioavolr, neck=Voltsurge Torque, right_ear=Malignance Earring, right_ring=Prolix Ring, sub=Clemency Grip, waist=Witful Belt
+sets.midcast.Stoneskin: ammo=Staunch Tathlum, back=Aurist's Cape +1, body=Telchine Chas., feet=Telchine Pigaches, hands=Telchine Gloves, head=Telchine Cap, left_ear=Malignance Earring, left_ring=Defending Ring, legs=Shedir Seraweels, main=Daybreak, neck=Nodens Gorget, right_ear=Earthcry Earring, right_ring=Metamor. Ring +1, sub=Ammurapi Shield, waist=Siegel Sash
+sets.midcast.Stun: ammo=Hasty Pinion +1, back=Swith Cape +1, body=Inyanga Jubbah +2, feet=Regal Pumps +1, hands=Volte Gloves, head=Amalric Coif +1, left_ear=Enchntr. Earring +1, left_ring=Kishar Ring, legs=Psycloth Lappas, main=Grioavolr, neck=Voltsurge Torque, right_ear=Malignance Earring, right_ring=Stikini Ring +1, sub=Clerisy Strap +1, waist=Witful Belt
+sets.midcast.Stun.Resistant: ammo=Hasty Pinion +1, back=Aurist's Cape +1, body=Inyanga Jubbah +2, feet=Merlinic Crackows, hands=Volte Gloves, head=Amalric Coif +1, left_ear=Enchntr. Earring +1, left_ring=Kishar Ring, legs=Psycloth Lappas, main=Daybreak, neck=Voltsurge Torque, right_ear=Gwati Earring, right_ring=Stikini Ring +1, sub=Ammurapi Shield, waist=Witful Belt
+sets.midcast["Bio II"]: ammo=Pemphredo Tathlum, back=Aurist's Cape +1, body=Merlinic Jubbah, feet=Merlinic Crackows, hands=Regal Cuffs, head=Wh. Rarab Cap +1, left_ear=Digni. Earring, left_ring=Kishar Ring, legs=Psycloth Lappas, main=Daybreak, neck=Erra Pendant, right_ear=Gwati Earring, right_ring=Stikini Ring +1, sub=Ammurapi Shield, waist=Chaac Belt
+sets.midcast["Dark Magic"]: ammo=Pemphredo Tathlum, back=Aurist's Cape +1, body=Merlinic Jubbah, feet=Merlinic Crackows, hands=Amalric Gages +1, head=Merlinic Hood, left_ear=Digni. Earring, left_ring=Metamor. Ring +1, legs=Merlinic Shalwar, main=Rubicundity, neck=Incanter's Torque, right_ear=Gwati Earring, right_ring=Stikini Ring +1, sub=Ammurapi Shield, waist=Yamabuki-no-Obi
+sets.midcast["Dia II"]: ammo=Pemphredo Tathlum, back=Aurist's Cape +1, body=Merlinic Jubbah, feet=Merlinic Crackows, hands=Regal Cuffs, head=Wh. Rarab Cap +1, left_ear=Digni. Earring, left_ring=Kishar Ring, legs=Psycloth Lappas, main=Daybreak, neck=Erra Pendant, right_ear=Gwati Earring, right_ring=Stikini Ring +1, sub=Ammurapi Shield, waist=Chaac Belt
+sets.midcast["Divine Magic"]: ammo=Ghastly Tathlum +1, back=Toro Cape, body=Merlinic Jubbah, feet=Amalric Nails +1, hands=Amalric Gages +1, head=Merlinic Hood, left_ear=Crematio Earring, left_ring=Shiva Ring +1, legs=Merlinic Shalwar, main=Daybreak, neck=Baetyl Pendant, right_ear=Friomisi Earring, right_ring=Freke Ring, sub=Ammurapi Shield, waist=Sekhmet Corset
+sets.midcast["Elemental Magic"]: ammo=Ghastly Tathlum +1, back=Toro Cape, body=Merlinic Jubbah, feet=Amalric Nails +1, hands=Amalric Gages +1, head=Bunzi's Hat, left_ear=Crematio Earring, left_ring=Shiva Ring +1, legs=Merlinic Shalwar, main=Daybreak, neck=Baetyl Pendant, right_ear=Friomisi Earring, right_ring=Freke Ring, sub=Ammurapi Shield, waist=Sekhmet Corset
+sets.midcast["Elemental Magic"].OccultAcumen: ammo=Seraphic Ampulla, back=Toro Cape, body=Merlinic Jubbah, feet=Merlinic Crackows, hands=Merlinic Dastanas, head=Merlinic Hood, left_ear=Dedition Earring, left_ring=Rajas Ring, legs=Perdition Slops, main=Khatvanga, neck=Combatant's Torque, right_ear=Telos Earring, right_ring=Petrov Ring, sub=Bloodrain Strap, waist=Oneiros Rope
+sets.midcast["Elemental Magic"].Resistant: ammo=Ghastly Tathlum +1, back=Toro Cape, body=Merlinic Jubbah, feet=Amalric Nails +1, hands=Amalric Gages +1, head=Bunzi's Hat, left_ear=Crematio Earring, left_ring=Shiva Ring +1, legs=Merlinic Shalwar, main=Daybreak, neck=Baetyl Pendant, right_ear=Friomisi Earring, right_ring=Freke Ring, sub=Ammurapi Shield, waist=Sekhmet Corset
+sets.midcast["Enfeebling Magic"]: ammo=Pemphredo Tathlum, back=Aurist's Cape +1, body=Merlinic Jubbah, feet=Uk'uxkaj Boots, hands=Regal Cuffs, head=Befouled Crown, left_ear=Digni. Earring, left_ring=Kishar Ring, legs=Psycloth Lappas, main=Daybreak, neck=Erra Pendant, right_ear=Gwati Earring, right_ring=Stikini Ring +1, sub=Ammurapi Shield, waist=Luminary Sash
+sets.midcast["Enfeebling Magic"].Resistant: ammo=Pemphredo Tathlum, body=Merlinic Jubbah, feet=Skaoi Boots, hands=Regal Cuffs, head=Befouled Crown, left_ear=Digni. Earring, left_ring=Metamor. Ring +1, legs=Psycloth Lappas, main=Daybreak, neck=Erra Pendant, right_ear=Gwati Earring, right_ring=Stikini Ring +1, sub=Ammurapi Shield, waist=Luminary Sash
+sets.midcast["Enhancing Magic"]: ammo=Staunch Tathlum, back=Aurist's Cape +1, body=Telchine Chas., feet=Telchine Pigaches, hands=Telchine Gloves, head=Telchine Cap, left_ear=Malignance Earring, left_ring=Defending Ring, legs=Telchine Braconi, main=Daybreak, neck=Loricate Torque +1, right_ear=Magnetic Earring, right_ring=Metamor. Ring +1, sub=Ammurapi Shield, waist=Embla Sash
+sets.midcast["Summoning Magic"]: ammo=Epitaph, back=Campestres's Cape, body=Baayami Robe, feet=Baayami Sabots, hands=Baayami Cuffs, head=Convoker's Horn +1, left_ear=Andoaa Earring, left_ring=Stikini Ring +1, legs=Assid. Pants +1, main=Malignance Pole, neck=Incanter's Torque, right_ear=Lodurr Earring, right_ring=Stikini Ring +1, sub=Umbra Strap, waist=Emphatikos Rope
+sets.perp.Alexander: ammo=Epitaph, back=Conveyance Cape, body=Baayami Robe, feet=Baayami Sabots, hands=Baayami Cuffs, head=Beckoner's horn +3, left_ear=Andoaa Earring, left_ring=Evoker's Ring, legs=Baayami Slops, main=Espiritus, neck=Incanter's Torque, right_ear=Lodurr Earring, right_ring=Stikini Ring +1, sub=Vox Grip, waist=Kobo Obi
+sets.precast.BloodPactRage: ammo=Epitaph, back=Campestres's Cape, body=Baayami robe, feet=Baayami sabots, hands=Baayami Cuffs, head=Beckoner's horn +3, left_ear=Evans Earring, left_ring=Defending Ring, legs=Glyphic Spats +2, main=Espiritus, neck=Loricate Torque +1, right_ear=Beck. Earring +2, right_ring=Metamor. Ring +1, sub=Khonsu, waist=Regal Belt
+sets.precast.BloodPactWard: ammo=Epitaph, back=Campestres's Cape, body=Baayami robe, feet=Baayami sabots, hands=Baayami Cuffs, head=Beckoner's horn +3, left_ear=Evans Earring, left_ring=Defending Ring, legs=Glyphic Spats +2, main=Espiritus, neck=Loricate Torque +1, right_ear=Beck. Earring +2, right_ring=Metamor. Ring +1, sub=Khonsu, waist=Regal Belt
+sets.precast.FC: ammo=Staunch Tathlum, back=Fi Follet Cape +1, body=Shango Robe, feet=Regal Pumps, hands=Volte Gloves, head=Bunzi's Hat, left_ear=Malignance Earring, left_ring=Weather. Ring, legs=Lengo Pants, main=Marin Staff, neck=Loricate Torque +1, right_ear=Beck. Earring +1, right_ring=Kishar Ring, sub=Khonsu, waist=Embla Sash
+sets.precast.FC.Cure: ammo=Staunch Tathlum, back=Fi Follet Cape +1, body=Shango Robe, feet=Regal Pumps, hands=Volte Gloves, head=Bunzi's Hat, left_ear=Malignance Earring, left_ring=Weather. Ring, legs=Lengo Pants, main=Serenity, neck=Loricate Torque +1, right_ear=Beck. Earring +1, right_ring=Kishar Ring, sub=Clerisy Strap +1, waist=Embla Sash
+sets.precast.FC.Dispelga: ammo=Staunch Tathlum, back=Fi Follet Cape +1, body=Shango Robe, feet=Regal Pumps, hands=Volte Gloves, head=Bunzi's Hat, left_ear=Malignance Earring, left_ring=Weather. Ring, legs=Lengo Pants, main=Daybreak, neck=Loricate Torque +1, right_ear=Beck. Earring +1, right_ring=Kishar Ring, sub=Genmei Shield, waist=Embla Sash
+sets.precast.FC.Impact: ammo=Staunch Tathlum, back=Fi Follet Cape +1, body=Twilight Cloak, feet=Regal Pumps, hands=Volte Gloves, head=Bunzi's Hat, left_ear=Malignance Earring, left_ring=Weather. Ring, legs=Lengo Pants, main=Marin Staff, neck=Loricate Torque +1, right_ear=Beck. Earring +1, right_ring=Kishar Ring, sub=Khonsu, waist=Embla Sash
+sets.precast.FC.Stoneskin: ammo=Staunch Tathlum, back=Fi Follet Cape +1, body=Shango Robe, feet=Regal Pumps, hands=Volte Gloves, head=Bunzi's Hat, left_ear=Malignance Earring, left_ring=Weather. Ring, legs=Lengo Pants, main=Marin Staff, neck=Loricate Torque +1, right_ear=Beck. Earring +1, right_ring=Kishar Ring, sub=Khonsu, waist=Siegel Sash
+sets.precast.FC["Enhancing Magic"]: ammo=Staunch Tathlum, back=Fi Follet Cape +1, body=Shango Robe, feet=Regal Pumps, hands=Volte Gloves, head=Bunzi's Hat, left_ear=Malignance Earring, left_ring=Weather. Ring, legs=Lengo Pants, main=Marin Staff, neck=Loricate Torque +1, right_ear=Beck. Earring +1, right_ring=Kishar Ring, sub=Khonsu, waist=Siegel Sash
+sets.precast.JA["Astral Flow"]: head=Glyphic Horn +1
+sets.precast.JA["Elemental Siphon"]: ammo=Esper Stone +1, back=Conveyance Cape, body=Telchine Chasuble, feet=Beck. Pigaches +1, hands=Baayami Cuffs, head=Telchine Cap, left_ear=Andoaa Earring, left_ring=Evoker's Ring, legs=Telchine Braconi, main=Espiritus, neck=Incanter's Torque, right_ear=Lodurr Earring, right_ring=Stikini Ring +1, sub=Vox Grip, waist=Kobo Obi
+sets.precast.JA["Mana Cede"]: hands=Beck. Bracers +1
+sets.precast.WS.Myrkr: ammo=Epitaph, back=Conveyance Cape, body=Con. Doublet +3, feet=Beck. Pigaches +1, hands=Regal Cuffs, head=Beckoner's Horn +3, left_ear=Etiolation Earring, left_ring=Mephitas's Ring +1, legs=Psycloth Lappas, neck=Sanctity Necklace, right_ear=Gifted Earring, right_ring=Mephitas's Ring, waist=Luminary Sash
+sets.resting: ammo=Staunch Tathlum, back=Moonbeam Cape, body=Shomonjijoe +1, feet=Herald's Gaiters, hands=Asteria mitts +1, head=Beckoner's Horn +3, left_ear=Evans Earring, left_ring=Defending Ring, legs=Assid. Pants +1, main=Mpaca's Staff, neck=Loricate Torque +1, right_ear=Beck. Earring +2, right_ring=Metamor. Ring +1, sub=Khonsu, waist=Fucho-no-Obi
+sets.weapons.Gridarvor: main=Gridarvor, sub=Elan Strap +1
+sets.weapons.Khatvanga: main=Khatvanga, sub=Bloodrain Strap
+sets.weapons.Opashoro: main=Opashoro, sub=Khonsu

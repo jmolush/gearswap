@@ -1,0 +1,265 @@
+# Eisenzahn THF
+
+[binds]  (in order: the last bind of a key wins)
+bind !@^f7 gs c toggle AutoWSMode
+bind !^f7 gs c toggle AutoFoodMode
+bind f7 gs c cycle Weapons
+bind ~f7 gs c cycleback Weapons
+bind @f8 gs c toggle AutoNukeMode
+bind ^f8 gs c toggle AutoStunMode
+bind !f8 gs c toggle AutoDefenseMode
+bind ^@!f8 gs c toggle AutoTrustMode
+bind @pause gs c cycle AutoBuffMode
+bind @scrolllock gs c cycle Passive
+bind f9 gs c cycle OffenseMode
+bind ^f9 gs c cycle HybridMode
+unbind @f9
+unbind @f9
+bind ~f9 gs c cycle RangedMode
+bind !f9 gs c cycle WeaponskillMode
+bind f10 gs c set DefenseMode Physical
+bind ^f10 gs c cycle PhysicalDefenseMode
+bind !f10 gs c toggle Kiting
+bind f11 gs c set DefenseMode Magical
+bind ^f11 gs c cycle MagicalDefenseMode
+bind @f11 gs c cycle CastingMode
+bind !f11 gs c cycle ExtraMeleeMode
+bind ^f12 gs c cycle ResistDefenseMode
+bind f12 gs c set DefenseMode Resist
+bind @f12 gs c cycle IdleMode
+bind !f12 gs c reset DefenseMode
+bind ^@!f12 gs reload
+bind pause gs c update user
+bind ^@!pause gs org
+bind ^@!backspace gs c buffup
+bind ^z gs c toggle Capacity
+bind ^y gs c toggle AutoCleanupMode
+bind ^t gs c cycle treasuremode
+bind !t input /target <bt>
+bind ^o fillmode
+bind @m gs c mount Ixion
+bind !@^f7 gs c toggle AutoWSMode
+bind !^f7 gs c toggle AutoFoodMode
+bind f7 gs c cycle Weapons
+bind ~f7 gs c cycleback Weapons
+bind @f8 gs c toggle AutoNukeMode
+bind ^f8 gs c toggle AutoStunMode
+bind !f8 gs c toggle AutoDefenseMode
+bind ^@!f8 gs c toggle AutoTrustMode
+bind @pause gs c cycle AutoBuffMode
+bind @scrolllock gs c cycle Passive
+bind f9 gs c cycle OffenseMode
+bind ^f9 gs c cycle HybridMode
+unbind @f9
+bind ~f9 gs c cycle RangedMode
+bind !f9 gs c cycle WeaponskillMode
+bind f10 gs c set DefenseMode Physical
+bind ^f10 gs c cycle PhysicalDefenseMode
+bind !f10 gs c toggle Kiting
+bind f11 gs c set DefenseMode Magical
+bind ^f11 gs c cycle MagicalDefenseMode
+bind @f11 gs c cycle CastingMode
+bind !f11 gs c cycle ExtraMeleeMode
+bind ^f12 gs c cycle ResistDefenseMode
+bind f12 gs c set DefenseMode Resist
+bind @f12 gs c cycle IdleMode
+bind !f12 gs c reset DefenseMode
+bind ^@!f12 gs reload
+bind pause gs c update user
+bind ^@!pause gs org
+bind ^@!backspace gs c buffup
+bind ^r gs c weapons Default
+bind ^z gs c toggle Capacity
+bind ^y gs c toggle AutoCleanupMode
+bind ^t gs c cycle treasuremode
+bind !t input /target <bt>
+bind ^o fillmode
+bind @m gs c mount Omega
+bind ^` input /ja "Flee" <me>
+bind !` input /ra <t>
+bind @` gs c cycle SkillchainMode
+bind @f10 gs c toggle AmbushMode
+bind ^backspace input /item "Thief's Tools" <t>
+bind ^q gs c weapons ProcWeapons;gs c set WeaponSkillMode proc;
+bind !q gs c weapons SwordThrowing
+bind !backspace input /ja "Hide" <me>
+bind ^r gs c weapons Default;gs c set WeaponSkillMode match
+bind !r gs c weapons MagicWeapons
+bind ^\\ input /ja "Despoil" <t>
+bind !\\ input /ja "Mug" <t>
+@input /macro book 5;wait 2;input /macro set 8
+bind f9 gs c cycle PrimaryMode
+bind ^!f9 gs c cycle PDLMode
+
+[modes]
+AdjustTargets = true
+AmbushMode = false
+AspisMode = 250   [250, 500, 1000, Always, Never]
+AutoAcceptRaiseMode = false
+AutoArts = true
+AutoBuffMode = Off   [Off, Auto]
+AutoCleanupMode = false
+AutoContradanceMode = true
+AutoDefenseMode = false
+AutoEngageMode = false
+AutoFoodMode = false
+AutoHolyWaterMode = true
+AutoJumpMode = false
+AutoLockstyle = true
+AutoNukeMode = false
+AutoRemoveDoomMode = true
+AutoRuneMode = Off   [Off, Runes, Full]
+AutoSambaMode = Off   [Off, Haste Samba, Aspir Samba, Drain Samba II]
+AutoShadowMode = false
+AutoStunMode = false
+AutoSubMode = false
+AutoSuperJumpMode = false
+AutoTankMode = false
+AutoTrustMode = false
+AutoWSMode = false
+AutoWSRestore = true
+BlockWarp = false
+CancelStoneskin = true
+Capacity = false
+CastingMode = Normal   [Normal]
+CombatForm = 
+CombatWeapon = 
+CraftQuality = Normal   [Normal, HQ, NQ]
+CraftingMode = None   [None, Alchemy, Bonecraft, Clothcraft, Cooking, Fishing, Gathering, Goldsmithing, Leathercraft, Smithing, Synergy, Woodworking]
+DefenseMode = None   [None, Physical, Magical, Resist]
+DisplayMode = true
+ElementalMode = Fire   [Fire, Ice, Wind, Earth, Lightning, Water, Light, Dark]
+ElementalWheel = false
+EquipStop = off   [off, precast, midcast, pet_midcast]
+ExtraDefenseMode = None   [None]
+ExtraMeleeMode = None   [None, Suppa, DWMax, Parry]
+HoverShot = true
+HybridMode = Normal   [Normal, DT]
+IdleMode = Normal   [Normal, Sphere]
+IdleStep = true
+Kiting = false
+MagicBurstMode = Off   [Off, Single, Lock]
+MagicalDefenseMode = MDT   [MDT]
+MaintainAftermath = true
+MiniQueue = true
+NotifyBuffs = false
+OffenseMode = Normal   [Normal, Acc]
+PCTargetMode = default   [default, stpt, stal, stpc]
+PDLMode = Off   [Off, On, Auto]
+Passive = None   [None]
+PhysicalDefenseMode = PDT   [PDT]
+PrimaryMode = Normal   [Normal, DT, Acc]
+RangedMode = Normal   [Normal, Acc]
+ReEquip = true
+RecoverMode = 35%   [35%, 60%, Always, Never]
+RefineWaltz = true
+RegenMode = None   [None, Duration, Potency]
+ResistDefenseMode = MEVA   [MEVA]
+RestingMode = Normal   [Normal]
+RngHelper = false
+RngHelperQuickDraw = false
+RuneElement = Ignis   [Ignis, Gelus, Flabra, Tellus, Sulpor, Unda, Lux, Tenebrae]
+SelectNPCTargets = false
+SelfWarp2Block = true
+SkillchainMode = Off   [Off, Single, Lock]
+SkipProcWeapons = true
+SubCraft = None   [None, Alchemy, Bonecraft, Clothcraft, Cooking, Goldsmithing, Leathercraft, Smithing, Woodworking]
+TankAutoDefense = false
+TreasureMode = Tag   [None, Tag, SATA, Fulltime]
+Uninterruptible = Delay   [Delay, Off, Full]
+UnlockWeapons = false
+UseCustomTimers = true
+WakeUpWeapons = false
+WeaponSets = None   [None]
+Weapons = Aeneas   [Aeneas, Farming, Aeolian, Savage, ProcWeapons, Evisceration]
+WeaponskillMode = Match   [Match, Normal, DT, Acc, Proc]
+
+[sets]
+sets.AccMaxTP: left_ear=Mache Earring +1, right_ear=Sherida Earring
+sets.BehemothSuit: body=Behemoth Suit +1
+sets.Capacity: back=Mecisto. Mantle
+sets.DWEarrings: left_ear=Dudgeon Earring, right_ear=Heartseeker Earring
+sets.DWMax: body=Adhemar Jacket +1, hands=Floral Gauntlets, left_ear=Dudgeon Earring, right_ear=Heartseeker Earring, waist=Reiki Yotai
+sets.ExtraRegen: hands=Turms Mittens +1
+sets.Kiting: feet=Skd. Jambeaux +1
+sets.MaxTP: left_ear=Ishvara Earring, right_ear=Sherida Earring
+sets.Parry: hands=Turms Mittens +1, left_ring=Murky ring
+sets.Self_Waltz: body=Passion Jacket, head=Mummu Bonnet +2, left_ring=Asklepian Ring
+sets.Sheltered: right_ring=Sheltered Ring
+sets.Suppa: left_ear=Suppanomimi, right_ear=Sherida Earring
+sets.TreasureHunter: feet=Skulk. Poulaines +3, waist=Chaac Belt
+sets.buff.Doom: left_ring=Eshmun's Ring, neck=Nicander's Necklace, right_ring=Eshmun's Ring, waist=Gishdubar Sash
+sets.buff["Trick Attack"]: hands=Pill. Armlets +3
+sets.defense.MDT: ammo=Staunch Tathlum +1, back=Engulfer Cape +1, body=Malignance Tabard, feet=Malignance Boots, hands=Malignance Gloves, head=Malignance Chapeau, left_ear=Etiolation Earring, left_ring=Murky ring, legs=Malignance Tights, neck=Loricate Torque +1, right_ear=Sanare Earring, right_ring=Shadow Ring, waist=Engraved Belt
+sets.defense.MEVA: ammo=Staunch Tathlum +1, back=Mujin Mantle, body=Adhemar Jacket +1, feet=Malignance Boots, hands=Malignance Gloves, head=Herculean Helm, left_ear=Etiolation Earring, left_ring=Vengeful Ring, legs=Malignance Tights, neck=Warder's Charm +1, right_ear=Sanare Earring, right_ring=Purity Ring, waist=Engraved Belt
+sets.defense.PDT: ammo=Staunch Tathlum +1, back=Shadow Mantle, body=Malignance Tabard, feet=Malignance Boots, hands=Malignance Gloves, head=Malignance Chapeau, left_ear=Etiolation Earring, left_ring=Gelatinous Ring +1, legs=Malignance Tights, neck=Loricate Torque +1, right_ear=Sanare Earring, right_ring=Moonlight Ring, waist=Flume Belt +1
+sets.engaged: back=Toutatis's Cape, body=Adhemar Jacket +1, feet=Malignance Boots, hands=Adhemar Wrist. +1, head=Malignance Chapeau, left_ear=Sherida Earring, left_ring=Murky ring, legs=Samnuha Tights, neck=Iskur Gorget, right_ear=Skulk. Earring +1, right_ring=Epona's Ring, waist=Sailfi Belt +1
+sets.engaged.Acc: ammo=Yamarang, back=Toutatis's Cape, body=Pillager's Vest +3, feet=Malignance Boots, hands=Floral Gauntlets, head=Pill. Bonnet +3, left_ear=Telos Earring, left_ring=Ilabrat Ring, legs=Pill. Culottes +3, neck=Combatant's Torque, right_ear=Sherida Earring, right_ring=Regal Ring, waist=Olseni Belt
+sets.engaged.Acc.DT: ammo=Staunch Tathlum +1, back=Moonlight Cape, body=Malignance Tabard, feet=Malignance Boots, hands=Malignance Gloves, head=Malignance Chapeau, left_ear=Suppanomimi, left_ring=Murky ring, legs=Malignance Tights, neck=Loricate Torque +1, right_ear=Odr Earring, right_ring=Moonlight Ring, waist=Reiki Yotai
+sets.engaged.DT: back=Moonbeam Cape, body=Malignance Tabard, feet=Skulk. Poulaines +2, hands=Nyame Gauntlets, head=Malignance Chapeau, left_ear=Sherida Earring, left_ring=Murky ring, legs=Malignance tights, neck=Iskur Gorget, right_ear=Skulk. Earring +1, right_ring=Epona's Ring, waist=Sailfi Belt +1
+sets.idle: back=Moonbeam Cape, body=Malignance Tabard, feet=Malignance Boots, hands=Gleti's Gauntlets, head=Malignance Chapeau, left_ear=Sherida earring, left_ring=Murky ring, legs=Herculean Trousers, neck=Loricate torque +1, right_ear=Skulk. Earring +1, right_ring=Chirich ring +1, waist=Null belt
+sets.idle.Sphere: back=Moonbeam Cape, body=Mekosu. Harness, feet=Malignance Boots, hands=Gleti's Gauntlets, head=Malignance Chapeau, left_ear=Sherida earring, left_ring=Murky ring, legs=Herculean Trousers, neck=Loricate torque +1, right_ear=Skulk. Earring +1, right_ring=Chirich ring +1, waist=Null belt
+sets.idle.Weak: back=Moonbeam Cape, body=Malignance Tabard, feet=Malignance Boots, hands=Gleti's Gauntlets, head=Malignance Chapeau, left_ear=Sherida earring, left_ring=Murky ring, legs=Herculean Trousers, neck=Loricate torque +1, right_ear=Skulk. Earring +1, right_ring=Chirich ring +1, waist=Null belt
+sets.midcast.Bio: back=Moonlight Cape, body=Dread Jupon, feet=Skulk. Poulaines +3, hands=Leyline Gloves, head=Herculean Helm, left_ear=Enchntr. Earring +1, left_ring=Murky ring, legs=Rawhide Trousers, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Prolix Ring, waist=Chaac Belt
+sets.midcast.Dia: back=Moonlight Cape, body=Dread Jupon, feet=Skulk. Poulaines +3, hands=Leyline Gloves, head=Herculean Helm, left_ear=Enchntr. Earring +1, left_ring=Murky ring, legs=Rawhide Trousers, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Prolix Ring, waist=Chaac Belt
+sets.midcast.Diaga: back=Moonlight Cape, body=Dread Jupon, feet=Skulk. Poulaines +3, hands=Leyline Gloves, head=Herculean Helm, left_ear=Enchntr. Earring +1, left_ring=Murky ring, legs=Rawhide Trousers, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Prolix Ring, waist=Chaac Belt
+sets.midcast.FastRecast: back=Moonlight Cape, body=Dread Jupon, feet=Malignance Boots, hands=Leyline Gloves, head=Herculean Helm, left_ear=Enchntr. Earring +1, left_ring=Murky ring, legs=Rawhide Trousers, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Prolix Ring, waist=Tempus Fugit
+sets.midcast.RA: back=Toutatis's Cape, body=Malignance Tabard, feet=Malignance Boots, hands=Malignance Gloves, head=Malignance Chapeau, left_ear=Telos Earring, left_ring=Apate Ring, legs=Malignance Tights, neck=Iskur Gorget, right_ear=Enervating Earring, right_ring=Regal Ring, waist=Chaac Belt
+sets.midcast.RA.Acc: back=Toutatis's Cape, body=Malignance Tabard, feet=Malignance Boots, hands=Malignance Gloves, head=Malignance Chapeau, left_ear=Telos Earring, left_ring=Apate Ring, legs=Malignance Tights, neck=Iskur Gorget, right_ear=Enervating Earring, right_ring=Regal Ring, waist=Chaac Belt
+sets.midcast.Utsusemi: back=Mujin Mantle, body=Dread Jupon, feet=Malignance Boots, hands=Leyline Gloves, head=Herculean Helm, left_ear=Enchntr. Earring +1, left_ring=Murky ring, legs=Rawhide Trousers, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Prolix Ring, waist=Tempus Fugit
+sets.midcast["Bio II"]: back=Moonlight Cape, body=Dread Jupon, feet=Skulk. Poulaines +3, hands=Leyline Gloves, head=Herculean Helm, left_ear=Enchntr. Earring +1, left_ring=Murky ring, legs=Rawhide Trousers, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Prolix Ring, waist=Chaac Belt
+sets.midcast["Dia II"]: back=Moonlight Cape, body=Dread Jupon, feet=Skulk. Poulaines +3, hands=Leyline Gloves, head=Herculean Helm, left_ear=Enchntr. Earring +1, left_ring=Murky ring, legs=Rawhide Trousers, neck=Voltsurge Torque, right_ear=Loquac. Earring, right_ring=Prolix Ring, waist=Chaac Belt
+sets.precast.FC: back=Moonbeam Cape, body=Malignance Tabard, feet=Malignance Boots, hands=Leyline Gloves, head=Herculean Helm, left_ear=Sherida Earring, left_ring=Murky ring, legs=Herculean Trousers, neck=Loricate torque +1, right_ear=Skulk. Earring +1, right_ring=Weather. Ring, waist=Sailfi Belt +1
+sets.precast.FC.Utsusemi: back=Moonbeam Cape, body=Passion Jacket, feet=Malignance Boots, hands=Leyline Gloves, head=Herculean Helm, left_ear=Sherida Earring, left_ring=Murky ring, legs=Herculean Trousers, neck=Magoraga Beads, right_ear=Skulk. Earring +1, right_ring=Weather. Ring, waist=Sailfi Belt +1
+sets.precast.JA.Accomplice: head=Skulker's Bonnet
+sets.precast.JA.Collaborator: head=Skulker's Bonnet
+sets.precast.JA.Conspirator: body=Skulker's Vest
+sets.precast.JA.Despoil: feet=Skulk. Poulaines +3, legs=Skulker's Culottes
+sets.precast.JA.Hide: body=Pillager's Vest +3
+sets.precast.JA.Provoke: feet=Skulk. Poulaines +3, waist=Chaac Belt
+sets.precast.JA["Animated Flourish"]: feet=Skulk. Poulaines +3, waist=Chaac Belt
+sets.precast.JA["Perfect Dodge"]: hands=Plunderer's Armlets +1
+sets.precast.JA["Trick Attack"]: hands=Pill. Armlets +3
+sets.precast.JA["Violent Flourish"]: ammo=C. Palug Stone, back=Toutatis's Cape, body=Malignance Tabard, feet=Malignance Boots, hands=Malignance Gloves, head=Malignance Chapeau, left_ear=Digni. Earring, left_ring=Ramuh Ring +1, legs=Malignance Tights, neck=Combatant's Torque, right_ear=Odr Earring, right_ring=Ramuh Ring +1, waist=Olseni Belt
+sets.precast.Step: ammo=C. Palug Stone, back=Toutatis's Cape, body=Malignance Tabard, feet=Malignance Boots, hands=Malignance Gloves, head=Malignance Chapeau, left_ear=Mache Earring +1, left_ring=Ramuh Ring +1, legs=Malignance Tights, neck=Combatant's Torque, right_ear=Odr Earring, right_ring=Ramuh Ring +1, waist=Olseni Belt
+sets.precast.WS: back=Null shawl, body=Nyame Mail, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Iskur Gorget, right_ear=Skulk. Earring +1, right_ring=Epona's Ring, waist=Sailfi Belt +1
+sets.precast.WS.Acc: back=Null shawl, body=Meg. Cuirie +2, feet=Malignance Boots, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Mache Earring +1, left_ring=Cornelia's Ring, legs=Meg. Chausses +2, neck=Combatant's Torque, right_ear=Odr Earring, right_ring=Epona's Ring, waist=Olseni Belt
+sets.precast.WS.Evisceration: back=Null shawl, body=Nyame Mail, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Iskur Gorget, right_ear=Skulk. Earring +1, right_ring=Epona's Ring, waist=Sailfi Belt +1
+sets.precast.WS.Evisceration.Acc: ammo=Yetshila +1, back=Null shawl, body=Sayadio's Kaftan, feet=Mummu Gamash. +2, hands=Mummu Wrists +2, head=Mummu Bonnet +2, left_ear=Mache Earring +1, left_ring=Begrudging Ring, legs=Mummu Kecks +2, neck=Fotia Gorget, right_ear=Odr Earring, right_ring=Epona's Ring, waist=Fotia Belt
+sets.precast.WS.Proc: ammo=Yamarang, back=Ground. Mantle +1, body=Malignance Tabard, feet=Malignance Boots, hands=Malignance Gloves, head=Malignance Chapeau, left_ear=Digni. Earring, left_ring=Varar Ring +1, legs=Malignance Tights, neck=Voltsurge Torque, right_ear=Heartseeker Earring, right_ring=Varar Ring +1, waist=Olseni Belt
+sets.precast.WS["Aeolian Edge"]: ammo=Seeth. Bomblet +1, back=Toutatis's Cape, body=Nyame Mail, feet=Herculean Boots, hands=Nyame Gauntlets, head=Herculean Helm, left_ear=Friomisi Earring, left_ring=Metamor. Ring +1, legs=Nyame Flanchard, neck=Baetyl Pendant, right_ear=Crematio Earring, right_ring=Shiva Ring +1, waist=Chaac Belt
+sets.precast.WS["Aeolian Edge"].TH: ammo=Seeth. Bomblet +1, back=Toutatis's Cape, body=Nyame Mail, feet=Skulk. Poulaines +3, hands=Nyame Gauntlets, head=Herculean Helm, left_ear=Friomisi Earring, left_ring=Metamor. Ring +1, legs=Nyame Flanchard, neck=Baetyl Pendant, right_ear=Crematio Earring, right_ring=Shiva Ring +1, waist=Chaac Belt
+sets.precast.WS["Empyreal Arrow"]: back=Toutatis's Cape, body=Malignance Tabard, feet=Malignance Boots, hands=Malignance Gloves, head=Pill. Bonnet +3, left_ear=Telos Earring, left_ring=Apate Ring, legs=Malignance Tights, neck=Fotia Gorget, right_ear=Enervating Earring, right_ring=Regal Ring, waist=Fotia Belt
+sets.precast.WS["Last Stand"]: back=Toutatis's Cape, body=Malignance Tabard, feet=Malignance Boots, hands=Malignance Gloves, head=Pill. Bonnet +3, left_ear=Telos Earring, left_ring=Apate Ring, legs=Malignance Tights, neck=Fotia Gorget, right_ear=Enervating Earring, right_ring=Regal Ring, waist=Fotia Belt
+sets.precast.WS["Mandalic Stab"]: back=Toutatis's Cape, body=Meg. Cuirie +2, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Caro Necklace, right_ear=Ishvara Earring, right_ring=Epona's Ring, waist=Sailfi Belt +1
+sets.precast.WS["Mandalic Stab"].Acc: back=Toutatis's Cape, body=Meg. Cuirie +2, feet=Malignance Boots, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Cornelia's Ring, legs=Meg. Chausses +2, neck=Combatant's Torque, right_ear=Odr Earring, right_ring=Epona's Ring, waist=Olseni Belt
+sets.precast.WS["Mandalic Stab"].SA: ammo=Yetshila +1, back=Toutatis's Cape, body=Meg. Cuirie +2, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Adhemar Bonnet +1, left_ear=Moonshade Earring, left_ring=Cornelia's Ring, legs=Pill. Culottes +3, neck=Caro Necklace, right_ear=Ishvara Earring, right_ring=Epona's Ring, waist=Sailfi Belt +1
+sets.precast.WS["Mandalic Stab"].SATA: ammo=Yetshila +1, back=Toutatis's Cape, body=Meg. Cuirie +2, feet=Nyame Sollerets, hands=Pill. Armlets +3, head=Adhemar Bonnet +1, left_ear=Moonshade Earring, left_ring=Cornelia's Ring, legs=Pill. Culottes +3, neck=Caro Necklace, right_ear=Ishvara Earring, right_ring=Epona's Ring, waist=Sailfi Belt +1
+sets.precast.WS["Mandalic Stab"].TA: ammo=Yetshila +1, back=Toutatis's Cape, body=Meg. Cuirie +2, feet=Nyame Sollerets, hands=Pill. Armlets +3, head=Adhemar Bonnet +1, left_ear=Moonshade Earring, left_ring=Cornelia's Ring, legs=Pill. Culottes +3, neck=Caro Necklace, right_ear=Ishvara Earring, right_ring=Epona's Ring, waist=Sailfi Belt +1
+sets.precast.WS["Rudra's Storm"]: back=Toutatis's Cape, body=Nyame Mail, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Caro Necklace, right_ear=Odr Earring, right_ring=Epona's Ring, waist=Sailfi Belt +1
+sets.precast.WS["Rudra's Storm"].Acc: back=Toutatis's Cape, body=Meg. Cuirie +2, feet=Malignance Boots, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Cornelia's Ring, legs=Meg. Chausses +2, neck=Combatant's Torque, right_ear=Odr Earring, right_ring=Epona's Ring, waist=Olseni Belt
+sets.precast.WS["Rudra's Storm"].DT: back=Toutatis's Cape, body=Nyame Mail, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Murky ring, legs=Nyame Flanchard, neck=Loricate Torque +1, right_ear=Odr Earring, right_ring=Dark Ring, waist=Sailfi Belt +1
+sets.precast.WS["Rudra's Storm"].SA: ammo=Yetshila +1, back=Toutatis's Cape, body=Meg. Cuirie +2, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Cornelia's Ring, legs=Pill. Culottes +3, neck=Caro Necklace, right_ear=Odr Earring, right_ring=Epona's Ring, waist=Sailfi Belt +1
+sets.precast.WS["Rudra's Storm"].SATA: ammo=Yetshila +1, back=Toutatis's Cape, body=Meg. Cuirie +2, feet=Nyame Sollerets, hands=Pill. Armlets +3, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Cornelia's Ring, legs=Pill. Culottes +3, neck=Caro Necklace, right_ear=Odr Earring, right_ring=Epona's Ring, waist=Sailfi Belt +1
+sets.precast.WS["Rudra's Storm"].TA: ammo=Yetshila +1, back=Toutatis's Cape, body=Meg. Cuirie +2, feet=Nyame Sollerets, hands=Pill. Armlets +3, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Cornelia's Ring, legs=Pill. Culottes +3, neck=Caro Necklace, right_ear=Odr Earring, right_ring=Epona's Ring, waist=Sailfi Belt +1
+sets.precast.WS["Savage Blade"]: ammo=Oshasha's Treatise, back=Moonbeam Cape, body=Nyame Mail, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Telos Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Rep. Plat. Medal, right_ear=Moonshade Earring, right_ring=Epona's Ring, waist=Sailfi Belt +1
+sets.precast.WS["Savage Blade"].Acc: back=Toutatis's Cape, body=Meg. Cuirie +2, feet=Malignance Boots, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Cornelia's Ring, legs=Meg. Chausses +2, neck=Combatant's Torque, right_ear=Odr Earring, right_ring=Epona's Ring, waist=Olseni Belt
+sets.precast.WS["Savage Blade"].DT: ammo=Oshasha's Treatise, back=Moonbeam Cape, body=Nyame Mail, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Telos Earring, left_ring=Murky ring, legs=Nyame Flanchard, neck=Loricate Torque +1, right_ear=Moonshade Earring, right_ring=Dark Ring, waist=Sailfi Belt +1
+sets.precast.WS["Savage Blade"].SA: ammo=Yetshila +1, back=Moonbeam Cape, body=Meg. Cuirie +2, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Telos Earring, left_ring=Cornelia's Ring, legs=Pill. Culottes +3, neck=Rep. Plat. Medal, right_ear=Moonshade Earring, right_ring=Epona's Ring, waist=Sailfi Belt +1
+sets.precast.WS["Savage Blade"].SATA: ammo=Yetshila +1, back=Moonbeam Cape, body=Meg. Cuirie +2, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Telos Earring, left_ring=Cornelia's Ring, legs=Pill. Culottes +3, neck=Rep. Plat. Medal, right_ear=Moonshade Earring, right_ring=Epona's Ring, waist=Sailfi Belt +1
+sets.precast.WS["Savage Blade"].TA: ammo=Yetshila +1, back=Moonbeam Cape, body=Meg. Cuirie +2, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Telos Earring, left_ring=Cornelia's Ring, legs=Pill. Culottes +3, neck=Rep. Plat. Medal, right_ear=Moonshade Earring, right_ring=Epona's Ring, waist=Sailfi Belt +1
+sets.precast.WS["Shark Bite"]: back=Toutatis's Cape, body=Meg. Cuirie +2, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Cornelia's Ring, legs=Nyame Flanchard, neck=Caro Necklace, right_ear=Ishvara Earring, right_ring=Epona's Ring, waist=Sailfi Belt +1
+sets.precast.WS["Shark Bite"].Acc: back=Toutatis's Cape, body=Meg. Cuirie +2, feet=Malignance Boots, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Cornelia's Ring, legs=Meg. Chausses +2, neck=Combatant's Torque, right_ear=Odr Earring, right_ring=Epona's Ring, waist=Olseni Belt
+sets.precast.WS["Shark Bite"].SA: ammo=Yetshila +1, back=Toutatis's Cape, body=Meg. Cuirie +2, feet=Nyame Sollerets, hands=Nyame Gauntlets, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Cornelia's Ring, legs=Pill. Culottes +3, neck=Caro Necklace, right_ear=Ishvara Earring, right_ring=Epona's Ring, waist=Sailfi Belt +1
+sets.precast.WS["Shark Bite"].SATA: ammo=Yetshila +1, back=Toutatis's Cape, body=Meg. Cuirie +2, feet=Nyame Sollerets, hands=Pill. Armlets +3, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Cornelia's Ring, legs=Pill. Culottes +3, neck=Caro Necklace, right_ear=Ishvara Earring, right_ring=Epona's Ring, waist=Sailfi Belt +1
+sets.precast.WS["Shark Bite"].TA: ammo=Yetshila +1, back=Toutatis's Cape, body=Meg. Cuirie +2, feet=Nyame Sollerets, hands=Pill. Armlets +3, head=Nyame Helm, left_ear=Moonshade Earring, left_ring=Cornelia's Ring, legs=Pill. Culottes +3, neck=Caro Necklace, right_ear=Ishvara Earring, right_ring=Epona's Ring, waist=Sailfi Belt +1
+sets.precast.Waltz: ammo=Yamarang, back=Moonlight Cape, body=Herculean Vest, feet=Herculean Boots, hands=Herculean Gloves, head=Mummu Bonnet +2, left_ear=Enchntr. Earring +1, left_ring=Murky ring, legs=Dashing Subligar, neck=Unmoving Collar +1, right_ear=Handler's Earring +1, right_ring=Valseur's Ring, waist=Chaac Belt
+sets.weapons.Aeneas: main=Crepuscular knife, sub=Ternion Dagger +1
+sets.weapons.Aeolian: main=Malevolence, sub=Malevolence
+sets.weapons.Bow: ammo=Chapuli Arrow, main=Aeneas, range=Kaja Bow, sub=Kustawi +1
+sets.weapons.Evisceration: main=Tauret, sub=Sandung
+sets.weapons.Farming: ammo=Coiste Bodhar, main=Gleti's knife, sub=Crepuscular knife
+sets.weapons.ProcWeapons: main=Blurred Knife +1, sub=Atoyac
+sets.weapons.Savage: main=Naegling, sub=Ternion Dagger +1
+sets.weapons.SwordThrowing: main=Naegling, range=Raider's Bmrng., sub=Gleti's Knife
+sets.weapons.Throwing: main=Aeneas, range=Raider's Bmrng., sub=Gleti's Knife
