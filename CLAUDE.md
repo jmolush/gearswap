@@ -20,6 +20,7 @@ but less geared), **Domitius** (BRD and basic jobs). Upstream compatibility is n
 - Every delayed Lua callback goes through `core.schedule` (cancelled on unload: a stray callback can close the client).
 - SCH chains never send two chat inputs in the same frame (`sc_step` spacing).
 - **Never deploy to the live Windower folder without the user saying so.** Treat the user's PC as view-only unless asked.
+- The simulator's string.format is Windower-strict (nil in %s errors). Keep it that way.
 - Before every commit: `tools/sim/test.sh` (all pass), `tools/sim/run_all.sh src <dir>` (0 errors),
   `tools/sim/compare.py <old> <new>` (only intended changes), `tools/sim/check_items.py <dir> <res>` (0 problems).
 
@@ -42,8 +43,8 @@ In game: `//gs reload` after deploying.
 
 ## Status (2026-12-12)
 Done: port to Selindrile HEAD, Phases 0-2, F9 model, SCH crash fixes, COR/RNG ranged engine, item-name fixes.
-Live on creationist (main PC): deploy `deploy-20261212-170145` = commit `2a7b2dd`.
-Live on alacrious (multibox/test machine): deploy `deploy-20261213-035756` = commit `5b90573` (same code as `13b72dd`).
+Live on creationist (main PC): deploy `deploy-20261212-170145` = commit `2a7b2dd` (has the COR display error fixed in `933c427`; redeploy needed).
+Live on alacrious (multibox/test machine): deploy `deploy-20261213-040203` = commit `933c427`.
 alacrious clone: `C:\Users\jmolu\OneDrive\Desktop\_CLAUDE\gearswap`; Windower: `C:\Program Files (x86)\Windower`.
 
 ## Next
