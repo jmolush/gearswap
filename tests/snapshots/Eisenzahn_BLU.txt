@@ -78,7 +78,6 @@ bind @m gs c mount Omega
 bind ^` input /ja "Chain Affinity" <me>
 bind @` input /ja "Efflux" <me>
 bind !` input /ja "Burst Affinity" <me>
-bind ^@!` gs c cycle SkillchainMode
 bind ^backspace input /ja "Unbridled Learning" <me>;wait 1;input /ja "Diffusion" <me>;wait 2;input /ma "Mighty Guard" <me>
 bind !backspace input /ja "Unbridled Learning" <me>;wait 1;input /ja "Diffusion" <me>;wait 2;input /ma "Carcharian Verve" <me>
 bind @backspace input /ja "Convergence" <me>

@@ -48,5 +48,5 @@ modes, gear, macro book and lockstyle.
 - New: a job's keys are unbound when the job unloads (job change, `//gs reload` rebinds them). Before, gear-file
   binds stayed live on the next job until something rebound the key.
 - Alts now get the job's keys too (they had none, having no gear files).
-- Already so before the move: BLU binds Ctrl+Win+Alt+` twice (SkillchainMode, then MagicBurstMode), so only
-  MagicBurstMode is on that key.
+- BLU used to bind Ctrl+Win+Alt+` twice (SkillchainMode, then MagicBurstMode); only MagicBurstMode ever
+  worked. The user chose MagicBurstMode, so the SkillchainMode bind is gone (`gs c cycle SkillchainMode` still works).
