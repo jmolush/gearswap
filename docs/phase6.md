@@ -32,8 +32,21 @@ if that level has it: [weapon][mode], [weapon], [mode], base, the same order as 
 against the old ladder for 108 combinations of gear-file shape, weapon, mode and aftermath. RNG Camouflage
 and COR Triple Shot use the same lookup. Gear files need no change.
 
-## Not done: gear files to pure data
-Gear files still hold the key binds (645 lines across 66 files). They are identical on Eisenzahn, Regelinda
-and Domitius for every job, so they could move into the job files with no change in behaviour, leaving gear
-files with sets, macro book and lockstyle. That rewrites every gear file, including ones edited by hand, so
-it waits for the user's go (as a migration, `tools/migrations/m003_binds_to_jobs.py`).
+## Key binds: job files, not gear files
+The key binds (214 per character, identical on Eisenzahn, Regelinda and Domitius for every job) moved out of
+the gear files into `job_binds()` in each job file (migration `m003_binds_to_jobs.py`). Gear files now hold
+modes, gear, macro book and lockstyle.
+
+- `job_binds()` runs where the gear-file binds used to: after `job_setup`, before the gear file's
+  `character_user_job_setup`, and before GSX's own binds (F9, Ctrl+Alt+F9 ...). Every character x job sends
+  the same binds in the same order as before (checked on all 66 snapshots; only DRG and PUP's macro-book
+  command now comes after the binds instead of before, which changes nothing).
+- To change a key for one character, bind it in that character's gear file (`character_user_job_setup`): it
+  runs after `job_binds`, so it wins. The migration only removes a gear-file bind that the job file has
+  word for word, so a character-specific bind is never lost (also for a character added later from an
+  older copy).
+- New: a job's keys are unbound when the job unloads (job change, `//gs reload` rebinds them). Before, gear-file
+  binds stayed live on the next job until something rebound the key.
+- Alts now get the job's keys too (they had none, having no gear files).
+- Already so before the move: BLU binds Ctrl+Win+Alt+` twice (SkillchainMode, then MagicBurstMode), so only
+  MagicBurstMode is on that key.

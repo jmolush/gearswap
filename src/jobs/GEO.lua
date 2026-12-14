@@ -81,6 +81,22 @@ function job_setup()
 	init_job_states({"Capacity","AutoFoodMode","AutoTrustMode","AutoWSMode","AutoNukeMode","AutoShadowMode","AutoStunMode","AutoDefenseMode"},{"AutoBuffMode","AutoRuneMode","Weapons","OffenseMode","WeaponskillMode","IdleMode","Passive","RuneElement","RecoverMode","ElementalMode","CastingMode","TreasureMode",})
 end
 
+-- Key binds for this job, the same on every character (moved here from the gear files). They run after
+-- job_setup and before the gear file's character_user_job_setup, where they used to be, so a gear file can
+-- still bind a key there to change it for one character. GSX unbinds these keys when the job unloads.
+function job_binds()
+	send_command('bind ^` gs c cycle ElementalMode')
+	send_command('bind !` input /ja "Full Circle" <me>')
+	send_command('bind @f8 gs c toggle AutoNukeMode')
+	send_command('bind @` gs c cycle MagicBurstMode')
+	send_command('bind @f10 gs c cycle RecoverMode')
+	send_command('bind ^backspace input /ja "Entrust" <me>')
+	send_command('bind !backspace input /ja "Life Cycle" <me>')
+	send_command('bind @backspace input /ma "Sleep II" <t>')
+	send_command('bind ^delete input /ma "Aspir III" <t>')
+	send_command('bind @delete input /ma "Sleep" <t>')
+end
+
 -------------------------------------------------------------------------------------------------------------------
 -- Job-specific hooks for standard casting events.
 -------------------------------------------------------------------------------------------------------------------

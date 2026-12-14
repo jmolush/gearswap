@@ -17,25 +17,6 @@ function character_user_job_setup()
 	gear.fastcast_jse_back = {name="Rudianos's Mantle",augments={'INT+20','Eva.+20 /Mag. Eva.+20','Mag. Evasion+10','"Fast Cast"+10',}}
 	gear.enmity_jse_back = {name="Rudianos's Mantle",augments={'HP+60','Eva.+20 /Mag. Eva.+20','Enmity+10','Spell interruption rate down-10%',}}
 
-	-- Additional local binds
-	send_command('bind !` gs c SubJobEnmity')
-	send_command('bind ^backspace input /ja "Shield Bash" <t>')
-	send_command('bind @backspace input /ja "Cover" <stpt>')
-	send_command('bind !backspace input /ja "Sentinel" <me>')
-	send_command('bind @= input /ja "Chivalry" <me>')
-	send_command('bind != input /ja "Palisade" <me>')
-	send_command('bind ^delete input /ja "Provoke" <stnpc>')
-	send_command('bind !delete input /ma "Cure IV" <stal>')
-	send_command('bind @delete input /ma "Flash" <stnpc>')
-    send_command('bind !f11 gs c cycle ExtraDefenseMode')
-	send_command('bind @` gs c cycle RuneElement')
-	send_command('bind ^pause gs c cycle AutoRuneMode')
-	send_command('bind ^q gs c set IdleMode Kiting')
-	send_command('bind !q gs c set IdleMode PDT')
-	send_command('bind @f8 gs c toggle AutoTankMode')
-	send_command('bind @f10 gs c toggle TankAutoDefense')
-	send_command('bind ^@!` gs c cycle SkillchainMode')
-	
     select_default_macro_book()
     update_defense_mode()
 end

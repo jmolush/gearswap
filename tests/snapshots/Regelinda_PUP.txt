@@ -75,10 +75,10 @@ bind ^t gs c cycle treasuremode
 bind !t input /target <bt>
 bind ^o fillmode
 bind @m gs c mount Omega
-@input /macro book 20;wait 2;input /macro set 2
 bind @` gs c cycle SkillchainMode
 bind @f8 gs c toggle AutoPuppetMode
 bind @f7 gs c toggle AutoRepairMode
+@input /macro book 20;wait 2;input /macro set 2
 bind f9 gs c cycle PrimaryMode
 bind ^!f9 gs c cycle PDLMode
 

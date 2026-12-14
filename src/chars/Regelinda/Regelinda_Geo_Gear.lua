@@ -24,18 +24,6 @@ function character_user_job_setup()
 	autoindi = "Haste"
 	autogeo = "Frailty"
 	
-	-- Additional local binds
-	send_command('bind ^` gs c cycle ElementalMode')
-	send_command('bind !` input /ja "Full Circle" <me>')
-	send_command('bind @f8 gs c toggle AutoNukeMode')
-	send_command('bind @` gs c cycle MagicBurstMode')
-	send_command('bind @f10 gs c cycle RecoverMode')
-	send_command('bind ^backspace input /ja "Entrust" <me>')
-	send_command('bind !backspace input /ja "Life Cycle" <me>')
-	send_command('bind @backspace input /ma "Sleep II" <t>')
-	send_command('bind ^delete input /ma "Aspir III" <t>')
-	send_command('bind @delete input /ma "Sleep" <t>')
-	
 	indi_duration = 290
 	
 	select_default_macro_book()

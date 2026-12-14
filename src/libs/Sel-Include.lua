@@ -389,6 +389,8 @@ function init_include()
 		user_job_setup()
 	end
 	
+	run_job_binds()
+
 	if character_user_job_setup then
 		character_user_job_setup()
 	end
@@ -679,6 +681,35 @@ function global_unload()
 	if clear_job_states then
 		clear_job_states()
 	end
+	unbind_job_keys()
+end
+
+-- GSX: the job's own key binds (job_binds in the job file, moved there from the gear files). Run where the
+-- gear-file binds used to run (after job_setup, before character_user_job_setup), so the order of binds is
+-- unchanged and a gear file can still override a key. The keys are remembered and unbound when the job
+-- unloads, so one job's keys don't stay bound on the next job.
+function run_job_binds()
+	job_bound_keys = nil
+	if not job_binds then return end
+	job_bound_keys = {}
+	local send = send_command
+	send_command = function(cmd, ...)
+		local key = type(cmd) == 'string' and cmd:match('^%s*bind%s+(%S+)')
+		if key and not job_bound_keys[key] then
+			job_bound_keys[key] = true
+			job_bound_keys[#job_bound_keys + 1] = key
+		end
+		return send(cmd, ...)
+	end
+	local ok, err = pcall(job_binds)
+	send_command = send
+	if not ok then error(err, 0) end
+end
+
+function unbind_job_keys()
+	if not job_bound_keys then return end
+	for _, key in ipairs(job_bound_keys) do send_command('unbind '..key) end
+	job_bound_keys = nil
 end
 
 -------------------------------------------------------------------------------------------------------------------
@@ -2297,6 +2328,8 @@ function sub_job_change(newSubjob, oldSubjob)
 		user_job_setup()
 	end
 	
+	run_job_binds()
+
 	if character_user_job_setup then
 		character_user_job_setup()
 	end

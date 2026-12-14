@@ -70,6 +70,17 @@ function job_setup()
 	init_job_states({"Capacity","AutoFoodMode","AutoTrustMode","AutoWSMode","AutoNukeMode","ElementalWheel","AutoJumpMode","AutoShadowMode","AutoStunMode","AutoDefenseMode"},{"AutoBuffMode","AutoSambaMode","AutoRuneMode","Weapons","OffenseMode","WeaponskillMode","Stance","IdleMode","Passive","RuneElement","ElementalMode","CastingMode","TreasureMode",})
 end
 
+-- Key binds for this job, the same on every character (moved here from the gear files). They run after
+-- job_setup and before the gear file's character_user_job_setup, where they used to be, so a gear file can
+-- still bind a key there to change it for one character. GSX unbinds these keys when the job unloads.
+function job_binds()
+	send_command('bind ^` input /ja "Innin" <me>')
+	send_command('bind !` input /ja "Yonin" <me>')
+	send_command('bind @` gs c cycle SkillchainMode')
+	send_command('bind !r gs c set WeaponskillMode Proc;;gs c set CastingMode Proc;gs c update')
+	send_command('bind ^r gs c weapons Default;gs c set WeaponskillMode Normal;gs c set CastingMode Normal;gs c update')
+end
+
 -------------------------------------------------------------------------------------------------------------------
 -- Job-specific hooks for standard casting events.
 -------------------------------------------------------------------------------------------------------------------

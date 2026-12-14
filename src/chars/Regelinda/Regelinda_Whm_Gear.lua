@@ -13,23 +13,6 @@ function character_user_job_setup()
 	gear.obi_high_nuke_waist = "Yamabuki-no-Obi"
 	gear.obi_nuke_back = "Toro Cape"
 
-		-- Additional local binds
-	send_command('bind ^` input /ma "Arise" <t>')
-	send_command('bind !` input /ja "Penury" <me>')
-	send_command('bind @` gs c cycle MagicBurstMode')
-	send_command('bind ^@!` gs c toggle AutoCaress')
-	send_command('bind ^backspace input /ja "Sacrosanctity" <me>')
-	send_command('bind @backspace input /ma "Aurora Storm" <me>')
-	send_command('bind !pause gs c toggle AutoSubMode') --Automatically uses sublimation.
-	send_command('bind !backspace input /ja "Accession" <me>')
-	send_command('bind != input /ja "Sublimation" <me>')
-	send_command('bind ^delete input /ja "Dark Arts" <me>')
-	send_command('bind !delete input /ja "Addendum: Black" <me>')
-	send_command('bind @delete input /ja "Manifestation" <me>')
-	send_command('bind ^\\\\ input /ma "Protectra V" <me>')
-	send_command('bind @\\\\ input /ma "Shellra V" <me>')
-	send_command('bind !\\\\ input /ma "Reraise IV" <me>')
-
     select_default_macro_book()
 end
 

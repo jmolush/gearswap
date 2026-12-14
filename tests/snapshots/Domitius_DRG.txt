@@ -75,12 +75,12 @@ bind ^t gs c cycle treasuremode
 bind !t input /target <bt>
 bind ^o fillmode
 bind @m gs c mount Omega
-@input /macro book 13;wait 2;input /macro set 3
 bind ^` input /ja "Hasso" <me>
 bind !` input /ja "Seigan" <me>
 bind ^f11 gs c cycle MagicalDefenseMode
 bind @f7 gs c toggle AutoJumpMode
 bind @` gs c cycle SkillchainMode
+@input /macro book 13;wait 2;input /macro set 3
 bind f9 gs c cycle PrimaryMode
 bind ^!f9 gs c cycle PDLMode
 

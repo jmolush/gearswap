@@ -17,20 +17,6 @@ function character_user_job_setup()
 	gear.da_jse_back = {name="Toutatis's Cape", augments={'DEX+20','Accuracy+20 Attack+20','"Dbl.Atk."+10',}}
 	gear.wsd_jse_back = {name="Toutatis's Cape", augments={'DEX+20','Accuracy+20 Attack+20','Weapon skill damage +10%',}}
 
-    -- Additional local binds
-    send_command('bind ^` input /ja "Flee" <me>')
-    send_command('bind !` input /ra <t>')
-	send_command('bind @` gs c cycle SkillchainMode')
-	send_command('bind @f10 gs c toggle AmbushMode')
-	send_command('bind ^backspace input /item "Thief\'s Tools" <t>')
-	send_command('bind ^q gs c weapons ProcWeapons;gs c set WeaponSkillMode proc;')
-	send_command('bind !q gs c weapons SwordThrowing')
-	send_command('bind !backspace input /ja "Hide" <me>')
-	send_command('bind ^r gs c weapons Default;gs c set WeaponSkillMode match') --Requips weapons and gear.
-	send_command('bind !r gs c weapons MagicWeapons')
-	send_command('bind ^\\\\ input /ja "Despoil" <t>')
-	send_command('bind !\\\\ input /ja "Mug" <t>')
-
     select_default_macro_book()
 end
 

@@ -12,11 +12,6 @@ function character_user_job_setup()
 	state.Passive = M{['description'] = 'Passive Mode','None','MP','Twilight'}
 	state.DrainSwapWeaponMode = M{'Always','Never','300','1000'}
 
-	-- Additional local binds
-	send_command('bind ^` input /ja "Hasso" <me>')
-	send_command('bind !` input /ja "Seigan" <me>')
-	send_command('bind @` gs c cycle SkillchainMode')
-	
 	select_default_macro_book()
 end
 

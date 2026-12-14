@@ -84,6 +84,30 @@ function job_setup()
 	init_job_states({"Capacity","AutoFoodMode","AutoTrustMode","AutoWSMode","AutoNukeMode","AutoShadowMode","AutoStunMode","AutoDefenseMode"},{"AutoBuffMode","AutoSambaMode","AutoRuneMode","Weapons","OffenseMode","WeaponskillMode","IdleMode","Passive","RuneElement","RecoverMode","ElementalMode","CastingMode","TreasureMode"})
 end
 
+-- Key binds for this job, the same on every character (moved here from the gear files). They run after
+-- job_setup and before the gear file's character_user_job_setup, where they used to be, so a gear file can
+-- still bind a key there to change it for one character. GSX unbinds these keys when the job unloads.
+function job_binds()
+	send_command('bind ^` gs c cycle ElementalMode')
+	send_command('bind @` gs c cycle MagicBurstMode')
+	send_command('bind ^@!` input /ja "Accession" <me>')
+	send_command('bind ^backspace input /ja "Saboteur" <me>')
+	send_command('bind !backspace input /ja "Spontaneity" <t>')
+	send_command('bind @backspace input /ja "Composure" <me>')
+	send_command('bind @f8 gs c toggle AutoNukeMode')
+	send_command('bind != input /ja "Penury" <me>')
+	send_command('bind @= input /ja "Parsimony" <me>')
+	send_command('bind ^delete input /ja "Dark Arts" <me>')
+	send_command('bind !delete input /ja "Addendum: Black" <me>')
+	send_command('bind @delete input /ja "Manifestation" <me>')
+	send_command('bind ^\\\\ input /ma "Protect V" <t>')
+	send_command('bind @\\\\ input /ma "Shell V" <t>')
+	send_command('bind !\\\\ input /ma "Reraise" <me>')
+	send_command('bind @f10 gs c cycle RecoverMode')
+	send_command('bind ^r gs c set skipprocweapons true;gs c reset weaponskillmode;gs c weapons Default;gs c set unlockweapons false')
+	send_command('bind !r gs c set skipprocweapons true;gs c reset weaponskillmode;gs c set weapons none')
+end
+
 -------------------------------------------------------------------------------------------------------------------
 -- Job-specific hooks for standard casting events.
 -------------------------------------------------------------------------------------------------------------------

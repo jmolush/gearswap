@@ -10,7 +10,8 @@ Alts **Alacrious, Guinanlore, Santaria** (`tools/characters.txt`) have no gear: 
 - `src/libs/` → `Windower/addons/GearSwap/libs/` (Sel-* framework, plus our core: `GSX-Core.lua` runtime,
   `GSX-Modes.lua` and `GSX-Ranged.lua` feature modules it includes)
 - `addons/<Name>/` → `Windower/addons/<Name>/` (ClaudeBridge), deployed by the same script
-- `src/jobs/` → `GearSwap/data/` (job logic: `SCH.lua`, `COR.lua`, ...)
+- `src/jobs/` → `GearSwap/data/` (job logic: `SCH.lua`, `COR.lua`, ...; each job's key binds in `job_binds()`,
+  run before the gear file's `character_user_job_setup` and unbound on job unload)
 - `src/chars/<Char>/` → `GearSwap/data/<Char>/` (gear files `<Char>_<Job>_Gear.lua`, globals, items)
 - `src/chars/User/User-Globals.lua` loads `GSX-Core.lua`
 - `archive/` old exports, never deployed. `docs/` write-ups. `tests/` simulator scenarios,
@@ -69,7 +70,7 @@ Done: port to Selindrile HEAD, Phases 0-2, F9 model, SCH crash fixes, COR/RNG ra
 GSX rename + multi-character tooling (alts load blank, contract, migrations, char.py, deploy.bat),
 Phase 3 SCH (`docs/sch-phase3.md`), ClaudeBridge 1.1 (registry, contract tests, AH loop), Phase 4 WAR/BRD
 (`docs/phase4.md`), Phase 5 Geomancer PDL + haste/DW tiers (`docs/phase5.md`), Phase 6 resolver trail +
-ranged lookup (`docs/phase6.md`).
+ranged lookup + key binds moved from gear files to job files (m003, `docs/phase6.md`).
 Live on creationist (main PC): deploy `deploy-20261212-170145` = commit `2a7b2dd` (has the COR display error fixed in `933c427`; redeploy needed).
 Live on alacrious (multibox/test machine): deploy `deploy-20261213-234924` = commit `03e8902` (everything above,
 Phases 3-6, ClaudeBridge 1.1.0, the /warp use-item fix (confirmed working in game) and the gs c why path fix). In game after it: `//gs reload` on each character and
@@ -82,9 +83,6 @@ alacrious clone: `C:\Users\jmolu\OneDrive\Desktop\_CLAUDE\gearswap`; Windower: `
 
 ## Next
 - **Test** SCH Phase 3 in Sortie on Eisenzahn (deployed 2026-12-13).
-- **Gear files to pure data (Phase 6, waiting for the user's go):** move the key binds (645 lines, identical on
-  all three characters for every job) into the job files as migration `m003_binds_to_jobs.py`; gear files keep
-  sets, macro book and lockstyle. Rewrites every gear file, so ask first and carry live edits in before.
 - **SCH Sortie UI panel:** basic panel built (`gs c toggle SCPanel`); final design after testing.
 - **Phase 4 leftovers:** BRD Cheer duration from packet 0x063, per-song HUD timers.
 - **ClaudeBridge (built, 1.1):** allowlisted in-game command bridge on alacrious via a file mailbox, command registry

@@ -129,6 +129,21 @@ function job_setup()
 	init_job_states({"Capacity","AutoFoodMode","AutoTrustMode","AutoSongMode","AutoDummyMode","AutoWSMode","AutoNukeMode","AutoShadowMode","AutoStunMode","AutoDefenseMode"},{"AutoBuffMode","AutoSambaMode","AutoRuneMode","Weapons","OffenseMode","WeaponskillMode","IdleMode","Passive","RuneElement","ExtraSongsMode","CastingMode","CarnMode","TreasureMode",})
 end
 
+-- Key binds for this job, the same on every character (moved here from the gear files). They run after
+-- job_setup and before the gear file's character_user_job_setup, where they used to be, so a gear file can
+-- still bind a key there to change it for one character. GSX unbinds these keys when the job unloads.
+function job_binds()
+	send_command('bind ^` gs c cycle ExtraSongsMode')
+	send_command('bind !` input /ma "Chocobo Mazurka" <me>')
+	send_command('bind @` gs c cycle MagicBurstMode')
+	send_command('bind @f10 gs c cycle RecoverMode')
+	send_command('bind @f8 gs c toggle AutoNukeMode')
+	send_command('bind !r gs c weapons None;gs c update')
+	send_command('bind !q gs c weapons NukeWeapons;gs c update')
+	send_command('bind ^q gs c weapons Swords;gs c update')
+	send_command('bind !f7 gs c cycle CarnMode')
+end
+
 -------------------------------------------------------------------------------------------------------------------
 -- Job-specific hooks for standard casting events.
 -------------------------------------------------------------------------------------------------------------------

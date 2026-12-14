@@ -15,12 +15,6 @@ function character_user_job_setup()
 	gear.wsd_jse_back = {name="Andartia's Mantle", augments={'STR+20','Accuracy+20 Attack+20','Weapon skill damage +10%',}}
 	gear.da_jse_back = {name="Andartia's Mantle",augments={'DEX+20','Accuracy+20 Attack+20','"Dbl.Atk."+10',}}
 
-	send_command('bind ^` input /ja "Innin" <me>')
-	send_command('bind !` input /ja "Yonin" <me>')
-	send_command('bind @` gs c cycle SkillchainMode')
-	send_command('bind !r gs c set WeaponskillMode Proc;;gs c set CastingMode Proc;gs c update')
-	send_command('bind ^r gs c weapons Default;gs c set WeaponskillMode Normal;gs c set CastingMode Normal;gs c update')
-
 	utsusemi_cancel_delay = .3
 	utsusemi_ni_cancel_delay = .06
 

@@ -10,17 +10,6 @@ function character_user_job_setup()
     state.IdleMode:options('Normal')
 	state.Weapons:options('Masamune', 'ShiningOne', 'Dojikiri', 'DojiYoichi', 'Soboro', 'Prime')
 
-	
-    -- Additional local bindskeyb
-    send_command('bind ^` input /ja "Hasso" <me>')
-    send_command('bind !` input /ja "Seigan" <me>')
-	send_command('bind !backspace input /ja "Third Eye" <me>')
-	send_command('bind @` gs c cycle SkillchainMode')
-	send_command('bind !@^` gs c cycle Stance')
-	-- send_command('bind !- gs c set skipprocweapons false;gs c weapons ProcWeapon;gs c set WeaponskillMode Proc;gs c update')
-	send_command('bind ^r gs c set skipprocweapons true;gs c weapons Default;gs c set WeaponskillMode Normal;gs c update')
-	send_command('bind ^q gs c weapons Bow;gs c update')
-
     select_default_macro_book()
 end
 

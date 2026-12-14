@@ -14,12 +14,6 @@ function character_user_job_setup()
 
     select_default_macro_book()
 	
-	-- Additional local binds
-	send_command('bind ^` input /ja "Hasso" <me>')
-	send_command('bind !` input /ja "Seigan" <me>')
-	send_command('bind ^f11 gs c cycle MagicalDefenseMode')
-	send_command('bind @f7 gs c toggle AutoJumpMode')
-	send_command('bind @` gs c cycle SkillchainMode')
 end
 
 -- Define sets and vars used by this job file.

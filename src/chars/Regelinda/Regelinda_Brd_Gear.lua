@@ -19,17 +19,6 @@ function character_user_job_setup()
 	-- Set this to false if you don't want to use custom timers.
     state.UseCustomTimers = M(false, 'Use Custom Timers')
 	
-	-- Additional local binds
-    send_command('bind ^` gs c cycle ExtraSongsMode')
-	send_command('bind !` input /ma "Chocobo Mazurka" <me>')
-	send_command('bind @` gs c cycle MagicBurstMode')
-	send_command('bind @f10 gs c cycle RecoverMode')
-	send_command('bind @f8 gs c toggle AutoNukeMode')
-	send_command('bind !r gs c weapons None;gs c update')
-	send_command('bind !q gs c weapons NukeWeapons;gs c update')
-	send_command('bind ^q gs c weapons Swords;gs c update')
-	send_command('bind !f7 gs c cycle CarnMode')
-
 	select_default_macro_book()
 end
 

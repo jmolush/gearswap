@@ -12,26 +12,6 @@ function character_user_job_setup()
 	
 	state.ExtraDefenseMode = M{['description']='Extra Defense Mode','None','MP'}
 
-
-	-- Additional local binds
-	send_command('bind !` gs c SubJobEnmity')
-	send_command('bind @` gs c cycle RuneElement')
-	send_command('bind ^` gs c RuneElement')
-	send_command('bind @pause gs c cycle AutoRuneMode')
-	send_command('bind ^delete input /ja "Provoke" <stnpc>')
-	send_command('bind !delete input /ma "Cure IV" <stal>')
-	send_command('bind @delete input /ma "Flash" <stnpc>')
-	send_command('bind ^\\\\ input /ma "Protect IV" <t>')
-	send_command('bind @\\\\ input /ma "Shell V" <t>')
-	send_command('bind !\\\\ input /ma "Crusade" <me>')
-	send_command('bind ^backspace input /ja "Lunge" <t>')
-	send_command('bind @backspace input /ja "Gambit" <t>')
-	send_command('bind !backspace input /ja "Rayke" <t>')
-	send_command('bind @f8 gs c toggle AutoTankMode')
-	send_command('bind @f10 gs c toggle TankAutoDefense')
-	send_command('bind ^@!` gs c cycle SkillchainMode')
-	send_command('bind !r gs c weapons Lionheart;gs c update')
-	
 	select_default_macro_book()
 end
 

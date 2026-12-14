@@ -25,6 +25,7 @@ modes and the F9 toggle still work. Nothing has to be put in an alt's folder.
 | --- | --- | --- |
 | Core, modules, job logic, ClaudeBridge | `src/libs`, `src/jobs`, `src/chars/User`, `addons/` | One copy per PC. One deploy updates every character on that PC. |
 | A character's gear | `src/chars/<Name>/` | Only that character. Deploy as usual. |
+| Key binds | `job_binds()` in `src/jobs/<JOB>.lua` | Every character on that job. To change a key for one character, bind it in that character's gear file (`character_user_job_setup`): it runs after `job_binds`, so it wins. A job's keys are unbound when you change jobs. |
 | The structure every gear file must follow | `tools/migrations/` | A migration rewrites every character's files the same way (`tools/migrate.py --apply`); the check fails until all are done. |
 | What a module reads from gear files | `core.gear_input{...}` beside the code | The check fails if a geared character lacks a required one. In game: `gs c contract`. |
 | A new or renamed character | `tools/char.py` | `newchar.bat` / `renamechar.bat` / `altchar.bat` |

@@ -77,6 +77,24 @@ function job_setup()
 	init_job_states({"Capacity","AutoFoodMode","AutoTrustMode","AutoWSMode","AutoJumpMode","AutoShadowMode","AutoStunMode","AutoDefenseMode"},{"AutoBuffMode","AutoSambaMode","AutoRuneMode","Weapons","OffenseMode","WeaponskillMode","IdleMode","Passive","RuneElement","TreasureMode",})
 end
 
+-- Key binds for this job, the same on every character (moved here from the gear files). They run after
+-- job_setup and before the gear file's character_user_job_setup, where they used to be, so a gear file can
+-- still bind a key there to change it for one character. GSX unbinds these keys when the job unloads.
+function job_binds()
+	send_command('bind ^` input /ja "Flee" <me>')
+	send_command('bind !` input /ra <t>')
+	send_command('bind @` gs c cycle SkillchainMode')
+	send_command('bind @f10 gs c toggle AmbushMode')
+	send_command('bind ^backspace input /item "Thief\'s Tools" <t>')
+	send_command('bind ^q gs c weapons ProcWeapons;gs c set WeaponSkillMode proc;')
+	send_command('bind !q gs c weapons SwordThrowing')
+	send_command('bind !backspace input /ja "Hide" <me>')
+	send_command('bind ^r gs c weapons Default;gs c set WeaponSkillMode match') --Requips weapons and gear.
+	send_command('bind !r gs c weapons MagicWeapons')
+	send_command('bind ^\\\\ input /ja "Despoil" <t>')
+	send_command('bind !\\\\ input /ja "Mug" <t>')
+end
+
 -------------------------------------------------------------------------------------------------------------------
 -- Job-specific hooks for standard casting events.
 -------------------------------------------------------------------------------------------------------------------

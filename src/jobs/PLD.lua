@@ -68,6 +68,29 @@ function job_setup()
 	init_job_states({"Capacity","AutoFoodMode","AutoTrustMode","AutoTankMode","AutoWSMode","AutoNukeMode","AutoJumpMode","AutoShadowMode","AutoStunMode","AutoDefenseMode"},{"AutoBuffMode","AutoSambaMode","AutoRuneMode","Weapons","OffenseMode","WeaponskillMode","Stance","IdleMode","Passive","RuneElement","CastingMode","PhysicalDefenseMode","MagicalDefenseMode","ResistDefenseMode","ExtraDefenseMode","TreasureMode"})
 end
 
+-- Key binds for this job, the same on every character (moved here from the gear files). They run after
+-- job_setup and before the gear file's character_user_job_setup, where they used to be, so a gear file can
+-- still bind a key there to change it for one character. GSX unbinds these keys when the job unloads.
+function job_binds()
+	send_command('bind !` gs c SubJobEnmity')
+	send_command('bind ^backspace input /ja "Shield Bash" <t>')
+	send_command('bind @backspace input /ja "Cover" <stpt>')
+	send_command('bind !backspace input /ja "Sentinel" <me>')
+	send_command('bind @= input /ja "Chivalry" <me>')
+	send_command('bind != input /ja "Palisade" <me>')
+	send_command('bind ^delete input /ja "Provoke" <stnpc>')
+	send_command('bind !delete input /ma "Cure IV" <stal>')
+	send_command('bind @delete input /ma "Flash" <stnpc>')
+	send_command('bind !f11 gs c cycle ExtraDefenseMode')
+	send_command('bind @` gs c cycle RuneElement')
+	send_command('bind ^pause gs c cycle AutoRuneMode')
+	send_command('bind ^q gs c set IdleMode Kiting')
+	send_command('bind !q gs c set IdleMode PDT')
+	send_command('bind @f8 gs c toggle AutoTankMode')
+	send_command('bind @f10 gs c toggle TankAutoDefense')
+	send_command('bind ^@!` gs c cycle SkillchainMode')
+end
+
 -------------------------------------------------------------------------------------------------------------------
 -- Job-specific hooks for standard casting events.
 -------------------------------------------------------------------------------------------------------------------

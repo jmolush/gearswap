@@ -38,6 +38,30 @@ for name in sorted(os.listdir(mdir)):
                 stable = False
     check(stable, f'{name} is idempotent on every character file')
 
+# m003: a bind the job file has is removed from a gear file; a bind changed for one character stays.
+spec = importlib.util.spec_from_file_location('m003', os.path.join(mdir, 'm003_binds_to_jobs.py'))
+m003 = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(m003)
+old_gear = """function character_user_job_setup()
+	state.OffenseMode:options('Normal', 'Acc')
+
+	-- Additional local binds
+	send_command('bind ^` gs c cycle ElementalMode')
+	send_command('bind !` gs c scholar power')
+	send_command('bind ^f12 gs c my own thing')
+
+	select_default_macro_book()
+end
+"""
+new_gear = m003.migrate(old_gear, '/x/src/chars/Someone/Someone_Sch_Gear.lua')
+check("ElementalMode" not in new_gear and "scholar power" not in new_gear, 'm003 removes binds the job file has')
+check("bind ^f12 gs c my own thing" in new_gear and '-- Additional local binds' in new_gear,
+      'm003 keeps a character-specific bind and its heading')
+only_job = old_gear.replace("\tsend_command('bind ^f12 gs c my own thing')\n", '')
+cleaned = m003.migrate(only_job, '/x/src/chars/Someone/Someone_Sch_Gear.lua')
+check('-- Additional local binds' not in cleaned and '\n\n\n' not in cleaned and 'select_default_macro_book()' in cleaned,
+      'm003 drops the empty heading and the blank lines left behind')
+
 tmp = tempfile.mkdtemp()
 try:
     root = os.path.join(tmp, 'repo')

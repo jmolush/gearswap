@@ -9,28 +9,6 @@ function character_user_job_setup()
 	gear.nuke_jse_back = {name="Taranus's Cape", augments={'INT+20','Mag. Acc+20 /Mag. Dmg.+20','INT+10','"Mag.Atk.Bns."+10',}}
 	gear.stp_jse_back = {name="Taranus's Cape",augments={'DEX+20','Accuracy+20 Attack+20','"Store TP"+10',}}
 
-		-- Additional local binds
-	send_command('bind ^` gs c cycle ElementalMode') 
-	send_command('bind ~^` gs c cycleback ElementalMode') --Robbiewobbie's idea
-	send_command('bind ^q gs c weapons Khatvanga;gs c set CastingMode OccultAcumen')
-	send_command('bind !q gs c weapons Default;gs c reset CastingMode;gs c reset DeathMode;gs c reset MagicBurstMode')
-	send_command('bind !r gs c set DeathMode Single;gs c set MagicBurstMode Single')
-	send_command('bind !\\\\ input /ja "Manawell" <me>')
-	send_command('bind !` input /ma "Aspir III" <t>')
-	send_command('bind @` gs c cycle MagicBurstMode')
-	send_command('bind @f10 gs c cycle RecoverMode')
-	send_command('bind @f9 gs c cycle DeathMode')
-	send_command('bind @^` input /ja "Parsimony" <me>')
-	send_command('bind !pause gs c toggle AutoSubMode') --Automatically uses sublimation and Myrkr.
-	send_command('bind ^backspace input /ma "Stun" <t>')
-	send_command('bind !backspace input /ja "Enmity Douse" <t>')
-	send_command('bind @backspace input /ja "Alacrity" <me>')
-	send_command('bind != input /ja "Light Arts" <me>')
-	send_command('bind @= input /ja "Addendum: White" <me>')
-	send_command('bind ^delete input /ja "Dark Arts" <me>')
-	send_command('bind !delete input /ja "Addendum: Black" <me>')
-	send_command('bind @delete input /ja "Manifestation" <me>')
-    
 	select_default_macro_book()
 end
 

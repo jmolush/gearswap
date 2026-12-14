@@ -16,17 +16,6 @@ function character_user_job_setup()
     gear.QDbullet = "Hauksbok Bullet"
     options.ammo_warning_limit = 15
 
-	
-
-    -- Additional local binds
-	send_command('bind ^` gs c cycle ElementalMode')
-	send_command('bind @` gs c cycle QuickDrawMode')
-	
-	
-	send_command('bind ^@!\\\\ gs c toggle LuzafRing')
-	send_command('bind @f7 gs c toggle RngHelper')
-
-
     select_default_macro_book()
 end
 

@@ -170,6 +170,27 @@ function job_setup()
 	end
 end
 
+-- Key binds for this job, the same on every character (moved here from the gear files). They run after
+-- job_setup and before the gear file's character_user_job_setup, where they used to be, so a gear file can
+-- still bind a key there to change it for one character. GSX unbinds these keys when the job unloads.
+function job_binds()
+	send_command('bind ^` input /ma "Arise" <t>')
+	send_command('bind !` input /ja "Penury" <me>')
+	send_command('bind @` gs c cycle MagicBurstMode')
+	send_command('bind ^@!` gs c toggle AutoCaress')
+	send_command('bind ^backspace input /ja "Sacrosanctity" <me>')
+	send_command('bind @backspace input /ma "Aurora Storm" <me>')
+	send_command('bind !pause gs c toggle AutoSubMode') --Automatically uses sublimation.
+	send_command('bind !backspace input /ja "Accession" <me>')
+	send_command('bind != input /ja "Sublimation" <me>')
+	send_command('bind ^delete input /ja "Dark Arts" <me>')
+	send_command('bind !delete input /ja "Addendum: Black" <me>')
+	send_command('bind @delete input /ja "Manifestation" <me>')
+	send_command('bind ^\\\\ input /ma "Protectra V" <me>')
+	send_command('bind @\\\\ input /ma "Shellra V" <me>')
+	send_command('bind !\\\\ input /ma "Reraise IV" <me>')
+end
+
 -------------------------------------------------------------------------------------------------------------------
 -- Job-specific hooks for standard casting events.
 -------------------------------------------------------------------------------------------------------------------

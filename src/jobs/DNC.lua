@@ -104,6 +104,23 @@ function job_setup()
 	init_job_states({"Capacity","AutoFoodMode","AutoTrustMode","AutoWSMode","AutoJumpMode","AutoShadowMode","AutoStunMode","AutoDefenseMode"},{"AutoBuffMode","AutoSambaMode","AutoRuneMode","Weapons","OffenseMode","WeaponskillMode","IdleMode","DanceStance","Passive","RuneElement","TreasureMode",})
 end
 
+-- Key binds for this job, the same on every character (moved here from the gear files). They run after
+-- job_setup and before the gear file's character_user_job_setup, where they used to be, so a gear file can
+-- still bind a key there to change it for one character. GSX unbinds these keys when the job unloads.
+function job_binds()
+	send_command('bind @` gs c step')
+	send_command('bind ^!@` gs c set MainStep Cycle Step')
+	send_command('bind ^@` gs c cycle mainstep')
+	send_command('bind !@` gs c cycle CycleStep')
+	send_command('bind ^` input /ja "Saber Dance" <me>')
+	send_command('bind !` input /ja "Fan Dance" <me>')
+	send_command('bind ^\\\\ input /ja "Chocobo Jig II" <me>')
+	send_command('bind !\\\\ input /ja "Spectral Jig" <me>')
+	send_command('bind !backspace input /ja "Reverse Flourish" <me>')
+	send_command('bind ^backspace input /ja "No Foot Rise" <me>')
+	send_command('bind %~` gs c cycle SkillchainMode')
+end
+
 -------------------------------------------------------------------------------------------------------------------
 -- Job-specific hooks for standard casting events.
 -------------------------------------------------------------------------------------------------------------------

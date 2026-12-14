@@ -12,12 +12,6 @@ function character_user_job_setup()
 
     update_melee_groups()
 	
-	-- Additional local binds
-	send_command('bind ^` input /ja "Boost" <me>')
-	send_command('bind !` input /ja "Perfect Counter" <me>')
-	send_command('bind ^backspace input /ja "Mantra" <me>')
-	send_command('bind @` gs c cycle SkillchainMode')
-	
 	select_default_macro_book()
 end
 

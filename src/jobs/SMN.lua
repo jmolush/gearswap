@@ -156,6 +156,18 @@ function job_setup()
 	init_job_states({"Capacity","AutoFoodMode","AutoTrustMode","PactSpamMode","AutoNukeMode","AutoWSMode","AutoShadowMode","AutoStunMode","AutoDefenseMode"},{"AutoBuffMode","AutoRuneMode","Weapons","OffenseMode","WeaponskillMode","IdleMode","Passive","RuneElement","ElementalMode","CastingMode","TreasureMode",})
 end
 
+-- Key binds for this job, the same on every character (moved here from the gear files). They run after
+-- job_setup and before the gear file's character_user_job_setup, where they used to be, so a gear file can
+-- still bind a key there to change it for one character. GSX unbinds these keys when the job unloads.
+function job_binds()
+	send_command('bind !` input /ja "Release" <me>')
+	send_command('bind @` gs c cycle MagicBurstMode')
+	send_command('bind ^` gs c toggle PactSpamMode')
+	send_command('bind !pause gs c toggle AutoSubMode') --Automatically uses sublimation.
+	send_command('bind ^q gs c weapons Khatvanga;gs c set CastingMode OccultAcumen')
+	send_command('bind !q gs c weapons default;gs c reset CastingMode')
+end
+
 -------------------------------------------------------------------------------------------------------------------
 -- Job-specific hooks for standard casting events.
 -------------------------------------------------------------------------------------------------------------------
